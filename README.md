@@ -2,6 +2,8 @@
 
 Pencari rute dan titik transit **Metro Jabar Trans (MJT)** untuk wilayah Bandung Raya. Dibangun 100% *client-side* dengan Vite, React, TypeScript, dan Tailwind CSS agar ringan dibuka di ponsel saat menunggu di halte.
 
+Demo: https://ridhozahrann.github.io/NaekMJT/
+
 Aplikasi ini menangani dua kendala utama penumpang MJT: jalur *loop* satu arah yang sering berbeda nama halte saat berangkat dan pulang, serta pencarian berbasis nama tempat/landmark (seperti `Tel-U`, `BIP`, `Braga`, atau `Gasibu`) tanpa harus hafal nama resmi halte.
 
 ## Koridor yang Didukung
