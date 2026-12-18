@@ -1,0 +1,314 @@
+{
+  "aliases": [
+    {
+      "keywords": ["tel-u", "telkom university", "bojongsoang"],
+      "targetStopIds": [
+        "borma-bojongsoang-3-to-bec",
+        "griya-bandung-asri-3-to-baleendah",
+        "griya-bandung-asri-6-to-majalaya",
+        "borma-bojongsoang-6-to-leuwipanjang"
+      ],
+      "note": "Halte terdekat area Bojongsoang / Telkom University (Koridor 3 & 6)."
+    },
+    {
+      "keywords": ["bip", "bandung indah plaza"],
+      "targetStopIds": ["bandung-indah-plaza-4-to-leuwipanjang"],
+      "note": "Dilayani langsung Koridor 4 (arah Leuwipanjang), atau jalan kaki 3 menit dari Istana BEC."
+    },
+    {
+      "keywords": ["bec", "istana bec", "bandung electronic center", "bandung electronic centre"],
+      "targetStopIds": [
+        "istana-bec-3-to-bec",
+        "istana-bec-3-to-baleendah",
+        "bandung-electronic-centre-4-to-dago"
+      ],
+      "note": "Titik temu Koridor 3 dan Koridor 4 arah UNPAD Dipatiukur."
+    },
+    {
+      "keywords": ["alun-alun", "asia afrika", "gedung merdeka"],
+      "targetStopIds": [
+        "alun-alun-bandung-2-to-alun-alun",
+        "keb-hana-bank-2-to-kbp",
+        "alun-alun-bandung-3-to-baleendah",
+        "alun-alun-bandung-fd2-to-elang",
+        "jalan-alun-alun-timur-fd2-to-cicadas"
+      ],
+      "note": "Kawasan Alun-Alun Bandung & Asia Afrika (Koridor 2, 3, FD2)."
+    },
+    {
+      "keywords": ["braga", "taman braga"],
+      "targetStopIds": [
+        "suniaraja-braga-fd1-to-pasar-baru",
+        "suniaraja-braga-fd1-to-kircon",
+        "taman-braga-fd2-to-cicadas"
+      ],
+      "note": "Halte terdekat kawasan Braga (Feeder FD1 & FD2)."
+    },
+    {
+      "keywords": ["stasiun bandung", "stasiun hall", "stasiun"],
+      "targetStopIds": [
+        "stasiun-bandung-3-to-bec",
+        "stasiun-hall-4-to-dago",
+        "stasiun-bandung-fd2-to-elang",
+        "terminal-stasiun-hall-fd2-to-cicadas"
+      ],
+      "note": "Akses Stasiun Bandung (Koridor 3, 4, FD2)."
+    },
+    {
+      "keywords": ["balaikota", "balai kota", "balkot"],
+      "targetStopIds": [
+        "balaikota-4-to-dago",
+        "balai-kota-fd1-to-kircon",
+        "balai-kota-fd2-to-elang"
+      ],
+      "note": "Halte Balai Kota Bandung (Koridor 4, FD1, FD2)."
+    },
+    {
+      "keywords": ["dago"],
+      "targetStopIds": [
+        "taman-radio-a-4-to-dago",
+        "kartika-sari-a-4-to-dago",
+        "rs-santo-borromeus-a-4-to-dago",
+        "unpad-dipatiukur-4-to-dago"
+      ],
+      "note": "Koridor 4 melayani jalur Dago hingga UNPAD Dipatiukur."
+    },
+    {
+      "keywords": ["unpad dipatiukur", "dipatiukur", "du"],
+      "targetStopIds": [
+        "unpad-dipatiukur-4-to-dago",
+        "unpad-dipatiukur-4-to-leuwipanjang",
+        "unpad-dipatiukur-5-to-jatinangor",
+        "unpad-dipatiukur-5-to-dipatiukur"
+      ],
+      "note": "Titik temu Koridor 4 dan Koridor 5 di UNPAD Dipatiukur."
+    },
+    {
+      "keywords": ["boromeus", "borromeus", "rs boromeus"],
+      "targetStopIds": [
+        "rs-santo-borromeus-a-4-to-dago",
+        "rs-santo-borromeus-b-4-to-leuwipanjang"
+      ],
+      "note": "Halte RS Santo Borromeus di Koridor 4."
+    },
+    {
+      "keywords": ["tegalega", "tegallega"],
+      "targetStopIds": [
+        "taman-tegallega-3-to-bec",
+        "lapang-tegallega-3-to-baleendah",
+        "taman-tegallega-4-to-dago",
+        "terminal-tegallega-4-to-dago",
+        "pasar-tegallega-4-to-leuwipanjang"
+      ],
+      "note": "Area transit sekitar Taman, Terminal, dan Lapang Tegalega."
+    },
+    {
+      "keywords": ["leuwipanjang", "terminal leuwipanjang"],
+      "targetStopIds": [
+        "terminal-leuwipanjang-1-to-soreang",
+        "terminal-leuwipanjang-1-to-leuwipanjang",
+        "terminal-leuwipanjang-4-to-dago",
+        "terminal-leuwipanjang-4-to-leuwipanjang",
+        "terminal-leuwipanjang-6-to-majalaya",
+        "terminal-leuwipanjang-6-to-leuwipanjang"
+      ],
+      "note": "Hub Terminal Leuwipanjang (Koridor 1, 4, 6)."
+    },
+    {
+      "keywords": ["ikea", "kbp", "kota baru parahyangan"],
+      "targetStopIds": [
+        "ikea-kota-baru-parahyangan-2-to-alun-alun",
+        "ikea-kota-baru-parahyangan-2-to-kbp"
+      ],
+      "note": "Titik awal/akhir Koridor 2 di Kota Baru Parahyangan."
+    },
+    {
+      "keywords": ["wahoo", "wahoo waterworld"],
+      "targetStopIds": ["wahoo-waterworld-2-to-alun-alun"],
+      "note": "Halte Wahoo Waterworld di Koridor 2."
+    },
+    {
+      "keywords": ["padalarang", "stasiun padalarang", "whoosh"],
+      "targetStopIds": ["stasiun-padalarang-2-to-alun-alun"],
+      "note": "Akses Stasiun Padalarang / KCIC Whoosh via Koridor 2."
+    },
+    {
+      "keywords": ["cimahi", "alun-alun cimahi"],
+      "targetStopIds": [
+        "bri-cimahi-2-to-alun-alun",
+        "rsud-cibabat-a-2-to-alun-alun",
+        "rsud-cibabat-b-2-to-kbp"
+      ],
+      "note": "Area pusat Kota Cimahi dan Cibabat (Koridor 2)."
+    },
+    {
+      "keywords": ["soreang", "pemkab bandung", "pasar ikan modern"],
+      "targetStopIds": [
+        "plaza-pemkab-bandung-1-to-soreang",
+        "pasar-ikan-modern-1-to-soreang",
+        "pasar-ikan-modern-1-to-leuwipanjang"
+      ],
+      "note": "Kawasan Soreang & Pemkab Bandung (Koridor 1)."
+    },
+    {
+      "keywords": ["festival citylink", "citylink"],
+      "targetStopIds": ["mall-festival-citylink-1-to-soreang"],
+      "note": "Halte Mall Festival Citylink di Koridor 1."
+    },
+    {
+      "keywords": ["caringin", "pasar induk caringin"],
+      "targetStopIds": ["pasar-induk-caringin-1-to-leuwipanjang"],
+      "note": "Halte Pasar Induk Caringin di Koridor 1 arah Leuwipanjang."
+    },
+    {
+      "keywords": ["jatinangor", "unpad jatinangor", "itb jatinangor", "jatos"],
+      "targetStopIds": [
+        "unpad-jatinangor-5-to-jatinangor",
+        "unpad-jatinangor-5-to-dipatiukur",
+        "itb-jatinangor-5-to-jatinangor",
+        "jatos-5-to-dipatiukur"
+      ],
+      "note": "Kawasan kampus & mall Jatinangor (Koridor 5)."
+    },
+    {
+      "keywords": ["itb", "itb ganesa", "ganesha"],
+      "targetStopIds": [
+        "itb-ganesa-a-5-to-jatinangor",
+        "itb-ganesa-b-5-to-dipatiukur"
+      ],
+      "note": "Halte ITB Ganesa (Koridor 5)."
+    },
+    {
+      "keywords": ["gasibu", "gedung sate", "lapangan gasibu"],
+      "targetStopIds": [
+        "lapangan-gasibu-a-5-to-jatinangor",
+        "lapangan-gasibu-b-5-to-dipatiukur",
+        "gedung-sate-fd1-to-pasar-baru",
+        "seberang-gedung-sate-fd1-to-kircon",
+        "lapangan-gasibu-a-fd1-to-kircon"
+      ],
+      "note": "Kawasan Gasibu & Gedung Sate (Koridor 5 & FD1)."
+    },
+    {
+      "keywords": ["baltos", "balubur town square"],
+      "targetStopIds": ["baltos-5-to-dipatiukur"],
+      "note": "Halte Baltos di Koridor 5 arah Dipatiukur."
+    },
+    {
+      "keywords": ["tsm", "trans studio mall", "trans studio"],
+      "targetStopIds": [
+        "trans-studio-mall-fd2-to-elang",
+        "seberang-trans-studio-mall-fd2-to-cicadas"
+      ],
+      "note": "Halte Trans Studio Mall Bandung (Feeder FD2)."
+    },
+    {
+      "keywords": ["cihapit", "pasar cihapit"],
+      "targetStopIds": [
+        "pasar-cihapit-i-fd1-to-pasar-baru",
+        "pasar-cihapit-ii-fd1-to-kircon"
+      ],
+      "note": "Halte Pasar Cihapit (Feeder FD1)."
+    },
+    {
+      "keywords": ["kosambi", "pasar kosambi"],
+      "targetStopIds": ["pasar-kosambi-jalan-baranang-siang-fd1-to-pasar-baru"],
+      "note": "Halte Pasar Kosambi (Feeder FD1)."
+    },
+    {
+      "keywords": ["isbi", "institut seni budaya indonesia"],
+      "targetStopIds": [
+        "institut-seni-budaya-indonesia-bandung-fd1-to-pasar-baru",
+        "seberang-institut-seni-budaya-indonesia-bandung-fd1-to-kircon"
+      ],
+      "note": "Halte ISBI Bandung di Jl. Buah Batu (Feeder FD1)."
+    },
+    {
+      "keywords": ["bch", "bandung creative hub"],
+      "targetStopIds": [
+        "bandung-creative-hub-a-5-to-jatinangor",
+        "bandung-creative-hub-b-5-to-dipatiukur",
+        "bandung-creative-hub-b-fd2-to-cicadas"
+      ],
+      "note": "Halte Bandung Creative Hub (Koridor 5 & FD2)."
+    },
+    {
+      "keywords": ["paskal 23", "23 paskal", "paskal"],
+      "targetStopIds": ["seberang-paskal-23-fd2-to-cicadas"],
+      "note": "Halte area Paskal 23 (Feeder FD2 arah Cicadas)."
+    },
+    {
+      "keywords": ["istana plaza", "ip"],
+      "targetStopIds": ["istana-plaza-pajajaran-fd2-to-cicadas"],
+      "note": "Halte Istana Plaza Pajajaran (Feeder FD2 arah Cicadas)."
+    },
+    {
+      "keywords": ["majalaya", "terminal majalaya"],
+      "targetStopIds": [
+        "terminal-majalaya-6-to-majalaya",
+        "terminal-majalaya-6-to-leuwipanjang"
+      ],
+      "note": "Terminal Majalaya (Koridor 6, beroperasi 06:00–13:00 WIB)."
+    },
+    {
+      "keywords": ["ciparay", "terminal ciparay"],
+      "targetStopIds": ["terminal-ciparay-6-to-majalaya"],
+      "note": "Halte Terminal Ciparay (Koridor 6)."
+    },
+    {
+      "keywords": ["dayeuhkolot", "yonzipur"],
+      "targetStopIds": ["yonzipur-dayeuhkolot-6-to-majalaya"],
+      "note": "Area Dayeuhkolot (Koridor 6)."
+    },
+    {
+      "keywords": ["cileunyi"],
+      "targetStopIds": [
+        "cileunyi-a-5-to-jatinangor",
+        "cileunyi-b-5-to-dipatiukur"
+      ],
+      "note": "Halte Cileunyi (Koridor 5)."
+    },
+    {
+      "keywords": ["antapani", "flyover antapani"],
+      "targetStopIds": ["flyover-antapani-fd2-to-elang"],
+      "note": "Halte Flyover Antapani (Feeder FD2)."
+    },
+    {
+      "keywords": ["cicadas"],
+      "targetStopIds": [
+        "simpang-cicadas-kiaracondong-fd2-to-elang",
+        "simpang-cicadas-kiaracondong-fd2-to-cicadas"
+      ],
+      "note": "Titik awal/akhir Feeder FD2 di Simpang Cicadas Kiaracondong."
+    },
+    {
+      "keywords": ["baleendah"],
+      "targetStopIds": [
+        "baleendah-3-to-bec",
+        "baleendah-3-to-baleendah",
+        "pasar-baleendah-a-6-to-majalaya",
+        "pasar-baleendah-b-6-to-leuwipanjang"
+      ],
+      "note": "Area Baleendah (Koridor 3 & 6)."
+    },
+    {
+      "keywords": ["pasar baru"],
+      "targetStopIds": [
+        "pasar-baru-4-to-leuwipanjang",
+        "pasar-baru-fd1-to-pasar-baru",
+        "pasar-baru-abc-fd1-to-pasar-baru",
+        "pasar-baru-fd2-to-cicadas",
+        "pasar-baru-abc-fd2-to-cicadas"
+      ],
+      "note": "Area Pasar Baru & ABC (Koridor 4, FD1, FD2)."
+    },
+    {
+      "keywords": ["transmart buah batu", "transmart"],
+      "targetStopIds": [
+        "puskesmas-bojongsoang-3-to-bec",
+        "transmart-buah-batu-3-to-baleendah"
+      ],
+      "note": "Area Transmart Buah Batu (Koridor 3)."
+    }
+  ]
+}
