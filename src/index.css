@@ -2,14 +2,31 @@
 
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-rounded: ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --color-paper: #fff8f4;
+  --color-ink: #382536;
+  --color-muted: #644d60;
+  --color-line: #e9d9e2;
+  --color-plum: #793758;
+  --color-plum-dark: #642847;
+  --color-blush: #fbe9f0;
+  --color-peach: #ffe5d5;
+  --color-lilac: #f4ecfa;
+  --color-mint: #e6f4e9;
+  --color-leaf: #2f593f;
 }
 
 @layer base {
   body {
-    background-color: #f7f7f5;
-    color: #111827;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(button, input, summary):focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 2px;
   }
 }

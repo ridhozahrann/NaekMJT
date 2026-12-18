@@ -56,8 +56,7 @@ export default function CorridorExplorer({ routesData, onPickStop }: CorridorExp
 
   return (
     <section className="space-y-3">
-      {/* Filter Pill */}
-      <div className="flex items-center gap-1.5 bg-white border border-[#E5E7EB] rounded-[10px] p-2">
+      <div className="flex items-center gap-1 rounded-[20px] border border-line bg-white p-1.5">
         {(
           [
             { key: 'all', label: `Semua (${routesData.corridors.length})` },
@@ -70,11 +69,12 @@ export default function CorridorExplorer({ routesData, onPickStop }: CorridorExp
             <button
               key={tab.key}
               type="button"
+              aria-pressed={active}
               onClick={() => setFilter(tab.key)}
-              className={`flex-1 py-1.5 px-2.5 rounded-[7px] text-xs font-semibold transition-colors cursor-pointer ${
+              className={`min-h-11 flex-1 rounded-2xl px-1 py-1.5 text-sm font-bold transition-colors cursor-pointer ${
                 active
-                  ? 'bg-[#111827] text-white'
-                  : 'bg-[#F7F7F5] text-[#4B5563] hover:text-[#111827]'
+                  ? 'bg-plum text-white'
+                  : 'text-muted hover:bg-blush'
               }`}
             >
               {tab.label}
@@ -93,26 +93,27 @@ export default function CorridorExplorer({ routesData, onPickStop }: CorridorExp
           return (
             <article
               key={corridor.id}
-              className="bg-white border border-[#E5E7EB] rounded-[10px] overflow-hidden"
+              className="rounded-3xl border border-line bg-white"
             >
               <button
                 type="button"
+                aria-expanded={isOpen}
                 onClick={() => setExpandedId(isOpen ? null : corridor.id)}
-                className="w-full p-3.5 text-left flex items-start justify-between gap-3 hover:bg-[#FAFAF9] cursor-pointer"
+                className="flex w-full items-start justify-between gap-3 rounded-3xl p-3.5 text-left hover:bg-blush cursor-pointer"
               >
                 <div className="flex items-start gap-3 min-w-0">
                   <span
-                    className="inline-flex items-center justify-center min-w-9 h-9 px-2 rounded-[7px] text-sm font-bold tabular-nums shrink-0"
+                    className="grid h-10 min-w-10 shrink-0 place-items-center rounded-2xl px-2 text-base font-bold tabular-nums"
                     style={{ backgroundColor: corridor.color, color: corridor.textColor }}
                   >
                     {corridor.shortLabel}
                   </span>
 
                   <div className="min-w-0 space-y-1">
-                    <p className="text-sm font-semibold text-[#111827] leading-snug">
+                    <p className="font-bold leading-snug">
                       {corridor.name}
                     </p>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#4B5563] tabular-nums">
+                    <div className="flex flex-wrap items-center gap-2 text-sm text-muted tabular-nums">
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" />
                         {corridor.schedule.weekday.start}–{corridor.schedule.weekday.end}
@@ -127,15 +128,15 @@ export default function CorridorExplorer({ routesData, onPickStop }: CorridorExp
                   </div>
                 </div>
 
-                <span className="text-[#4B5563] mt-1 shrink-0">
+                <span aria-hidden="true" className="mt-1 shrink-0 text-plum">
                   {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </span>
               </button>
 
               {isOpen && activeDir && (
-                <div className="border-t border-[#E5E7EB] p-3.5 space-y-3 bg-[#FCFCFA]">
+                <div className="space-y-3 rounded-b-3xl border-t border-line bg-paper p-3.5">
                   {corridor.schedule.note && (
-                    <div className="bg-[#FFFBEB] border border-[#FDE68A] rounded-[8px] px-3 py-2 flex items-start gap-2 text-xs text-[#92400E]">
+                    <div className="flex items-start gap-2 rounded-2xl bg-amber-50 px-3 py-2.5 text-sm text-amber-900">
                       <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
                       <p>{corridor.schedule.note}</p>
                     </div>
@@ -149,20 +150,21 @@ export default function CorridorExplorer({ routesData, onPickStop }: CorridorExp
                         <button
                           key={dir.id}
                           type="button"
+                          aria-pressed={active}
                           onClick={() =>
                             setDirectionIndexByCorridor((prev) => ({
                               ...prev,
                               [corridor.id]: dIdx,
                             }))
                           }
-                          className={`px-2.5 py-2 rounded-[7px] border text-left text-xs font-medium transition-colors cursor-pointer ${
+                          className={`min-w-0 rounded-2xl px-2.5 py-2 text-left text-sm font-semibold transition-colors cursor-pointer ${
                             active
-                              ? 'bg-[#111827] border-[#111827] text-white'
-                              : 'bg-white border-[#E5E7EB] text-[#4B5563] hover:text-[#111827]'
+                              ? 'bg-plum text-white'
+                              : 'bg-lilac text-plum hover:bg-blush'
                           }`}
                         >
-                          <span className="block truncate">{dir.label}</span>
-                          <span className="text-[11px] opacity-80 tabular-nums">
+                          <span className="block wrap-anywhere">{dir.label}</span>
+                          <span className="text-sm tabular-nums">
                             {dir.stops.length} halte
                           </span>
                         </button>
@@ -190,14 +192,14 @@ export default function CorridorExplorer({ routesData, onPickStop }: CorridorExp
                             aria-hidden="true"
                           />
                           <div className="min-w-0 flex items-center gap-1.5 flex-wrap">
-                            <span className="text-[11px] text-[#6B7280] tabular-nums w-5 shrink-0">
+                            <span className="w-5 shrink-0 text-sm text-muted tabular-nums">
                               {sIdx + 1}.
                             </span>
-                            <span className="text-xs font-medium text-[#111827]">{stop.name}</span>
+                            <span className="text-sm font-semibold wrap-anywhere">{stop.name}</span>
                             {transferBadges.map((b) => (
                               <span
                                 key={b.id}
-                                className="inline-flex items-center justify-center min-w-5 h-4 px-1 rounded text-[10px] font-bold tabular-nums"
+                                className="grid min-w-6 place-items-center rounded-md px-1 text-sm font-bold tabular-nums"
                                 style={{ backgroundColor: b.color, color: b.textColor }}
                                 title={`Transit ke Koridor ${b.shortLabel}`}
                               >
@@ -209,15 +211,17 @@ export default function CorridorExplorer({ routesData, onPickStop }: CorridorExp
                           <div className="flex items-center gap-1 shrink-0">
                             <button
                               type="button"
+                              aria-label={`Pilih ${stop.name} sebagai asal`}
                               onClick={() => onPickStop('origin', stop, corridor)}
-                              className="px-1.5 py-0.5 rounded border border-[#E5E7EB] bg-white text-[10px] font-semibold text-[#4B5563] hover:text-[#111827] hover:border-[#111827] cursor-pointer"
+                              className="min-h-11 min-w-11 rounded-xl bg-white px-1.5 text-sm font-bold text-plum hover:bg-blush cursor-pointer"
                             >
                               Asal
                             </button>
                             <button
                               type="button"
+                              aria-label={`Pilih ${stop.name} sebagai tujuan`}
                               onClick={() => onPickStop('destination', stop, corridor)}
-                              className="px-1.5 py-0.5 rounded border border-[#E5E7EB] bg-white text-[10px] font-semibold text-[#4B5563] hover:text-[#111827] hover:border-[#111827] cursor-pointer"
+                              className="min-h-11 rounded-xl bg-white px-1.5 text-sm font-bold text-plum hover:bg-blush cursor-pointer"
                             >
                               Tujuan
                             </button>

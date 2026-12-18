@@ -28,6 +28,8 @@ export default function LocationInput({
   onSelectGeocoded,
 }: LocationInputProps) {
   const inputId = useId();
+  const suggestionsId = `${inputId}-suggestions`;
+  const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -45,17 +47,18 @@ export default function LocationInput({
   }, [value]);
 
   useEffect(() => {
-    function handleOutsideClick(event: MouseEvent) {
+    function handleOutsideClick(event: PointerEvent) {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
     }
-    document.addEventListener('mousedown', handleOutsideClick);
-    return () => document.removeEventListener('mousedown', handleOutsideClick);
+    document.addEventListener('pointerdown', handleOutsideClick);
+    return () => document.removeEventListener('pointerdown', handleOutsideClick);
   }, []);
 
   function handleSelect(item: SearchItem) {
     onSelect(item);
+    inputRef.current?.focus();
     setIsOpen(false);
   }
 
@@ -78,6 +81,11 @@ export default function LocationInput({
   }
 
   function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Escape') {
+      setIsOpen(false);
+      return;
+    }
+
     if (!isOpen && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
       setIsOpen(true);
       return;
@@ -97,33 +105,33 @@ export default function LocationInput({
         event.preventDefault();
         handleSelect(picked);
       }
-    } else if (event.key === 'Escape') {
-      setIsOpen(false);
     }
   }
 
   const canGeocode = Boolean(onSelectGeocoded) && value.trim().length >= 3;
+  const showSuggestions = isOpen && suggestions.length > 0;
 
   return (
     <div ref={containerRef} className="relative">
       <label
         htmlFor={inputId}
-        className="block text-[11px] font-semibold uppercase tracking-wider text-[#4B5563] mb-1"
+        className="mb-1.5 block text-sm font-bold text-ink"
       >
         {label}
       </label>
 
-      <div className="flex items-center gap-1.5">
-        <div className="relative flex-1 flex items-center">
-          <span className="absolute left-3 text-[#4B5563] pointer-events-none">
+      <div className="flex items-center gap-2">
+        <div className="relative flex min-w-0 flex-1 items-center">
+          <span aria-hidden="true" className="pointer-events-none absolute left-3 text-plum">
             {selectedItem?.kind === 'stop' ? (
-              <Bus className="w-4 h-4" />
+              <Bus className="size-[18px]" />
             ) : (
-              <MapPin className="w-4 h-4" />
+              <MapPin className="size-[18px]" />
             )}
           </span>
 
           <input
+            ref={inputRef}
             id={inputId}
             type="text"
             value={value}
@@ -135,9 +143,12 @@ export default function LocationInput({
               setIsOpen(true);
             }}
             onKeyDown={handleKeyDown}
-            aria-expanded={isOpen}
+            role="combobox"
+            aria-expanded={showSuggestions}
+            aria-controls={showSuggestions ? suggestionsId : undefined}
+            aria-activedescendant={showSuggestions ? `${suggestionsId}-${activeIndex}` : undefined}
             aria-autocomplete="list"
-            className="w-full h-11 pl-9 pr-9 rounded-[8px] border border-[#E5E7EB] bg-white text-sm font-medium text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none focus:border-[#111827]"
+            className={`h-[52px] w-full min-w-0 rounded-2xl border border-line bg-paper pl-10 text-base font-medium text-ink placeholder:text-muted focus:border-plum ${value ? 'pr-12' : 'pr-3'}`}
           />
 
           {value && (
@@ -145,12 +156,14 @@ export default function LocationInput({
               type="button"
               onClick={() => {
                 onClear();
+                inputRef.current?.focus();
                 setIsOpen(true);
               }}
               aria-label={`Hapus ${label}`}
-              className="absolute right-2 w-7 h-7 rounded-[6px] flex items-center justify-center text-[#6B7280] hover:text-[#111827] hover:bg-[#F3F4F6] cursor-pointer"
+              title={`Hapus ${label}`}
+              className="absolute right-1 grid size-11 place-items-center rounded-xl text-plum hover:bg-blush cursor-pointer"
             >
-              <X className="w-4 h-4" />
+              <X className="size-5" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -164,119 +177,109 @@ export default function LocationInput({
             }}
             title={`Pilih ${label} di peta`}
             aria-label={`Pilih ${label} di peta`}
-            className="h-11 w-11 rounded-[8px] border border-[#E5E7EB] bg-[#F7F7F5] text-[#111827] hover:bg-[#EFEFEA] flex items-center justify-center shrink-0 cursor-pointer"
+            className="grid size-[52px] shrink-0 place-items-center rounded-2xl bg-peach text-plum hover:bg-blush cursor-pointer"
           >
-            <MapIcon className="w-4 h-4" />
+            <MapIcon className="size-5" aria-hidden="true" />
           </button>
         )}
       </div>
 
       {isOpen && (suggestions.length > 0 || canGeocode) && (
-        <ul
-          role="listbox"
-          className="absolute z-30 mt-1.5 w-full max-h-72 overflow-y-auto bg-white border border-[#E5E7EB] rounded-[8px] divide-y divide-[#F3F4F6]"
+        <div
+          className="absolute z-30 mt-1.5 max-h-[min(20rem,45dvh)] w-full overflow-y-auto rounded-2xl border border-line bg-white shadow-sm"
         >
           {!value.trim() && (
-            <li className="px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#6B7280] bg-[#F7F7F5]">
-              Lokasi Populer
-            </li>
+            <p className="bg-paper px-3 py-2 text-sm font-bold text-muted">Lokasi populer</p>
           )}
 
-          {suggestions.map((item, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  role="option"
-                  aria-selected={isActive}
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    handleSelect(item);
-                  }}
-                  onMouseEnter={() => setActiveIndex(idx)}
-                  className={`w-full text-left px-3 py-2.5 flex items-start justify-between gap-2.5 transition-colors cursor-pointer ${
-                    isActive ? 'bg-[#F7F7F5]' : 'bg-white hover:bg-[#F7F7F5]'
-                  }`}
-                >
-                  <div className="flex items-start gap-2.5 min-w-0">
-                    <span className="mt-0.5 text-[#4B5563] shrink-0">
-                      {item.kind === 'alias' ? (
-                        <MapPin className="w-4 h-4" />
-                      ) : (
-                        <Bus className="w-4 h-4" />
-                      )}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#111827] truncate">{item.title}</p>
-                      <p className="text-xs text-[#4B5563] line-clamp-1">{item.subtitle}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-1 shrink-0 mt-0.5">
-                    {item.kind === 'alias' && (
-                      <span className="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded border border-[#E5E7EB] bg-[#F7F7F5] text-[#4B5563]">
-                        Landmark
+          {showSuggestions && (
+            <ul id={suggestionsId} role="listbox" aria-label={`Saran lokasi ${label.toLowerCase()}`} className="divide-y divide-line">
+              {suggestions.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <li key={item.id} role="presentation">
+                    <button
+                      id={`${suggestionsId}-${idx}`}
+                      type="button"
+                      tabIndex={-1}
+                      role="option"
+                      aria-selected={isActive}
+                      onClick={() => handleSelect(item)}
+                      onMouseEnter={() => setActiveIndex(idx)}
+                      className={`flex min-h-11 w-full items-start gap-2.5 px-3 py-2.5 text-left transition-colors cursor-pointer ${
+                        isActive ? 'bg-blush' : 'bg-white hover:bg-paper'
+                      }`}
+                    >
+                      <span aria-hidden="true" className="mt-0.5 text-plum shrink-0">
+                        {item.kind === 'alias' ? (
+                          <MapPin className="w-4 h-4" />
+                        ) : (
+                          <Bus className="w-4 h-4" />
+                        )}
                       </span>
-                    )}
-                    {item.corridors.map((corridor) => (
-                      <span
-                        key={corridor.id}
-                        className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded text-[11px] font-bold tabular-nums"
-                        style={{
-                          backgroundColor: corridor.color,
-                          color: corridor.textColor,
-                        }}
-                      >
-                        {corridor.shortLabel}
-                      </span>
-                    ))}
-                  </div>
-                </button>
-              </li>
-            );
-          })}
+                      <div className="min-w-0 space-y-0.5">
+                        <p className="text-base font-bold text-ink wrap-anywhere">{item.title}</p>
+                        <p className="text-sm text-muted wrap-anywhere">{item.subtitle}</p>
+                        {item.corridors.length > 0 && (
+                          <div aria-hidden="true" className="flex flex-wrap gap-1 pt-1">
+                            {item.corridors.map((corridor) => (
+                              <span
+                                key={corridor.id}
+                                className="grid min-w-6 place-items-center rounded-md px-1.5 text-sm font-bold tabular-nums"
+                                style={{
+                                  backgroundColor: corridor.color,
+                                  color: corridor.textColor,
+                                }}
+                              >
+                                {corridor.shortLabel}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
 
           {canGeocode && (
-            <li className="bg-[#FCFCFA] p-2 space-y-1.5">
+            <div className="space-y-1.5 border-t border-line bg-paper p-2">
               <button
                 type="button"
-                onMouseDown={(e) => {
-                  e.preventDefault();
-                  void handleGeocodeSearch();
-                }}
+                onClick={() => void handleGeocodeSearch()}
                 disabled={geoLoading}
-                className="w-full px-2.5 py-2 rounded-[6px] border border-[#E5E7EB] bg-white hover:bg-[#F7F7F5] text-xs font-semibold text-[#111827] flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+                className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-lilac px-3 py-2 text-sm font-bold text-plum hover:bg-blush cursor-pointer disabled:opacity-60"
               >
                 {geoLoading ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden="true" />
                 ) : (
-                  <Globe className="w-3.5 h-3.5" />
+                  <Globe className="size-4 shrink-0" aria-hidden="true" />
                 )}
-                <span>Cari alamat &ldquo;{value.trim()}&rdquo; via OpenStreetMap</span>
+                <span className="min-w-0 wrap-anywhere">Cari alamat &ldquo;{value.trim()}&rdquo; via OpenStreetMap</span>
               </button>
 
-              {geoError && <p className="text-[11px] text-[#6B7280] px-1">{geoError}</p>}
+              {geoError && <p role="status" className="px-1 text-sm text-muted">{geoError}</p>}
 
               {geoResults && geoResults.length > 0 && (
-                <div className="divide-y divide-[#F3F4F6] border border-[#E5E7EB] rounded-[6px] bg-white">
+                <div className="divide-y divide-line rounded-xl border border-line bg-white">
                   {geoResults.map((place, pIdx) => (
                     <button
                       key={`${place.lat}-${place.lng}-${pIdx}`}
                       type="button"
-                      onMouseDown={(e) => {
-                        e.preventDefault();
+                      onClick={() => {
                         onSelectGeocoded?.(place);
                         setIsOpen(false);
                       }}
-                      className="w-full text-left px-2.5 py-2 hover:bg-[#F7F7F5] flex items-start gap-2 cursor-pointer"
+                      className="flex min-h-11 w-full items-start gap-2 px-3 py-2 text-left hover:bg-blush cursor-pointer"
                     >
-                      <MapPin className="w-3.5 h-3.5 text-[#4B5563] shrink-0 mt-0.5" />
+                      <MapPin className="size-4 text-plum shrink-0 mt-0.5" aria-hidden="true" />
                       <div className="min-w-0">
-                        <p className="text-xs font-semibold text-[#111827] truncate">
+                        <p className="text-base font-bold wrap-anywhere">
                           {place.shortName}
                         </p>
-                        <p className="text-[11px] text-[#4B5563] line-clamp-1">
+                        <p className="text-sm text-muted wrap-anywhere">
                           {place.displayName}
                         </p>
                       </div>
@@ -284,9 +287,9 @@ export default function LocationInput({
                   ))}
                 </div>
               )}
-            </li>
+            </div>
           )}
-        </ul>
+        </div>
       )}
     </div>
   );

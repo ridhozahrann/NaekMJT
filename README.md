@@ -25,6 +25,7 @@ Aplikasi ini menangani dua kendala utama penumpang MJT: jalur *loop* satu arah y
 - **Dijkstra dengan penalti transit:** Mengurutkan opsi rute berdasarkan jumlah pindah bus paling sedikit, lalu jumlah halte dan waktu jalan kaki paling singkat.
 - **Pencarian toleran typo:** Menggunakan `Fuse.js` untuk mencocokkan nama halte resmi maupun 39 entri alias landmark di `src/data/aliases.json`.
 - **Fallback alamat bebas dan peta:** Jika lokasi tidak ada di daftar halte/alias, pengguna dapat mencari alamat melalui OpenStreetMap Nominatim atau menjatuhkan pin di peta Leaflet untuk menghitung jarak halte terdekat (*First Mile* / *Last Mile*) dengan rumus Haversine.
+- **Halte sekitar dan jam operasi:** Pencarian dari alamat atau pin mencoba hingga lima halte terdekat di tiap ujung perjalanan. Jam operasi disaring berdasarkan waktu berangkat dalam WIB. Jam di data berlaku dari terminal dan belum memperhitungkan waktu tiba bus di halte atau waktu transit.
 - **Statis tanpa backend:** Seluruh data rute dan riwayat pencarian (`localStorage`) berjalan di browser.
 
 ## Menjalankan Secara Lokal
@@ -40,7 +41,10 @@ Untuk membuat *production build*:
 
 ```bash
 npm run build
+npm run preview
 ```
+
+Preview produksi tersedia di path `/NaekMJT/`. Server pengembangan tetap memakai `/`.
 
 > **Catatan Windows:** Jika PowerShell memblokir `npm.ps1` karena *ExecutionPolicy*, gunakan `npm.cmd install`, `npm.cmd run dev`, dan `npm.cmd run build`.
 

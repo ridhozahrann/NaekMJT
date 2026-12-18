@@ -128,50 +128,50 @@ export default function MapPickerModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/40 flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-label={`Pilih lokasi ${role === 'origin' ? 'asal' : 'tujuan'} di peta`}
     >
-      <div className="w-full max-w-[540px] bg-white border border-[#E5E7EB] rounded-t-[12px] sm:rounded-[12px] overflow-hidden">
+      <div className="max-h-[100dvh] w-full max-w-[540px] overflow-y-auto rounded-t-3xl border border-line bg-white sm:max-h-[calc(100dvh-2rem)] sm:rounded-3xl">
         {/* Header Modal */}
-        <div className="px-4 py-3 border-b border-[#E5E7EB] flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-2 bg-blush px-4 py-3">
           <div>
-            <h2 className="text-sm font-bold text-[#111827]">
+            <h2 className="font-rounded text-lg leading-tight font-extrabold">
               Pilih Lokasi {role === 'origin' ? 'Asal' : 'Tujuan'} di Peta
             </h2>
-            <p className="text-xs text-[#4B5563]">Ketuk peta atau geser pin ke titik lokasi.</p>
+            <p className="mt-1 text-sm text-muted">Ketuk peta atau geser pin ke titik lokasi.</p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup peta"
-            className="w-8 h-8 rounded-[6px] flex items-center justify-center text-[#4B5563] hover:bg-[#F7F7F5] hover:text-[#111827] cursor-pointer"
+            className="grid size-11 shrink-0 place-items-center rounded-xl bg-white text-plum hover:bg-lilac cursor-pointer"
           >
-            <X className="w-4 h-4" />
+            <X className="size-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Area Peta */}
         <div className="relative">
-          <div ref={mapContainerRef} className="w-full h-[300px] sm:h-[340px] bg-[#F7F7F5]" />
+          <div ref={mapContainerRef} className="h-[clamp(170px,38dvh,340px)] w-full bg-paper" />
           <button
             type="button"
             onClick={handleUseMyLocation}
-            className="absolute top-3 right-3 z-[400] inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[7px] bg-white border border-[#E5E7EB] text-xs font-semibold text-[#111827] hover:bg-[#F7F7F5] cursor-pointer"
+            className="absolute top-3 right-3 z-[400] inline-flex min-h-11 items-center gap-2 rounded-2xl border border-line bg-white px-3 text-sm font-bold text-plum hover:bg-blush cursor-pointer"
           >
-            <LocateFixed className="w-3.5 h-3.5" />
+            <LocateFixed className="size-4" aria-hidden="true" />
             Lokasi Saya
           </button>
         </div>
 
         {/* Info Halte Terdekat & Aksi */}
-        <div className="p-4 border-t border-[#E5E7EB] space-y-3 bg-white">
-          {geoError && <p className="text-xs text-[#B91C1C]">{geoError}</p>}
+        <div className="space-y-3 border-t border-line p-4">
+          {geoError && <p role="status" className="text-sm text-red-800">{geoError}</p>}
 
-          <div className="flex items-center justify-between text-xs text-[#4B5563] tabular-nums">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-sm text-muted tabular-nums">
             <span className="inline-flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-[#111827]" />
+              <MapPin className="size-4 text-plum" aria-hidden="true" />
               Koordinat terpilih
             </span>
             <span>
@@ -180,23 +180,23 @@ export default function MapPickerModal({
           </div>
 
           {nearestStop ? (
-            <div className="bg-[#F7F7F5] border border-[#E5E7EB] rounded-[8px] p-3 space-y-1.5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
+            <div className="space-y-1.5 rounded-2xl bg-mint p-3 text-leaf">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <span className="text-sm font-bold">
                   Halte MJT Terdekat
                 </span>
-                <span className="text-xs font-semibold text-[#111827] tabular-nums">
-                  {formatDistance(nearestStop.distanceMeters)} · ~{nearestStop.walkMinutes} mnt jalan
+                <span className="text-sm font-semibold tabular-nums">
+                  {formatDistance(nearestStop.distanceMeters)} · ~{nearestStop.walkMinutes} menit jalan
                 </span>
               </div>
 
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <p className="text-sm font-semibold text-[#111827]">{nearestStop.name}</p>
-                <div className="flex items-center gap-1">
+                <p className="font-bold">{nearestStop.name}</p>
+                <div className="flex flex-wrap items-center gap-1">
                   {nearestStop.corridors.map((c) => (
                     <span
                       key={c.id}
-                      className="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded text-[11px] font-bold tabular-nums"
+                      className="grid min-w-6 place-items-center rounded-md px-1.5 text-sm font-bold tabular-nums"
                       style={{ backgroundColor: c.color, color: c.textColor }}
                     >
                       {c.shortLabel}
@@ -206,13 +206,13 @@ export default function MapPickerModal({
               </div>
 
               {nearestStop.distanceMeters > 3000 && (
-                <p className="text-xs text-[#92400E]">
+                <p className="text-sm text-amber-900">
                   Lokasi cukup jauh dari halte MJT terdekat.
                 </p>
               )}
             </div>
           ) : (
-            <p className="text-xs text-[#4B5563]">
+            <p className="text-sm text-muted">
               Belum ada halte berkoordinat yang dapat dihitung jaraknya.
             </p>
           )}
@@ -221,7 +221,7 @@ export default function MapPickerModal({
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 h-10 rounded-[8px] border border-[#E5E7EB] bg-white text-xs font-semibold text-[#4B5563] hover:text-[#111827] cursor-pointer"
+              className="min-h-11 flex-1 rounded-2xl bg-lilac px-2 py-1.5 text-sm font-bold text-plum hover:bg-blush cursor-pointer"
             >
               Batal
             </button>
@@ -229,7 +229,7 @@ export default function MapPickerModal({
               type="button"
               disabled={!nearestStop}
               onClick={() => onConfirm(coords.lat, coords.lng)}
-              className="flex-[2] h-10 rounded-[8px] bg-[#111827] text-white text-xs font-semibold hover:bg-[#1F2937] disabled:opacity-50 cursor-pointer"
+              className="min-h-11 flex-[2] rounded-2xl bg-plum px-3 py-1.5 text-sm font-bold text-white hover:bg-plum-dark disabled:opacity-50 cursor-pointer"
             >
               Gunakan Lokasi Ini
             </button>

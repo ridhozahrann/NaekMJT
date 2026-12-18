@@ -29,7 +29,7 @@ export function haversineMeters(
 }
 
 export function estimateWalkMinutes(meters: number): number {
-  return Math.max(1, Math.round(meters / 75));
+  return meters === 0 ? 0 : Math.max(1, Math.round(meters / 75));
 }
 
 export function formatDistance(meters: number): string {

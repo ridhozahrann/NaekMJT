@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpDown,
   Bus,
+  ChevronDown,
   Footprints,
   Globe,
   History,
@@ -17,12 +18,13 @@ import MapPickerModal from './components/MapPickerModal';
 import RouteCard from './components/RouteCard';
 import routesJson from './data/routes.json';
 import { findNearestStops, formatDistance, geocodeAddress } from './lib/geo';
-import { buildGraph, findRoutes, hasSameStopOverlap } from './lib/routing';
+import { buildGraph } from './lib/routing';
 import {
   getRecentSearches,
   resolveQuery,
   saveRecentSearch,
 } from './lib/search';
+import { findTrip, getBandungDeparture } from './lib/trip';
 import type {
   Corridor,
   GeocodedPlace,
@@ -41,6 +43,16 @@ const QUICK_EXAMPLES = [
   { label: 'Soreang → Gedung Sate', origin: 'Soreang', destination: 'Gedung Sate' },
   { label: 'TSM → Stasiun Bandung', origin: 'TSM', destination: 'Stasiun Bandung' },
 ];
+
+const departureLabel = new Intl.DateTimeFormat('id-ID', {
+  dateStyle: 'medium',
+  timeStyle: 'short',
+  timeZone: 'UTC',
+});
+
+function formatDeparture(departure: string) {
+  return `${departureLabel.format(new Date(`${departure}Z`))} WIB`;
+}
 
 type ActiveTab = 'search' | 'corridors';
 
@@ -79,8 +91,10 @@ export default function App() {
   const [originItem, setOriginItem] = useState<SearchItem | null>(null);
   const [destinationText, setDestinationText] = useState('');
   const [destinationItem, setDestinationItem] = useState<SearchItem | null>(null);
+  const [departure, setDeparture] = useState('');
 
   const [results, setResults] = useState<RouteOption[] | null>(null);
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [fallbackTarget, setFallbackTarget] = useState<{
     role: 'origin' | 'destination';
@@ -88,7 +102,12 @@ export default function App() {
   } | null>(null);
   const [fallbackLoading, setFallbackLoading] = useState(false);
 
-  const [searchedPair, setSearchedPair] = useState<{ from: string; to: string } | null>(null);
+  const [searchedPair, setSearchedPair] = useState<{
+    from: string;
+    to: string;
+    departure: string;
+    outsideHours: boolean;
+  } | null>(null);
   const [activeMiles, setActiveMiles] = useState<{
     origin: SearchItem['mileInfo'] | null;
     destination: SearchItem['mileInfo'] | null;
@@ -96,6 +115,13 @@ export default function App() {
 
   const [mapPickerRole, setMapPickerRole] = useState<'origin' | 'destination' | null>(null);
   const [recentSearches, setRecentSearches] = useState<RecentSearch[]>(() => getRecentSearches());
+
+  useEffect(() => {
+    const heading = resultsHeading.current;
+    if (!results?.length || !heading) return;
+    heading.focus({ preventScroll: true });
+    heading.scrollIntoView({ block: 'start' });
+  }, [results]);
 
   function executeSearch(
     resolvedOrigin: SearchItem | null,
@@ -138,35 +164,35 @@ export default function App() {
     setOriginText(from.title);
     setDestinationItem(to);
     setDestinationText(to.title);
-    setActiveMiles({
-      origin: from.mileInfo ?? null,
-      destination: to.mileInfo ?? null,
+    const requestedDeparture = departure || getBandungDeparture();
+    const trip = findTrip(graph, routesData, from, to, requestedDeparture);
+    if (trip.kind !== 'found') {
+      setResults([]);
+      setSearchedPair(null);
+      setActiveMiles({ origin: null, destination: null });
+      setStatusMessage(trip.kind === 'same-stop'
+        ? 'Titik asal dan tujuan berada di halte yang sama.'
+        : 'Belum ditemukan rute terhubung antara kedua lokasi tersebut.');
+      return;
+    }
+
+    setSearchedPair({
+      from: from.title,
+      to: to.title,
+      departure: requestedDeparture,
+      outsideHours: trip.outsideHours,
     });
-
-    if (hasSameStopOverlap(from.stopIds, to.stopIds)) {
-      setResults([]);
-      setSearchedPair({ from: from.title, to: to.title });
-      setStatusMessage('Titik asal dan tujuan berada di halte yang sama.');
-      return;
-    }
-
-    const found = findRoutes(graph, from.stopIds, to.stopIds, 3);
-    setSearchedPair({ from: from.title, to: to.title });
-
-    if (found.length === 0) {
-      setResults([]);
-      setStatusMessage('Belum ditemukan rute terhubung antara kedua lokasi tersebut.');
-      return;
-    }
-
+    setActiveMiles({ origin: trip.originMile, destination: trip.destinationMile });
     setStatusMessage(null);
-    setResults(found);
+    setResults(trip.options);
     setRecentSearches(
       saveRecentSearch({
         originTitle: from.title,
         originStopIds: from.stopIds,
+        originMileInfo: from.mileInfo,
         destinationTitle: to.title,
         destinationStopIds: to.stopIds,
+        destinationMileInfo: to.mileInfo,
       }),
     );
   }
@@ -216,21 +242,23 @@ export default function App() {
   function handleRecentClick(recent: RecentSearch) {
     const fromItem: SearchItem = {
       id: `recent-from-${recent.timestamp}`,
-      kind: 'stop',
+      kind: recent.originMileInfo ? 'address' : 'stop',
       title: recent.originTitle,
       subtitle: '',
       keywords: [recent.originTitle],
       stopIds: recent.originStopIds,
       corridors: [],
+      mileInfo: recent.originMileInfo,
     };
     const toItem: SearchItem = {
       id: `recent-to-${recent.timestamp}`,
-      kind: 'stop',
+      kind: recent.destinationMileInfo ? 'address' : 'stop',
       title: recent.destinationTitle,
       subtitle: '',
       keywords: [recent.destinationTitle],
       stopIds: recent.destinationStopIds,
       corridors: [],
+      mileInfo: recent.destinationMileInfo,
     };
     executeSearch(fromItem, toItem, recent.originTitle, recent.destinationTitle);
   }
@@ -329,52 +357,47 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F7F5] text-[#111827] px-4 py-5">
+    <div className="min-h-screen bg-paper px-3 py-4 sm:px-4 sm:py-6">
       <main className="max-w-[540px] mx-auto space-y-4">
-        {/* Header */}
-        <header className="bg-white border border-[#E5E7EB] rounded-[10px] p-4 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-[8px] bg-[#111827] text-white flex items-center justify-center shrink-0">
-              <Bus className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="text-lg font-bold tracking-tight leading-tight">NaekMJT</h1>
-              <p className="text-xs text-[#4B5563]">Panduan Rute Metro Jabar Trans</p>
-            </div>
+        <header className="flex items-center gap-3 rounded-3xl border border-line bg-blush p-4 sm:gap-4 sm:p-5">
+          <div aria-hidden="true" className="relative grid size-14 shrink-0 rotate-[-6deg] place-items-center rounded-[19px] border-2 border-white bg-peach text-plum sm:size-16">
+            <Bus className="size-8" strokeWidth={2.2} />
+            <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-white" />
           </div>
-
-          <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-[6px] border border-[#E5E7EB] bg-[#F7F7F5] text-[#4B5563] tabular-nums">
-            {routesData.corridors.length} Rute
-          </span>
+          <div>
+            <h1 className="font-rounded text-[28px] leading-none font-extrabold tracking-tight sm:text-4xl">NaekMJT</h1>
+            <p className="mt-1 text-sm font-medium text-muted">Panduan Metro Jabar Trans</p>
+          </div>
         </header>
 
-        {/* Tab Navigasi */}
         <nav
           aria-label="Navigasi utama"
-          className="grid grid-cols-2 gap-1.5 bg-white border border-[#E5E7EB] rounded-[10px] p-1.5"
+          className="grid grid-cols-2 gap-1 bg-white border border-line rounded-[20px] p-1.5"
         >
           <button
             type="button"
+            aria-pressed={activeTab === 'search'}
             onClick={() => setActiveTab('search')}
-            className={`h-9 rounded-[7px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+            className={`min-h-11 rounded-2xl px-1 text-sm font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
               activeTab === 'search'
-                ? 'bg-[#111827] text-white'
-                : 'text-[#4B5563] hover:text-[#111827] hover:bg-[#F7F7F5]'
+                ? 'bg-plum text-white'
+                : 'text-muted hover:bg-blush'
             }`}
           >
-            <Search className="w-3.5 h-3.5" />
+            <Search className="size-4 shrink-0" aria-hidden="true" />
             Cari Rute
           </button>
           <button
             type="button"
+            aria-pressed={activeTab === 'corridors'}
             onClick={() => setActiveTab('corridors')}
-            className={`h-9 rounded-[7px] text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+            className={`min-h-11 rounded-2xl px-1 text-sm font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
               activeTab === 'corridors'
-                ? 'bg-[#111827] text-white'
-                : 'text-[#4B5563] hover:text-[#111827] hover:bg-[#F7F7F5]'
+                ? 'bg-plum text-white'
+                : 'text-muted hover:bg-blush'
             }`}
           >
-            <List className="w-3.5 h-3.5" />
+            <List className="size-4 shrink-0" aria-hidden="true" />
             Daftar Koridor
           </button>
         </nav>
@@ -382,11 +405,11 @@ export default function App() {
         {activeTab === 'search' ? (
           <>
             {/* Form Pencarian */}
-            <section className="bg-white border border-[#E5E7EB] rounded-[10px] p-4">
+            <section aria-label="Pencarian rute" className="bg-white border border-line rounded-3xl p-4">
               <form onSubmit={handleSubmit} className="space-y-3">
                 <LocationInput
                   label="Asal"
-                  placeholder="Halte, landmark, atau alamat bebas..."
+                  placeholder="Halte, tempat, atau alamat"
                   value={originText}
                   selectedItem={originItem}
                   onTextChange={(val) => {
@@ -405,20 +428,21 @@ export default function App() {
                   onSelectGeocoded={(place) => handleSelectGeocoded('origin', place)}
                 />
 
-                <div className="flex justify-end -my-1">
+                <div className="flex items-center justify-end gap-3">
+                  <span aria-hidden="true" className="flex-1 border-t-2 border-dashed border-line" />
                   <button
                     type="button"
                     onClick={handleSwap}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[6px] border border-[#E5E7EB] bg-[#F7F7F5] text-xs font-medium text-[#111827] hover:bg-[#EFEFEA] cursor-pointer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-lilac px-4 text-sm font-bold text-plum hover:bg-blush cursor-pointer"
                   >
-                    <ArrowUpDown className="w-3.5 h-3.5" />
+                    <ArrowUpDown className="size-[18px]" aria-hidden="true" />
                     Tukar arah
                   </button>
                 </div>
 
                 <LocationInput
                   label="Tujuan"
-                  placeholder="Halte, landmark, atau alamat bebas..."
+                  placeholder="Halte, tempat, atau alamat"
                   value={destinationText}
                   selectedItem={destinationItem}
                   onTextChange={(val) => {
@@ -437,11 +461,35 @@ export default function App() {
                   onSelectGeocoded={(place) => handleSelectGeocoded('destination', place)}
                 />
 
+                <details className="group rounded-2xl border border-line bg-paper text-sm">
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-2xl px-3 py-2 font-semibold text-muted [&::-webkit-details-marker]:hidden">
+                    Berangkat {departure ? formatDeparture(departure) : 'sekarang (WIB)'}
+                    <ChevronDown className="size-4 shrink-0 group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <div className="min-w-0 space-y-2 px-3 pb-3">
+                    <label htmlFor="departure" className="block text-sm font-semibold">
+                      Tanggal dan jam berangkat (WIB)
+                    </label>
+                    <input
+                      id="departure"
+                      type="datetime-local"
+                      value={departure || getBandungDeparture()}
+                      onChange={(event) => setDeparture(event.currentTarget.value)}
+                      className="min-h-11 w-full min-w-0 rounded-xl border border-line bg-white px-2 text-base"
+                    />
+                    {departure && (
+                      <button type="button" onClick={() => setDeparture('')} className="block min-h-11 rounded-lg text-sm font-semibold text-plum underline">
+                        Berangkat sekarang
+                      </button>
+                    )}
+                  </div>
+                </details>
+
                 <button
                   type="submit"
-                  className="w-full h-11 rounded-[8px] bg-[#111827] text-white text-sm font-semibold flex items-center justify-center gap-2 hover:bg-[#1F2937] active:bg-[#030712] cursor-pointer"
+                  className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-plum px-4 text-base font-bold text-white hover:bg-plum-dark"
                 >
-                  <Search className="w-4 h-4" />
+                  <Search className="size-[18px]" aria-hidden="true" />
                   Cari Rute
                 </button>
               </form>
@@ -450,17 +498,15 @@ export default function App() {
             {/* Contoh Cepat & Riwayat */}
             {results === null && !statusMessage && (
               <section className="space-y-3">
-                <div className="bg-white border border-[#E5E7EB] rounded-[10px] p-4 space-y-2.5">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
-                    Coba Rute Populer
-                  </p>
+                <div className="rounded-3xl border border-line bg-white p-4 space-y-2.5">
+                  <h2 className="font-rounded text-base font-bold">Coba rute populer</h2>
                   <div className="flex flex-wrap gap-2">
                     {QUICK_EXAMPLES.map((example) => (
                       <button
                         key={example.label}
                         type="button"
                         onClick={() => handleQuickExample(example.origin, example.destination)}
-                        className="px-3 py-1.5 rounded-[6px] border border-[#E5E7EB] bg-[#F7F7F5] text-xs font-medium text-[#111827] hover:bg-[#EFEFEA] cursor-pointer"
+                        className="min-h-11 max-w-full rounded-2xl bg-peach px-3 py-2 text-left text-sm font-semibold text-ink hover:bg-blush cursor-pointer"
                       >
                         {example.label}
                       </button>
@@ -469,22 +515,22 @@ export default function App() {
                 </div>
 
                 {recentSearches.length > 0 && (
-                  <div className="bg-white border border-[#E5E7EB] rounded-[10px] p-4 space-y-2.5">
-                    <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#4B5563]">
-                      <History className="w-3.5 h-3.5" />
-                      Pencarian Terakhir
-                    </div>
-                    <div className="divide-y divide-[#F3F4F6] border border-[#E5E7EB] rounded-[8px]">
+                  <div className="rounded-3xl border border-line bg-white p-4 space-y-2.5">
+                    <h2 className="flex items-center gap-2 font-rounded text-base font-bold">
+                      <History className="size-4 text-plum" aria-hidden="true" />
+                      Pencarian terakhir
+                    </h2>
+                    <div className="divide-y divide-line">
                       {recentSearches.map((recent) => (
                         <button
                           key={`${recent.originTitle}-${recent.destinationTitle}-${recent.timestamp}`}
                           type="button"
                           onClick={() => handleRecentClick(recent)}
-                          className="w-full px-3 py-2 text-left text-xs font-medium text-[#111827] hover:bg-[#F7F7F5] flex items-center justify-between gap-2 cursor-pointer"
+                          className="min-h-11 w-full rounded-xl px-2 py-2 text-left text-sm font-semibold text-ink hover:bg-blush cursor-pointer"
                         >
-                          <span className="truncate">
+                          <span className="wrap-anywhere">
                             {recent.originTitle}{' '}
-                            <ArrowRight className="inline w-3 h-3 mx-1 text-[#6B7280]" />{' '}
+                            <ArrowRight className="inline size-4 mx-0.5 text-plum" aria-hidden="true" />{' '}
                             {recent.destinationTitle}
                           </span>
                         </button>
@@ -497,15 +543,15 @@ export default function App() {
 
             {/* Pesan Status & Fallback */}
             {statusMessage && (
-              <div className="bg-white border border-[#E5E7EB] rounded-[10px] p-4 space-y-3">
-                <p className="text-sm text-[#4B5563]">{statusMessage}</p>
+              <div role="status" className="rounded-3xl border border-line bg-white p-4 space-y-3">
+                <p className="text-sm text-muted">{statusMessage}</p>
                 {fallbackTarget && (
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
                       onClick={() => void handleFallbackGeocode()}
                       disabled={fallbackLoading}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[7px] bg-[#111827] text-white text-xs font-semibold hover:bg-[#1F2937] cursor-pointer disabled:opacity-60"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-plum px-3 py-2 text-sm font-semibold text-white hover:bg-plum-dark cursor-pointer disabled:opacity-60"
                     >
                       {fallbackLoading ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -517,7 +563,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setMapPickerRole(fallbackTarget.role)}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[7px] border border-[#E5E7EB] bg-[#F7F7F5] text-xs font-semibold text-[#111827] hover:bg-[#EFEFEA] cursor-pointer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-2xl bg-lilac px-3 py-2 text-sm font-semibold text-plum hover:bg-blush cursor-pointer"
                     >
                       <MapIcon className="w-3.5 h-3.5" />
                       Pilih di Peta
@@ -528,39 +574,41 @@ export default function App() {
             )}
 
             {/* Hasil Rute */}
-            {results && results.length > 0 && (
-              <section className="space-y-3">
-                {searchedPair && (
-                  <div className="flex items-center justify-between px-1">
-                    <p className="text-xs font-medium text-[#4B5563]">
-                      Rute dari{' '}
-                      <span className="font-semibold text-[#111827]">{searchedPair.from}</span> ke{' '}
-                      <span className="font-semibold text-[#111827]">{searchedPair.to}</span>
-                    </p>
-                    <span className="text-xs text-[#6B7280] tabular-nums">
-                      {results.length} opsi
-                    </span>
+            {results && results.length > 0 && searchedPair && (
+              <section className="space-y-3" aria-labelledby="route-results">
+                <div className="px-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <h2 id="route-results" ref={resultsHeading} tabIndex={-1} className="scroll-mt-4 font-rounded text-xl leading-snug font-extrabold wrap-anywhere">
+                      {searchedPair.from} ke {searchedPair.to}
+                    </h2>
+                    <span className="shrink-0 rounded-full bg-lilac px-2.5 py-1 text-sm font-bold text-plum">{results.length} opsi</span>
                   </div>
-                )}
+                  <p className="mt-1 text-sm text-muted">Berangkat {formatDeparture(searchedPair.departure)}</p>
+                </div>
+
+                {searchedPair.outsideHours ? (
+                  <p role="status" className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+                    Ada koridor yang berada di luar jam operasional pada waktu pilihanmu. Rute di bawah ini hanya untuk acuan. Ubah waktu berangkat untuk mencari lagi.
+                  </p>
+                ) : null}
 
                 {(activeMiles.origin || activeMiles.destination) && (
-                  <div className="bg-white border border-[#E5E7EB] rounded-[10px] p-3.5 space-y-2">
+                  <div className="space-y-2 rounded-2xl bg-mint p-3.5 text-leaf">
                     {[activeMiles.origin, activeMiles.destination].map((mile) => {
                       if (!mile) return null;
                       return (
-                        <div key={mile.role} className="flex items-start gap-2.5 text-xs">
-                          <Footprints className="w-4 h-4 text-[#4B5563] shrink-0 mt-0.5" />
-                          <p className="text-[#4B5563] leading-relaxed">
-                            <span className="font-semibold text-[#111827]">
-                              {mile.role === 'origin' ? 'First Mile' : 'Last Mile'}:
+                        <div key={mile.role} className="flex items-start gap-2.5 text-sm">
+                          <Footprints className="size-[18px] shrink-0 mt-0.5" aria-hidden="true" />
+                          <p className="leading-relaxed">
+                            <span className="font-bold">
+                              {mile.role === 'origin' ? 'Jalan ke halte' : 'Jalan dari halte'}
                             </span>{' '}
-                            Alamat tidak dilewati langsung oleh MJT. Halte terdekat:{' '}
-                            <span className="font-semibold text-[#111827]">
+                            <span className="font-bold">
                               {mile.nearestStop.name}
                             </span>{' '}
                             <span className="tabular-nums">
                               (±{formatDistance(mile.nearestStop.distanceMeters)} / ~
-                              {mile.nearestStop.walkMinutes} menit jalan kaki)
+                              {mile.nearestStop.walkMinutes} menit jalan kaki, perkiraan garis lurus)
                             </span>
                             .
                           </p>
@@ -571,8 +619,19 @@ export default function App() {
                 )}
 
                 {results.map((option, idx) => (
-                  <RouteCard key={option.id} option={option} isPrimary={idx === 0} />
+                  <RouteCard
+                    key={option.id}
+                    option={option}
+                    departure={searchedPair.departure}
+                    outsideHours={searchedPair.outsideHours}
+                    isPrimary={idx === 0 && !searchedPair.outsideHours}
+                  />
                 ))}
+                {!searchedPair.outsideHours && (
+                  <p className="px-1 text-sm text-muted">
+                    Jam operasi berlaku dari terminal. Cek kembali waktu bus di halte dan saat transit.
+                  </p>
+                )}
               </section>
             )}
           </>
@@ -580,8 +639,8 @@ export default function App() {
           <CorridorExplorer routesData={routesData} onPickStop={handlePickStopFromExplorer} />
         )}
 
-        <footer className="text-center text-[11px] text-[#6B7280] py-2">
-          Mencakup seluruh 8 rute resmi Metro Jabar Trans: Koridor 1–6 serta Feeder FD1 &amp; FD2.
+        <footer className="py-2 text-center text-sm text-muted">
+          8 rute MJT · Koridor 1–6 dan Feeder FD1 &amp; FD2
         </footer>
       </main>
 

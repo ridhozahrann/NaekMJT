@@ -162,7 +162,9 @@ export interface SearchItem {
 export interface RecentSearch {
   originTitle: string;
   originStopIds: string[];
+  originMileInfo?: MileInfo;
   destinationTitle: string;
   destinationStopIds: string[];
+  destinationMileInfo?: MileInfo;
   timestamp: number;
 }
