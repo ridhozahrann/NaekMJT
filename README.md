@@ -26,6 +26,8 @@ Aplikasi ini menangani dua kendala utama penumpang MJT: jalur *loop* satu arah y
 - **Pencarian toleran typo:** Menggunakan `Fuse.js` untuk mencocokkan nama halte resmi maupun 39 entri alias landmark di `src/data/aliases.json`.
 - **Fallback alamat bebas dan peta:** Jika lokasi tidak ada di daftar halte/alias, pengguna dapat mencari alamat melalui OpenStreetMap Nominatim atau menjatuhkan pin di peta Leaflet untuk menghitung jarak halte terdekat (*First Mile* / *Last Mile*) dengan rumus Haversine.
 - **Halte sekitar dan jam operasi:** Pencarian dari alamat atau pin mencoba hingga lima halte terdekat di tiap ujung perjalanan. Jam operasi disaring berdasarkan waktu berangkat dalam WIB. Jam di data berlaku dari terminal dan belum memperhitungkan waktu tiba bus di halte atau waktu transit.
+- **Estimasi durasi perjalanan:** Menjumlahkan perkiraan waktu di bus, waktu tunggu setiap kali naik bus, dan jalan kaki (termasuk dari atau ke alamat). Asumsi waktu di bus 2–4 menit antarhalte, disesuaikan untuk jarak yang lebih jauh dengan asumsi kecepatan 15–30 km/jam berdasarkan garis lurus. Waktu tunggu diasumsikan 5–15 menit per naik bus.
+- **Lacak bus:** Buka [Passenger Information System MJT](https://mjt.trans.my.id/pis/web) atau unduh aplikasi Metro Jabar Trans di [Google Play](https://play.google.com/store/apps/details?id=ngi.muchi.mjt) dan [App Store](https://apps.apple.com/id/app/metro-jabar-trans/id6749563731). Pelacakan real-time dilakukan lewat layanan resmi MJT.
 - **Statis tanpa backend:** Seluruh data rute dan riwayat pencarian (`localStorage`) berjalan di browser.
 
 ## Menjalankan Secara Lokal

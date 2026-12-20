@@ -17,6 +17,7 @@ import {
   Star,
   X,
 } from 'lucide-react';
+import BusTrackingLinks from './components/BusTrackingLinks';
 import CorridorExplorer from './components/CorridorExplorer';
 import LocationInput from './components/LocationInput';
 import RouteCard from './components/RouteCard';
@@ -527,6 +528,9 @@ export default function App() {
     }
   }
 
+  const accessWalkMinutes = (activeMiles.origin?.nearestStop.walkMinutes ?? 0)
+    + (activeMiles.destination?.nearestStop.walkMinutes ?? 0);
+
   return (
     <div className="min-h-screen bg-paper px-3 py-4 sm:px-4 sm:py-6">
       <main className="max-w-[540px] mx-auto space-y-4">
@@ -667,6 +671,8 @@ export default function App() {
                 </button>
               </form>
             </section>
+
+            {!results?.length && <BusTrackingLinks />}
 
             {/* Contoh Cepat, Favorit & Riwayat */}
             {results === null && !statusMessage && (
@@ -837,6 +843,8 @@ export default function App() {
                   </p>
                 ) : null}
 
+                <BusTrackingLinks />
+
                 {(activeMiles.origin || activeMiles.destination) && (
                   <div className="space-y-2 rounded-2xl bg-mint p-3.5 text-leaf">
                     {[activeMiles.origin, activeMiles.destination].map((mile) => {
@@ -895,6 +903,7 @@ export default function App() {
                     departure={searchedPair.departure}
                     outsideHours={searchedPair.outsideHours}
                     isPrimary={idx === 0 && !searchedPair.outsideHours}
+                    accessWalkMinutes={accessWalkMinutes}
                     onOpenMap={setMapRouteOption}
                   />
                 ))}
@@ -907,7 +916,10 @@ export default function App() {
             )}
           </>
         ) : (
-          <CorridorExplorer routesData={routesData} onPickStop={handlePickStopFromExplorer} />
+          <>
+            <BusTrackingLinks />
+            <CorridorExplorer routesData={routesData} onPickStop={handlePickStopFromExplorer} />
+          </>
         )}
 
         <footer className="py-2 text-center text-sm text-muted">

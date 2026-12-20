@@ -11,6 +11,7 @@ import {
   Map as MapIcon,
 } from 'lucide-react';
 import { buildGoogleMapsWalkUrl } from '../lib/geo';
+import { estimateTripDuration, formatDurationRange } from '../lib/duration';
 import { getServiceWindow, isOperating } from '../lib/trip';
 import type { Corridor, RideSegment, RouteOption } from '../types/transit';
 
@@ -19,6 +20,7 @@ interface RouteCardProps {
   isPrimary: boolean;
   departure: string;
   outsideHours: boolean;
+  accessWalkMinutes: number;
   onOpenMap?: (option: RouteOption) => void;
 }
 
@@ -27,6 +29,7 @@ export default function RouteCard({
   isPrimary,
   departure,
   outsideHours,
+  accessWalkMinutes,
   onOpenMap,
 }: RouteCardProps) {
   const [expandedSegments, setExpandedSegments] = useState<Record<number, boolean>>({});
@@ -49,6 +52,7 @@ export default function RouteCard({
   }
 
   if (!firstRide) return null;
+  const duration = estimateTripDuration(option, accessWalkMinutes);
 
   return (
     <article
@@ -85,13 +89,23 @@ export default function RouteCard({
           </div>
         </div>
 
+        <div className="flex items-start gap-2 rounded-xl bg-white px-3 py-2.5 text-ink">
+          <Clock className="mt-0.5 size-[18px] shrink-0 text-plum" aria-hidden="true" />
+          <div className="min-w-0">
+            <p className="text-sm font-semibold text-muted">
+              {outsideHours ? 'Estimasi saat bus beroperasi' : 'Estimasi durasi perjalanan'}
+            </p>
+            <p className="text-lg leading-snug font-extrabold tabular-nums">{formatDurationRange(duration.total)}</p>
+          </div>
+        </div>
+
         <div className="flex flex-wrap items-end justify-between gap-2 border-t border-line pt-2.5 text-sm text-muted">
           <div className="space-y-1">
             <p className="wrap-anywhere">
               Turun di <strong className="font-bold text-ink">{lastRide.toStop.name}</strong>
             </p>
             <p className="tabular-nums">
-              {option.totalStops} halte{option.walkMinutes > 0 && ` · ~${option.walkMinutes} menit jalan kaki`}
+              {option.totalStops} halte{duration.walkMinutes > 0 && ` · ~${duration.walkMinutes} menit jalan kaki`}
             </p>
           </div>
           {onOpenMap && (
@@ -127,6 +141,29 @@ export default function RouteCard({
           )}
           <ChevronDown aria-hidden="true" className="size-[18px] shrink-0 group-open:rotate-180" />
         </summary>
+
+        <div className="mt-2 space-y-2 rounded-2xl bg-paper px-3 py-3 text-sm text-muted">
+          <p className="font-bold text-ink">Rincian estimasi durasi</p>
+          <dl className="space-y-1">
+            <div className="flex items-start justify-between gap-3">
+              <dt>Di bus</dt>
+              <dd className="text-right font-semibold tabular-nums">{formatDurationRange(duration.ride)}</dd>
+            </div>
+            <div className="flex items-start justify-between gap-3">
+              <dt>Menunggu bus</dt>
+              <dd className="text-right font-semibold tabular-nums">{formatDurationRange(duration.wait)}</dd>
+            </div>
+            <div className="flex items-start justify-between gap-3">
+              <dt>Jalan kaki</dt>
+              <dd className="text-right font-semibold tabular-nums">{duration.walkMinutes} menit</dd>
+            </div>
+          </dl>
+          <p className="leading-relaxed">
+            Asumsi 2–4 menit antarhalte atau lebih lama berdasarkan jarak garis lurus
+            (15–30 km/jam), serta 5–15 menit menunggu setiap kali naik bus.
+            Durasi aktual bergantung pada lalu lintas dan jadwal bus.
+          </p>
+        </div>
 
         <div className="space-y-3 px-1 pt-3">
           {option.segments.map((segment, index) => {
