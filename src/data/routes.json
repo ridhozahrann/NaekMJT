@@ -51,8 +51,8 @@
             {
               "id": "simpang-pasirkoja-1-to-soreang",
               "name": "Simpang Pasirkoja",
-              "lat": null,
-              "lng": null
+              "lat": -6.92993,
+              "lng": 107.577006
             },
             {
               "id": "spbu-pasir-koja-1-to-soreang",
@@ -129,8 +129,8 @@
             {
               "id": "perpustakaan-kabupaten-bandung-1-to-leuwipanjang",
               "name": "Perpustakaan Kabupaten Bandung",
-              "lat": null,
-              "lng": null
+              "lat": -7.019283,
+              "lng": 107.527057
             },
             {
               "id": "hotel-soreang-b-1-to-leuwipanjang",
@@ -141,8 +141,8 @@
             {
               "id": "sumbersari-junction-1-to-leuwipanjang",
               "name": "Sumbersari Junction",
-              "lat": null,
-              "lng": null
+              "lat": -6.932366,
+              "lng": 107.576695
             },
             {
               "id": "pasar-induk-caringin-1-to-leuwipanjang",
@@ -153,8 +153,8 @@
             {
               "id": "leuwipanjang-soetta-1-to-leuwipanjang",
               "name": "Leuwipanjang Soetta",
-              "lat": null,
-              "lng": null
+              "lat": -6.946792,
+              "lng": 107.593445
             },
             {
               "id": "terminal-leuwipanjang-1-to-leuwipanjang",
@@ -271,8 +271,8 @@
             {
               "id": "rancabelut-a-2-to-alun-alun",
               "name": "Rancabelut A",
-              "lat": null,
-              "lng": null
+              "lat": -6.868734,
+              "lng": 107.527238
             },
             {
               "id": "pln-cisangkan-a-2-to-alun-alun",
@@ -307,8 +307,8 @@
             {
               "id": "sman-13-a-2-to-alun-alun",
               "name": "SMAN 13 A",
-              "lat": null,
-              "lng": null
+              "lat": -6.903325,
+              "lng": 107.564836
             },
             {
               "id": "paledang-2-to-alun-alun",
@@ -325,8 +325,8 @@
             {
               "id": "telkom-rajawali-2-to-alun-alun",
               "name": "Telkom Rajawali",
-              "lat": null,
-              "lng": null
+              "lat": -6.912732,
+              "lng": 107.575483
             },
             {
               "id": "rajawali-1-2-to-alun-alun",
@@ -337,8 +337,8 @@
             {
               "id": "dungus-cariang-2-to-alun-alun",
               "name": "Dungus Cariang",
-              "lat": null,
-              "lng": null
+              "lat": -6.914479,
+              "lng": 107.580514
             },
             {
               "id": "sma-trinitas-2-to-alun-alun",
@@ -349,8 +349,8 @@
             {
               "id": "rs-kebon-jati-2-to-alun-alun",
               "name": "RS Kebon Jati",
-              "lat": null,
-              "lng": null
+              "lat": -6.915942,
+              "lng": 107.596369
             },
             {
               "id": "sma-pasundan-2-to-alun-alun",
@@ -433,8 +433,8 @@
             {
               "id": "sman-13-b-2-to-kbp",
               "name": "SMAN 13 B",
-              "lat": null,
-              "lng": null
+              "lat": -6.903325,
+              "lng": 107.564836
             },
             {
               "id": "cilember-2-to-kbp",
@@ -457,8 +457,8 @@
             {
               "id": "smpn-6-2-to-kbp",
               "name": "SMPN 6",
-              "lat": null,
-              "lng": null
+              "lat": -6.87732,
+              "lng": 107.545278
             },
             {
               "id": "gedung-4-2-to-kbp",
@@ -481,8 +481,8 @@
             {
               "id": "rancabelut-b-2-to-kbp",
               "name": "Rancabelut B",
-              "lat": null,
-              "lng": null
+              "lat": -6.868734,
+              "lng": 107.527238
             },
             {
               "id": "padasuka-indah-b-2-to-kbp",
@@ -600,8 +600,8 @@
             {
               "id": "bubur-ayam-haji-amid-3-to-bec",
               "name": "Bubur Ayam Haji Amid",
-              "lat": null,
-              "lng": null
+              "lat": -6.994794,
+              "lng": 107.630627
             },
             {
               "id": "borma-bojongsoang-3-to-bec",
@@ -642,8 +642,8 @@
             {
               "id": "pt-medal-sekarwangi-3-to-bec",
               "name": "PT Medal Sekarwangi",
-              "lat": null,
-              "lng": null
+              "lat": -6.948483,
+              "lng": 107.632326
             },
             {
               "id": "bangunan-mart-a-3-to-bec",
@@ -690,14 +690,14 @@
             {
               "id": "sekolah-moh-toha-3-to-bec",
               "name": "Sekolah Moh. Toha",
-              "lat": null,
-              "lng": null
+              "lat": -6.929221,
+              "lng": 107.607201
             },
             {
               "id": "itc-kebon-kelapa-3-to-bec",
               "name": "ITC Kebon Kelapa",
-              "lat": null,
-              "lng": null
+              "lat": -6.926731,
+              "lng": 107.605909
             },
             {
               "id": "grand-yogya-kepatihan-3-to-bec",
@@ -744,8 +744,8 @@
             {
               "id": "pasar-bunga-wastukencana-3-to-bec",
               "name": "Pasar Bunga Wastukencana",
-              "lat": null,
-              "lng": null
+              "lat": -6.904719,
+              "lng": 107.607422
             },
             {
               "id": "istana-bec-3-to-bec",
@@ -798,8 +798,8 @@
             {
               "id": "lapang-tegallega-3-to-baleendah",
               "name": "Lapang Tegallega",
-              "lat": null,
-              "lng": null
+              "lat": -6.934006,
+              "lng": 107.60333
             },
             {
               "id": "pt-inti-3-to-baleendah",
@@ -840,8 +840,8 @@
             {
               "id": "buah-batu-3-to-baleendah",
               "name": "Buah Batu",
-              "lat": null,
-              "lng": null
+              "lat": -6.943651,
+              "lng": 107.628787
             },
             {
               "id": "swadharma-bni-3-to-baleendah",
@@ -971,8 +971,8 @@
             {
               "id": "rs-immanuel-a-4-to-dago",
               "name": "RS Immanuel A",
-              "lat": null,
-              "lng": null
+              "lat": -6.935807,
+              "lng": 107.59648
             },
             {
               "id": "taman-tegallega-4-to-dago",
@@ -989,8 +989,8 @@
             {
               "id": "rsia-astana-anyar-4-to-dago",
               "name": "RSIA Astana Anyar",
-              "lat": null,
-              "lng": null
+              "lat": -6.929373,
+              "lng": 107.600639
             },
             {
               "id": "stasiun-hall-4-to-dago",
@@ -1013,14 +1013,14 @@
             {
               "id": "bandung-electronic-centre-4-to-dago",
               "name": "Bandung Electronic Centre",
-              "lat": null,
-              "lng": null
+              "lat": -6.908157,
+              "lng": 107.609429
             },
             {
               "id": "hotel-the-101-a-4-to-dago",
               "name": "Hotel The 101 A",
-              "lat": null,
-              "lng": null
+              "lat": -6.906368,
+              "lng": 107.610232
             },
             {
               "id": "taman-radio-a-4-to-dago",
@@ -1031,8 +1031,8 @@
             {
               "id": "kartika-sari-a-4-to-dago",
               "name": "Kartika Sari A",
-              "lat": null,
-              "lng": null
+              "lat": -6.897446,
+              "lng": 107.612372
             },
             {
               "id": "rs-santo-borromeus-a-4-to-dago",
@@ -1073,8 +1073,8 @@
             {
               "id": "kartika-sari-b-4-to-leuwipanjang",
               "name": "Kartika Sari B",
-              "lat": null,
-              "lng": null
+              "lat": -6.897446,
+              "lng": 107.612372
             },
             {
               "id": "taman-radio-b-4-to-leuwipanjang",
@@ -1085,8 +1085,8 @@
             {
               "id": "hotel-the-101-b-4-to-leuwipanjang",
               "name": "Hotel The 101 B",
-              "lat": null,
-              "lng": null
+              "lat": -6.906368,
+              "lng": 107.610232
             },
             {
               "id": "bandung-indah-plaza-4-to-leuwipanjang",
@@ -1097,8 +1097,8 @@
             {
               "id": "santa-angela-4-to-leuwipanjang",
               "name": "Santa Angela",
-              "lat": null,
-              "lng": null
+              "lat": -6.912738,
+              "lng": 107.610513
             },
             {
               "id": "bank-indonesia-4-to-leuwipanjang",
@@ -1121,26 +1121,26 @@
             {
               "id": "ibu-inggit-garnasih-4-to-leuwipanjang",
               "name": "Ibu Inggit Garnasih",
-              "lat": null,
-              "lng": null
+              "lat": -6.931463,
+              "lng": 107.602489
             },
             {
               "id": "pasar-tegallega-4-to-leuwipanjang",
               "name": "Pasar Tegallega",
-              "lat": null,
-              "lng": null
+              "lat": -6.934831,
+              "lng": 107.604833
             },
             {
               "id": "simpang-moh-toha-4-to-leuwipanjang",
               "name": "Simpang Moh. Toha",
-              "lat": null,
-              "lng": null
+              "lat": -6.934893,
+              "lng": 107.606425
             },
             {
               "id": "rs-immanuel-b-4-to-leuwipanjang",
               "name": "RS Immanuel B",
-              "lat": null,
-              "lng": null
+              "lat": -6.935807,
+              "lng": 107.59648
             },
             {
               "id": "terminal-leuwipanjang-4-to-leuwipanjang",
@@ -1209,14 +1209,14 @@
             {
               "id": "pusdaia-5-to-jatinangor",
               "name": "PUSDAIA",
-              "lat": null,
-              "lng": null
+              "lat": -6.900138,
+              "lng": 107.62622
             },
             {
               "id": "lapangan-supratman-a-5-to-jatinangor",
               "name": "Lapangan Supratman A",
-              "lat": null,
-              "lng": null
+              "lat": -6.907683,
+              "lng": 107.629887
             },
             {
               "id": "taman-pramuka-5-to-jatinangor",
@@ -1251,8 +1251,8 @@
             {
               "id": "simpang-bypass-soetta-a-5-to-jatinangor",
               "name": "Simpang Bypass Soetta A",
-              "lat": null,
-              "lng": null
+              "lat": -6.948391,
+              "lng": 107.608666
             },
             {
               "id": "spbu-moh-toha-5-to-jatinangor",
@@ -1311,8 +1311,8 @@
             {
               "id": "rsu-harapan-keluarga-5-to-dipatiukur",
               "name": "RSU Harapan Keluarga",
-              "lat": null,
-              "lng": null
+              "lat": -6.949983,
+              "lng": 107.763108
             },
             {
               "id": "al-masoem-5-to-dipatiukur",
@@ -1335,8 +1335,8 @@
             {
               "id": "simpang-bypass-soetta-b-5-to-dipatiukur",
               "name": "Simpang Bypass Soetta B",
-              "lat": null,
-              "lng": null
+              "lat": -6.948391,
+              "lng": 107.608668
             },
             {
               "id": "pt-inti-b-5-to-dipatiukur",
@@ -1365,14 +1365,14 @@
             {
               "id": "lapangan-supratman-b-5-to-dipatiukur",
               "name": "Lapangan Supratman B",
-              "lat": null,
-              "lng": null
+              "lat": -6.907683,
+              "lng": 107.629887
             },
             {
               "id": "pusdaib-5-to-dipatiukur",
               "name": "PUSDAIB",
-              "lat": null,
-              "lng": null
+              "lat": -6.900138,
+              "lng": 107.62622
             },
             {
               "id": "lapangan-gasibu-b-5-to-dipatiukur",
@@ -1448,8 +1448,8 @@
             {
               "id": "rs-immanuel-a-6-to-majalaya",
               "name": "RS Immanuel A",
-              "lat": null,
-              "lng": null
+              "lat": -6.935807,
+              "lng": 107.59648
             },
             {
               "id": "muara-a-6-to-majalaya",
@@ -1544,14 +1544,14 @@
             {
               "id": "tk-kemala-bkari-49-6-to-leuwipanjang",
               "name": "TK Kemala Bkari 49",
-              "lat": null,
-              "lng": null
+              "lat": -6.945538,
+              "lng": 107.608222
             },
             {
               "id": "biddokkes-6-to-leuwipanjang",
               "name": "Biddokkes",
-              "lat": null,
-              "lng": null
+              "lat": -6.93832,
+              "lng": 107.604491
             },
             {
               "id": "terminal-leuwipanjang-6-to-leuwipanjang",
@@ -1590,8 +1590,8 @@
             {
               "id": "spbu-simpang-buahbatu-soekarno-hatta-fd1-to-pasar-baru",
               "name": "SPBU Simpang Buahbatu Soekarno Hatta",
-              "lat": null,
-              "lng": null
+              "lat": -6.947564,
+              "lng": 107.635313
             },
             {
               "id": "seberang-jalan-guntursari-wetan-fd1-to-pasar-baru",
@@ -1632,20 +1632,20 @@
             {
               "id": "simpang-asmaranda-maskumambang-fd1-to-pasar-baru",
               "name": "Simpang Asmaranda - Maskumambang",
-              "lat": null,
-              "lng": null
+              "lat": -6.93751,
+              "lng": 107.630808
             },
             {
               "id": "dinas-pengendalian-penduduk-dan-kb-kota-bandung-fd1-to-pasar-baru",
               "name": "Dinas Pengendalian Penduduk dan KB Kota Bandung",
-              "lat": null,
-              "lng": null
+              "lat": -6.934206,
+              "lng": 107.626779
             },
             {
               "id": "dinas-ketenaga-kerjaan-kota-bandung-fd1-to-pasar-baru",
               "name": "Dinas Ketenaga Kerjaan Kota Bandung",
-              "lat": null,
-              "lng": null
+              "lat": -6.9329,
+              "lng": 107.626725
             },
             {
               "id": "jalan-kangkung-fd1-to-pasar-baru",
@@ -1716,8 +1716,8 @@
             {
               "id": "jalan-sunda-fd1-to-pasar-baru",
               "name": "Jalan Sunda",
-              "lat": null,
-              "lng": null
+              "lat": -6.918172,
+              "lng": 107.618039
             },
             {
               "id": "spbu-jalan-sunda-fd1-to-pasar-baru",
@@ -1728,8 +1728,8 @@
             {
               "id": "balai-bahasa-jabar-fd1-to-pasar-baru",
               "name": "Balai Bahasa Jabar",
-              "lat": null,
-              "lng": null
+              "lat": -6.913675,
+              "lng": 107.617283
             },
             {
               "id": "taman-musik-jalan-sumbawa-fd1-to-pasar-baru",
@@ -1818,14 +1818,14 @@
             {
               "id": "simpang-merdeka-riau-fd1-to-pasar-baru",
               "name": "Simpang Merdeka - Riau",
-              "lat": null,
-              "lng": null
+              "lat": -6.908393,
+              "lng": 107.610665
             },
             {
               "id": "simpang-sumatera-aceh-fd1-to-pasar-baru",
               "name": "Simpang Sumatera - Aceh",
-              "lat": null,
-              "lng": null
+              "lat": -6.910082,
+              "lng": 107.613197
             },
             {
               "id": "taman-lalu-lintas-kota-bandung-fd1-to-pasar-baru",
@@ -1848,8 +1848,8 @@
             {
               "id": "sdn-merdeka-fd1-to-pasar-baru",
               "name": "SDN Merdeka",
-              "lat": null,
-              "lng": null
+              "lat": -6.91564,
+              "lng": 107.6102
             },
             {
               "id": "museum-mandala-wangsit-siliwangi-fd1-to-pasar-baru",
@@ -1926,8 +1926,8 @@
             {
               "id": "balai-kota-fd1-to-kircon",
               "name": "Balai Kota",
-              "lat": null,
-              "lng": null
+              "lat": -6.913012,
+              "lng": 107.608986
             },
             {
               "id": "museum-kota-bandung-fd1-to-kircon",
@@ -1938,8 +1938,8 @@
             {
               "id": "santa-angela-fd1-to-kircon",
               "name": "Santa Angela",
-              "lat": null,
-              "lng": null
+              "lat": -6.912738,
+              "lng": 107.610513
             },
             {
               "id": "polrestabes-bandung-ii-fd1-to-kircon",
@@ -2064,8 +2064,8 @@
             {
               "id": "simpang-gudang-utara-manado-fd1-to-kircon",
               "name": "Simpang Gudang Utara - Manado",
-              "lat": null,
-              "lng": null
+              "lat": -6.91582,
+              "lng": 107.621834
             },
             {
               "id": "simpang-jawa-sunda-fd1-to-kircon",
@@ -2082,20 +2082,20 @@
             {
               "id": "simpang-sumatera-veteran-fd1-to-kircon",
               "name": "Simpang Sumatera - Veteran",
-              "lat": null,
-              "lng": null
+              "lat": -6.918756,
+              "lng": 107.614222
             },
             {
               "id": "rumah-sakit-umum-bungsu-fd1-to-kircon",
               "name": "Rumah Sakit Umum Bungsu",
-              "lat": null,
-              "lng": null
+              "lat": -6.918638,
+              "lng": 107.613328
             },
             {
               "id": "simpang-embong-naripan-fd1-to-kircon",
               "name": "Simpang Embong Naripan",
-              "lat": null,
-              "lng": null
+              "lat": -6.921396,
+              "lng": 107.615137
             },
             {
               "id": "rumah-sakit-murni-teguh-naripan-fd1-to-kircon",
@@ -2118,8 +2118,8 @@
             {
               "id": "simpang-gatot-subroto-putri-fd1-to-kircon",
               "name": "Simpang Gatot Subroto - Putri",
-              "lat": null,
-              "lng": null
+              "lat": -6.92296,
+              "lng": 107.621404
             },
             {
               "id": "simpang-malabar-gatot-subroto-ii-fd1-to-kircon",
@@ -2136,8 +2136,8 @@
             {
               "id": "smp-alfa-centauri-fd1-to-kircon",
               "name": "SMP Alfa Centauri",
-              "lat": null,
-              "lng": null
+              "lat": -6.927845,
+              "lng": 107.623501
             },
             {
               "id": "simpang-talaga-bodas-patuha-fd1-to-kircon",
@@ -2154,8 +2154,8 @@
             {
               "id": "seberang-dinas-ketenaga-kerjaan-kota-bandung-fd1-to-kircon",
               "name": "Seberang Dinas Ketenaga Kerjaan Kota Bandung",
-              "lat": null,
-              "lng": null
+              "lat": -6.9329,
+              "lng": 107.626725
             },
             {
               "id": "sesko-tni-fd1-to-kircon",
@@ -2178,8 +2178,8 @@
             {
               "id": "kantor-kelurahan-turangga-jalan-reog-fd1-to-kircon",
               "name": "Kantor Kelurahan Turangga Jalan Reog",
-              "lat": null,
-              "lng": null
+              "lat": -6.939441,
+              "lng": 107.631088
             },
             {
               "id": "smk-negeri-4-bandung-fd1-to-kircon",
@@ -2208,8 +2208,8 @@
             {
               "id": "simpang-buahbatu-soekarno-hatta-fd1-to-kircon",
               "name": "Simpang Buahbatu Soekarno Hatta",
-              "lat": null,
-              "lng": null
+              "lat": -6.947462,
+              "lng": 107.634878
             },
             {
               "id": "sekelimus-i-fd1-to-kircon",
@@ -2260,8 +2260,8 @@
             {
               "id": "jalan-banten-fd2-to-elang",
               "name": "Jalan Banten",
-              "lat": null,
-              "lng": null
+              "lat": -6.916172,
+              "lng": 107.640551
             },
             {
               "id": "kebon-waru-fd2-to-elang",
@@ -2386,14 +2386,14 @@
             {
               "id": "dinas-pengendalian-penduduk-dan-keluarga-berencana-kota-bandung-fd2-to-elang",
               "name": "Dinas Pengendalian Penduduk Dan Keluarga Berencana Kota Bandung",
-              "lat": null,
-              "lng": null
+              "lat": -6.934206,
+              "lng": 107.626779
             },
             {
               "id": "dinas-ketenaga-kerjaan-kota-bandung-fd2-to-elang",
               "name": "Dinas Ketenaga Kerjaan Kota Bandung",
-              "lat": null,
-              "lng": null
+              "lat": -6.9329,
+              "lng": 107.626725
             },
             {
               "id": "banteng-dalam-lodaya-1-fd2-to-elang",
@@ -2500,14 +2500,14 @@
             {
               "id": "balai-kota-fd2-to-elang",
               "name": "Balai Kota",
-              "lat": null,
-              "lng": null
+              "lat": -6.913012,
+              "lng": 107.608986
             },
             {
               "id": "masjid-agung-al-ukhuwwah-fd2-to-elang",
               "name": "Masjid Agung Al-Ukhuwwah",
-              "lat": null,
-              "lng": null
+              "lat": -6.911139,
+              "lng": 107.608998
             },
             {
               "id": "aceh-kebon-sirih-dalam-fd2-to-elang",
@@ -2746,8 +2746,8 @@
             {
               "id": "terminal-stasiun-hall-fd2-to-cicadas",
               "name": "Terminal Stasiun Hall",
-              "lat": null,
-              "lng": null
+              "lat": -6.915969,
+              "lng": 107.602388
             },
             {
               "id": "pasar-baru-fd2-to-cicadas",
@@ -2860,8 +2860,8 @@
             {
               "id": "seberang-dinas-ketenaga-kerjaan-kota-bandung-fd2-to-cicadas",
               "name": "Seberang Dinas Ketenaga Kerjaan Kota Bandung",
-              "lat": null,
-              "lng": null
+              "lat": -6.9329,
+              "lng": 107.626725
             },
             {
               "id": "sesko-tni-fd2-to-cicadas",

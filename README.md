@@ -67,5 +67,5 @@ NaekMJT/
 ## Catatan Data
 
 - Daftar halte disusun dari transkrip 8 peta resmi Metro Jabar Trans.
-- Sebanyak 380 dari 448 node halte sudah memiliki koordinat `lat`/`lng` dari OpenStreetMap (Overpass API & Nominatim); 68 halte minor sisanya masih bernilai `null`.
+- Seluruh 448 dari 448 node halte (100%) sudah memiliki koordinat `lat`/`lng` dari OpenStreetMap (Overpass API & Nominatim) dan verifikasi manual Google Maps.
 - Proyek ini bersifat independen dan tidak berafiliasi dengan Dinas Perhubungan Provinsi Jawa Barat maupun operator resmi Metro Jabar Trans.
