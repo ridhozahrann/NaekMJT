@@ -866,6 +866,9 @@ export default function App() {
                         </div>
                       );
                     })}
+                    <p className="border-t border-leaf/15 pt-2 text-sm leading-relaxed">
+                      Saat membuka peta, koordinat pin dan halte dikirim ke layanan routing OSRM untuk menghitung jalur jalan kaki.
+                    </p>
                   </div>
                 )}
 

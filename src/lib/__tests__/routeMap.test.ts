@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import routesJson from '../../data/routes.json';
 import type { MileInfo, RouteOption, RoutesData } from '../../types/transit';
 import { haversineMeters } from '../geo';
-import { buildRouteMapGeometry } from '../routeMap';
+import { applyWalkingRoutes, buildRouteMapGeometry } from '../routeMap';
 import { buildGraph, findRoutes } from '../routing';
 import { resolveQuery } from '../search';
 
@@ -132,6 +132,22 @@ describe('buildRouteMapGeometry', () => {
     expect(geom.walkLines.filter((l) => l.kind !== 'transfer').every((l) => !l.followsRoad)).toBe(true);
     expect(geom.markers.some((m) => m.kind === 'origin-pin')).toBe(true);
     expect(geom.markers.some((m) => m.kind === 'destination-pin')).toBe(true);
+
+    const first = geom.walkLines.find((line) => line.kind === 'first-mile')!;
+    const last = geom.walkLines.find((line) => line.kind === 'last-mile')!;
+    const firstPath = { from: first.from, to: first.to, points: [first.from, first.to], distanceMeters: 260, walkMinutes: 4 };
+    const lastPath = { from: last.from, to: last.to, points: [last.from, last.to], distanceMeters: 95, walkMinutes: 2 };
+    const updated = applyWalkingRoutes(geom, [firstPath, lastPath]);
+    expect(updated.walkLines.find((line) => line.kind === 'first-mile')).toMatchObject({
+      followsRoad: true,
+      walkingRoute: firstPath,
+    });
+    expect(updated.walkLines.find((line) => line.kind === 'last-mile')).toMatchObject({
+      followsRoad: true,
+      walkingRoute: lastPath,
+    });
+    expect(geom.walkLines.find((line) => line.kind === 'first-mile')?.followsRoad).toBe(false);
+    expect(updated.rideLines).toBe(geom.rideLines);
   });
 
   it('omits stops with null coordinates and reports missingStopsCount', () => {

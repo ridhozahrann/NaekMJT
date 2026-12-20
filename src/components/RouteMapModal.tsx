@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { X } from 'lucide-react';
-import { BANDUNG_CENTER } from '../lib/geo';
-import { buildRouteMapGeometry } from '../lib/routeMap';
+import { Footprints, Loader2, X } from 'lucide-react';
+import { BANDUNG_CENTER, formatDistance, haversineMeters } from '../lib/geo';
+import { applyWalkingRoutes, buildRouteMapGeometry } from '../lib/routeMap';
+import { getWalkingRoute, walkingRouteKey, type WalkingRoute } from '../lib/walkingRoute';
 import type { Corridor, MileInfo, RideSegment, RouteOption } from '../types/transit';
 
 interface RouteMapModalProps {
@@ -22,13 +23,29 @@ export default function RouteMapModal({
   onClose,
 }: RouteMapModalProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const walkLayerRef = useRef<L.LayerGroup | null>(null);
+  const interactedRef = useRef(false);
+  const [walkingRoutes, setWalkingRoutes] = useState<WalkingRoute[]>([]);
+  const [walkingLoading, setWalkingLoading] = useState(false);
+  const [retry, setRetry] = useState(0);
 
-  const geometry = useMemo(
+  const baseGeometry = useMemo(
     () => buildRouteMapGeometry(option, originMile, destinationMile),
     [option, originMile, destinationMile],
   );
+  const accessWalks = useMemo(
+    () => baseGeometry.walkLines.filter((line) => line.kind !== 'transfer' && !line.followsRoad),
+    [baseGeometry],
+  );
+  const geometry = useMemo(
+    () => applyWalkingRoutes(baseGeometry, walkingRoutes),
+    [baseGeometry, walkingRoutes],
+  );
   const hasApproximateRide = geometry.rideLines.some((line) => !line.followsRoad);
   const hasApproximateWalk = geometry.walkLines.some((line) => !line.followsRoad);
+  const unresolvedAccess = geometry.walkLines.some((line) => line.kind !== 'transfer' && !line.followsRoad);
+  const routedAccess = geometry.walkLines.filter((line) => line.walkingRoute);
 
   const uniqueCorridors = useMemo(() => {
     const result: Corridor[] = [];
@@ -55,30 +72,55 @@ export default function RouteMapModal({
   }, [onClose]);
 
   useEffect(() => {
+    if (accessWalks.length === 0) {
+      setWalkingLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setWalkingLoading(true);
+
+    async function loadWalkingRoutes() {
+      for (const line of accessWalks) {
+        const route = await getWalkingRoute(line.from, line.to, controller.signal);
+        if (controller.signal.aborted) return;
+        if (route) {
+          const key = walkingRouteKey(route.from, route.to);
+          setWalkingRoutes((previous) => [
+            ...previous.filter((item) => walkingRouteKey(item.from, item.to) !== key),
+            route,
+          ]);
+        }
+      }
+      setWalkingLoading(false);
+    }
+
+    void loadWalkingRoutes();
+    return () => controller.abort();
+  }, [accessWalks, retry]);
+
+  useEffect(() => {
     const container = mapContainerRef.current;
     if (!container) return;
 
     const map = L.map(container, {
-      center: geometry.boundsPoints[0] ?? BANDUNG_CENTER,
+      center: baseGeometry.boundsPoints[0] ?? BANDUNG_CENTER,
       zoom: 13,
       zoomControl: true,
     });
+    mapRef.current = map;
+    walkLayerRef.current = L.layerGroup().addTo(map);
+    interactedRef.current = false;
+    const markInteracted = () => { interactedRef.current = true; };
+    container.addEventListener('pointerdown', markInteracted);
+    container.addEventListener('wheel', markInteracted, { passive: true });
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://project-osrm.org/">OSRM</a>',
       maxZoom: 19,
     }).addTo(map);
 
-    for (const line of geometry.walkLines) {
-      L.polyline(line.points, {
-        color: '#644d60',
-        weight: 3,
-        dashArray: line.followsRoad ? '6 6' : '2 7',
-        opacity: 0.9,
-      }).addTo(map);
-    }
-
-    for (const line of geometry.rideLines) {
+    for (const line of baseGeometry.rideLines) {
       L.polyline(line.points, {
         color: line.color,
         weight: 5,
@@ -94,7 +136,7 @@ export default function RouteMapModal({
       iconAnchor: [9, 9],
     });
 
-    for (const marker of geometry.markers) {
+    for (const marker of baseGeometry.markers) {
       const tooltipText = marker.sublabel
         ? `${marker.label} (${marker.sublabel})`
         : marker.label;
@@ -127,18 +169,55 @@ export default function RouteMapModal({
       }
     }
 
-    if (geometry.boundsPoints.length >= 2) {
-      map.fitBounds(L.latLngBounds(geometry.boundsPoints), {
+    if (baseGeometry.boundsPoints.length >= 2) {
+      map.fitBounds(L.latLngBounds(baseGeometry.boundsPoints), {
         padding: [32, 32],
         maxZoom: 16,
       });
     } else {
-      map.setView(geometry.boundsPoints[0] ?? BANDUNG_CENTER, 14);
+      map.setView(baseGeometry.boundsPoints[0] ?? BANDUNG_CENTER, 14);
     }
 
     return () => {
+      container.removeEventListener('pointerdown', markInteracted);
+      container.removeEventListener('wheel', markInteracted);
       map.remove();
+      mapRef.current = null;
+      walkLayerRef.current = null;
     };
+  }, [baseGeometry]);
+
+  useEffect(() => {
+    const layer = walkLayerRef.current;
+    const map = mapRef.current;
+    if (!layer || !map) return;
+
+    layer.clearLayers();
+    for (const line of geometry.walkLines) {
+      L.polyline(line.points, {
+        color: '#644d60',
+        weight: 3,
+        dashArray: line.followsRoad ? '6 6' : '2 7',
+        opacity: 0.9,
+        smoothFactor: 0,
+      }).addTo(layer);
+
+      if (line.followsRoad) {
+        const connections = [[line.from, line.points[0]], [line.points[line.points.length - 1], line.to]];
+        for (const [from, to] of connections) {
+          if (haversineMeters(...from, ...to) > 2) {
+            L.polyline([from, to], { color: '#644d60', weight: 2, dashArray: '2 7' }).addTo(layer);
+          }
+        }
+      }
+    }
+
+    if (geometry.boundsPoints.length >= 2 && !interactedRef.current) {
+      const bounds = L.latLngBounds(geometry.boundsPoints);
+      if (!map.getBounds().contains(bounds)) {
+        map.fitBounds(bounds, { padding: [32, 32], maxZoom: 16, animate: false });
+      }
+    }
   }, [geometry]);
 
   return (
@@ -201,10 +280,46 @@ export default function RouteMapModal({
             )}
           </div>
 
+          {routedAccess.length > 0 && (
+            <div className="space-y-2 rounded-2xl bg-mint p-3 text-sm text-leaf">
+              {routedAccess.map((line) => (
+                <div key={line.kind} className="flex items-start gap-2">
+                  <Footprints className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+                  <p>
+                    <span className="font-bold">{line.kind === 'first-mile' ? 'Jalan ke halte' : 'Jalan dari halte'}</span>
+                    {' · '}{formatDistance(line.walkingRoute!.distanceMeters)}
+                    {' · ~'}{line.walkingRoute!.walkMinutes} menit
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {walkingLoading && (
+            <p role="status" className="flex items-center gap-2 rounded-xl bg-paper p-3 text-sm text-muted">
+              <Loader2 className="size-4 shrink-0 animate-spin" aria-hidden="true" />
+              Menghitung jalur jalan kaki...
+            </p>
+          )}
+
+          {!walkingLoading && unresolvedAccess && (
+            <div className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
+              <p>Jalur jalan kaki belum tersedia. Peta menampilkan perkiraan garis lurus.</p>
+              <button
+                type="button"
+                onClick={() => setRetry((previous) => previous + 1)}
+                className="min-h-11 rounded-lg px-1 font-bold underline cursor-pointer"
+              >
+                Coba hitung lagi
+              </button>
+            </div>
+          )}
+
           <div className="space-y-1 rounded-xl bg-lilac px-3 py-2 text-sm text-muted">
             <p>Jalur bus mengikuti jaringan jalan OpenStreetMap berdasarkan urutan halte, sebagai perkiraan lintasan operasional.</p>
             {hasApproximateRide && <p>Ruas bus yang bergaris putus-putus merupakan perkiraan garis lurus.</p>}
             {hasApproximateWalk && <p>Titik-titik jalan kaki menunjukkan perkiraan garis lurus ketika lintasan pejalan kaki belum tersedia.</p>}
+            {routedAccess.length > 0 && <p>Sambungan pendek ke pin atau halte merupakan perkiraan dari jaringan jalan terdekat.</p>}
             <a
               href="https://www.openstreetmap.org/fixthemap"
               target="_blank"

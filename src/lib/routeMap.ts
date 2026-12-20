@@ -1,8 +1,7 @@
 import roadShapesJson from '../data/route-shapes.json';
 import type { MileInfo, RouteOption, Stop } from '../types/transit';
 import { haversineMeters } from './geo';
-
-type MapPoint = [number, number];
+import type { MapPoint, WalkingRoute } from './walkingRoute';
 
 interface DirectionShape {
   stops: [string, number | null, number | null][];
@@ -25,8 +24,11 @@ export interface RidePolyline {
 
 export interface WalkPolyline {
   kind: 'first-mile' | 'transfer' | 'last-mile';
+  from: MapPoint;
+  to: MapPoint;
   points: MapPoint[];
   followsRoad: boolean;
+  walkingRoute?: WalkingRoute;
 }
 
 export interface RouteMapMarker {
@@ -96,8 +98,30 @@ function makeWalkLine(kind: WalkPolyline['kind'], from: MapPoint, to: MapPoint):
   const shape = encoded ? decodePolyline(encoded) : null;
   return {
     kind,
+    from,
+    to,
     points: shape ?? [from, to],
     followsRoad: Boolean(shape) || samePoint(from, to),
+  };
+}
+
+export function applyWalkingRoutes(
+  geometry: RouteMapGeometry,
+  routes: WalkingRoute[],
+): RouteMapGeometry {
+  if (routes.length === 0) return geometry;
+
+  const walkLines = geometry.walkLines.map((line) => {
+    if (line.kind === 'transfer' || line.followsRoad) return line;
+    const route = routes.find((candidate) => samePoint(candidate.from, line.from) && samePoint(candidate.to, line.to));
+    if (!route) return line;
+    return { ...line, points: route.points, followsRoad: true, walkingRoute: route };
+  });
+
+  return {
+    ...geometry,
+    walkLines,
+    boundsPoints: [...geometry.boundsPoints, ...walkLines.flatMap((line) => line.points)],
   };
 }
 
