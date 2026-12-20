@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpDown,
@@ -14,13 +14,19 @@ import {
   Map as MapIcon,
   Search,
   Share2,
+  Star,
+  X,
 } from 'lucide-react';
 import CorridorExplorer from './components/CorridorExplorer';
 import LocationInput from './components/LocationInput';
-import MapPickerModal from './components/MapPickerModal';
 import RouteCard from './components/RouteCard';
-import RouteMapModal from './components/RouteMapModal';
 import routesJson from './data/routes.json';
+import {
+  getFavoriteRoutes,
+  isFavoriteRoute,
+  removeFavoriteRoute,
+  toggleFavoriteRoute,
+} from './lib/favorites';
 import {
   buildGoogleMapsWalkUrl,
   findNearestStops,
@@ -37,6 +43,7 @@ import { findTrip, getBandungDeparture } from './lib/trip';
 import { buildTripShareUrl, parseTripUrlParams } from './lib/url';
 import type {
   Corridor,
+  FavoriteRoute,
   GeocodedPlace,
   RecentSearch,
   RouteOption,
@@ -44,6 +51,9 @@ import type {
   SearchItem,
   Stop,
 } from './types/transit';
+
+const MapPickerModal = lazy(() => import('./components/MapPickerModal'));
+const RouteMapModal = lazy(() => import('./components/RouteMapModal'));
 
 const routesData = routesJson as RoutesData;
 
@@ -128,6 +138,7 @@ export default function App() {
   const [gpsLoading, setGpsLoading] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
   const [recentSearches, setRecentSearches] = useState<RecentSearch[]>(() => getRecentSearches());
+  const [favorites, setFavorites] = useState<FavoriteRoute[]>(() => getFavoriteRoutes());
   const didInitFromUrl = useRef(false);
 
   useEffect(() => {
@@ -294,6 +305,47 @@ export default function App() {
     const from = resolveQuery(originQuery);
     const to = resolveQuery(destQuery);
     executeSearch(from, to, originQuery, destQuery);
+  }
+
+  function handleFavoriteClick(fav: FavoriteRoute) {
+    const fromItem: SearchItem = {
+      id: `fav-from-${fav.id}`,
+      kind: fav.originMileInfo ? 'address' : 'stop',
+      title: fav.originTitle,
+      subtitle: '',
+      keywords: [fav.originTitle],
+      stopIds: fav.originStopIds,
+      corridors: [],
+      mileInfo: fav.originMileInfo,
+    };
+    const toItem: SearchItem = {
+      id: `fav-to-${fav.id}`,
+      kind: fav.destinationMileInfo ? 'address' : 'stop',
+      title: fav.destinationTitle,
+      subtitle: '',
+      keywords: [fav.destinationTitle],
+      stopIds: fav.destinationStopIds,
+      corridors: [],
+      mileInfo: fav.destinationMileInfo,
+    };
+    executeSearch(fromItem, toItem, fav.originTitle, fav.destinationTitle);
+  }
+
+  function handleToggleFavorite() {
+    if (!searchedPair || !originItem || !destinationItem) return;
+    const { favorites: updated } = toggleFavoriteRoute({
+      originTitle: searchedPair.from,
+      originStopIds: originItem.stopIds,
+      originMileInfo: originItem.mileInfo,
+      destinationTitle: searchedPair.to,
+      destinationStopIds: destinationItem.stopIds,
+      destinationMileInfo: destinationItem.mileInfo,
+    });
+    setFavorites(updated);
+  }
+
+  function handleRemoveFavorite(id: string) {
+    setFavorites(removeFavoriteRoute(id));
   }
 
   function handleRecentClick(recent: RecentSearch) {
@@ -616,9 +668,44 @@ export default function App() {
               </form>
             </section>
 
-            {/* Contoh Cepat & Riwayat */}
+            {/* Contoh Cepat, Favorit & Riwayat */}
             {results === null && !statusMessage && (
               <section className="space-y-3">
+                {favorites.length > 0 && (
+                  <div className="rounded-3xl border border-line bg-white p-4 space-y-2.5">
+                    <h2 className="flex items-center gap-2 font-rounded text-base font-bold">
+                      <Star className="size-4 text-plum fill-current" aria-hidden="true" />
+                      Rute favorit
+                    </h2>
+                    <div className="divide-y divide-line">
+                      {favorites.map((fav) => (
+                        <div key={fav.id} className="flex items-center gap-1">
+                          <button
+                            type="button"
+                            onClick={() => handleFavoriteClick(fav)}
+                            className="min-h-11 flex-1 rounded-xl px-2 py-2 text-left text-sm font-semibold text-ink hover:bg-blush cursor-pointer"
+                          >
+                            <span className="wrap-anywhere">
+                              {fav.originTitle}{' '}
+                              <ArrowRight className="inline size-4 mx-0.5 text-plum" aria-hidden="true" />{' '}
+                              {fav.destinationTitle}
+                            </span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveFavorite(fav.id)}
+                            aria-label={`Hapus favorit ${fav.originTitle} ke ${fav.destinationTitle}`}
+                            title="Hapus favorit"
+                            className="grid size-11 shrink-0 place-items-center rounded-xl text-muted hover:bg-blush hover:text-plum cursor-pointer"
+                          >
+                            <X className="size-4" aria-hidden="true" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <div className="rounded-3xl border border-line bg-white p-4 space-y-2.5">
                   <h2 className="font-rounded text-base font-bold">Coba rute populer</h2>
                   <div className="flex flex-wrap gap-2">
@@ -698,12 +785,30 @@ export default function App() {
             {results && results.length > 0 && searchedPair && (
               <section className="space-y-3" aria-labelledby="route-results">
                 <div className="px-1">
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
                     <h2 id="route-results" ref={resultsHeading} tabIndex={-1} className="scroll-mt-4 font-rounded text-xl leading-snug font-extrabold wrap-anywhere">
                       {searchedPair.from} ke {searchedPair.to}
                     </h2>
-                    <div className="flex shrink-0 items-center gap-1.5">
+                    <div className="flex shrink-0 flex-wrap items-center gap-1.5">
                       <span className="rounded-full bg-lilac px-2.5 py-1 text-sm font-bold text-plum">{results.length} opsi</span>
+                      <button
+                        type="button"
+                        aria-pressed={isFavoriteRoute(favorites, searchedPair.from, searchedPair.to)}
+                        onClick={handleToggleFavorite}
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-lilac px-3 text-sm font-bold text-plum hover:bg-blush cursor-pointer"
+                      >
+                        <Star
+                          className={`size-4 shrink-0 ${
+                            isFavoriteRoute(favorites, searchedPair.from, searchedPair.to)
+                              ? 'fill-current'
+                              : ''
+                          }`}
+                          aria-hidden="true"
+                        />
+                        {isFavoriteRoute(favorites, searchedPair.from, searchedPair.to)
+                          ? 'Tersimpan'
+                          : 'Simpan'}
+                      </button>
                       <button
                         type="button"
                         onClick={() => void handleShareTrip()}
@@ -811,32 +916,54 @@ export default function App() {
       </main>
 
       {mapPickerRole && (
-        <MapPickerModal
-          role={mapPickerRole}
-          routesData={routesData}
-          initialLat={
-            mapPickerRole === 'origin'
-              ? originItem?.mileInfo?.lat
-              : destinationItem?.mileInfo?.lat
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 grid place-items-center bg-ink/45 p-4" role="status">
+              <div className="inline-flex items-center gap-2 rounded-2xl border border-line bg-white px-4 py-3 text-sm font-bold text-plum">
+                <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                Memuat peta...
+              </div>
+            </div>
           }
-          initialLng={
-            mapPickerRole === 'origin'
-              ? originItem?.mileInfo?.lng
-              : destinationItem?.mileInfo?.lng
-          }
-          onConfirm={handleConfirmMap}
-          onClose={() => setMapPickerRole(null)}
-        />
+        >
+          <MapPickerModal
+            role={mapPickerRole}
+            routesData={routesData}
+            initialLat={
+              mapPickerRole === 'origin'
+                ? originItem?.mileInfo?.lat
+                : destinationItem?.mileInfo?.lat
+            }
+            initialLng={
+              mapPickerRole === 'origin'
+                ? originItem?.mileInfo?.lng
+                : destinationItem?.mileInfo?.lng
+            }
+            onConfirm={handleConfirmMap}
+            onClose={() => setMapPickerRole(null)}
+          />
+        </Suspense>
       )}
 
       {mapRouteOption && searchedPair && (
-        <RouteMapModal
-          option={mapRouteOption}
-          title={`${searchedPair.from} ke ${searchedPair.to}`}
-          originMile={activeMiles.origin}
-          destinationMile={activeMiles.destination}
-          onClose={() => setMapRouteOption(null)}
-        />
+        <Suspense
+          fallback={
+            <div className="fixed inset-0 z-50 grid place-items-center bg-ink/45 p-4" role="status">
+              <div className="inline-flex items-center gap-2 rounded-2xl border border-line bg-white px-4 py-3 text-sm font-bold text-plum">
+                <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+                Memuat peta...
+              </div>
+            </div>
+          }
+        >
+          <RouteMapModal
+            option={mapRouteOption}
+            title={`${searchedPair.from} ke ${searchedPair.to}`}
+            originMile={activeMiles.origin}
+            destinationMile={activeMiles.destination}
+            onClose={() => setMapRouteOption(null)}
+          />
+        </Suspense>
       )}
     </div>
   );

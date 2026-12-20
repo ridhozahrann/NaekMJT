@@ -168,3 +168,14 @@ export interface RecentSearch {
   destinationMileInfo?: MileInfo;
   timestamp: number;
 }
+
+export interface FavoriteRoute {
+  id: string;
+  originTitle: string;
+  originStopIds: string[];
+  originMileInfo?: MileInfo;
+  destinationTitle: string;
+  destinationStopIds: string[];
+  destinationMileInfo?: MileInfo;
+  createdAt: number;
+}
