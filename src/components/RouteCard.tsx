@@ -6,8 +6,11 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  ExternalLink,
   Footprints,
+  Map as MapIcon,
 } from 'lucide-react';
+import { buildGoogleMapsWalkUrl } from '../lib/geo';
 import { getServiceWindow, isOperating } from '../lib/trip';
 import type { Corridor, RideSegment, RouteOption } from '../types/transit';
 
@@ -16,9 +19,16 @@ interface RouteCardProps {
   isPrimary: boolean;
   departure: string;
   outsideHours: boolean;
+  onOpenMap?: (option: RouteOption) => void;
 }
 
-export default function RouteCard({ option, isPrimary, departure, outsideHours }: RouteCardProps) {
+export default function RouteCard({
+  option,
+  isPrimary,
+  departure,
+  outsideHours,
+  onOpenMap,
+}: RouteCardProps) {
   const [expandedSegments, setExpandedSegments] = useState<Record<number, boolean>>({});
 
   const rideSegments = option.segments.filter((seg): seg is RideSegment => seg.kind === 'ride');
@@ -75,13 +85,25 @@ export default function RouteCard({ option, isPrimary, departure, outsideHours }
           </div>
         </div>
 
-        <div className="space-y-1 border-t border-line pt-2.5 text-sm text-muted">
-          <p className="wrap-anywhere">
-            Turun di <strong className="font-bold text-ink">{lastRide.toStop.name}</strong>
-          </p>
-          <p className="tabular-nums">
-            {option.totalStops} halte{option.walkMinutes > 0 && ` · ~${option.walkMinutes} menit jalan kaki`}
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-2 border-t border-line pt-2.5 text-sm text-muted">
+          <div className="space-y-1">
+            <p className="wrap-anywhere">
+              Turun di <strong className="font-bold text-ink">{lastRide.toStop.name}</strong>
+            </p>
+            <p className="tabular-nums">
+              {option.totalStops} halte{option.walkMinutes > 0 && ` · ~${option.walkMinutes} menit jalan kaki`}
+            </p>
+          </div>
+          {onOpenMap && (
+            <button
+              type="button"
+              onClick={() => onOpenMap(option)}
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl border border-line bg-white px-3 text-sm font-bold text-plum hover:bg-lilac cursor-pointer"
+            >
+              <MapIcon className="size-4 shrink-0" aria-hidden="true" />
+              Lihat di peta
+            </button>
+          )}
         </div>
       </div>
 
@@ -195,6 +217,11 @@ export default function RouteCard({ option, isPrimary, departure, outsideHours }
             }
 
             const isOpposing = segment.transfer.type === 'opposing';
+            const canOpenWalkMap =
+              segment.fromStop.lat !== null &&
+              segment.fromStop.lng !== null &&
+              segment.toStop.lat !== null &&
+              segment.toStop.lng !== null;
             return (
               <div key={`transfer-${index}`} className="relative pl-5 py-1">
                 <span
@@ -215,6 +242,22 @@ export default function RouteCard({ option, isPrimary, departure, outsideHours }
                     <p className="text-sm leading-relaxed">
                       {segment.transfer.walkHint}
                     </p>
+                    {canOpenWalkMap && (
+                      <a
+                        href={buildGoogleMapsWalkUrl(
+                          segment.fromStop.lat!,
+                          segment.fromStop.lng!,
+                          segment.toStop.lat!,
+                          segment.toStop.lng!,
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-leaf underline"
+                      >
+                        Buka arah jalan di Google Maps
+                        <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>

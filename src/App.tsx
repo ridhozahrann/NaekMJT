@@ -3,7 +3,9 @@ import {
   ArrowRight,
   ArrowUpDown,
   Bus,
+  Check,
   ChevronDown,
+  ExternalLink,
   Footprints,
   Globe,
   History,
@@ -11,13 +13,20 @@ import {
   Loader2,
   Map as MapIcon,
   Search,
+  Share2,
 } from 'lucide-react';
 import CorridorExplorer from './components/CorridorExplorer';
 import LocationInput from './components/LocationInput';
 import MapPickerModal from './components/MapPickerModal';
 import RouteCard from './components/RouteCard';
+import RouteMapModal from './components/RouteMapModal';
 import routesJson from './data/routes.json';
-import { findNearestStops, formatDistance, geocodeAddress } from './lib/geo';
+import {
+  buildGoogleMapsWalkUrl,
+  findNearestStops,
+  formatDistance,
+  geocodeAddress,
+} from './lib/geo';
 import { buildGraph } from './lib/routing';
 import {
   getRecentSearches,
@@ -25,6 +34,7 @@ import {
   saveRecentSearch,
 } from './lib/search';
 import { findTrip, getBandungDeparture } from './lib/trip';
+import { buildTripShareUrl, parseTripUrlParams } from './lib/url';
 import type {
   Corridor,
   GeocodedPlace,
@@ -114,7 +124,11 @@ export default function App() {
   }>({ origin: null, destination: null });
 
   const [mapPickerRole, setMapPickerRole] = useState<'origin' | 'destination' | null>(null);
+  const [mapRouteOption, setMapRouteOption] = useState<RouteOption | null>(null);
+  const [gpsLoading, setGpsLoading] = useState(false);
+  const [copiedShare, setCopiedShare] = useState(false);
   const [recentSearches, setRecentSearches] = useState<RecentSearch[]>(() => getRecentSearches());
+  const didInitFromUrl = useRef(false);
 
   useEffect(() => {
     const heading = resultsHeading.current;
@@ -123,11 +137,50 @@ export default function App() {
     heading.scrollIntoView({ block: 'start' });
   }, [results]);
 
+  useEffect(() => {
+    if (didInitFromUrl.current) return;
+    didInitFromUrl.current = true;
+
+    const parsed = parseTripUrlParams(window.location.search);
+    if (!parsed) return;
+
+    const from = parsed.fromCoord
+      ? buildAddressSearchItem('origin', parsed.from, parsed.fromCoord.lat, parsed.fromCoord.lng)
+      : resolveQuery(parsed.from);
+    const to = parsed.toCoord
+      ? buildAddressSearchItem('destination', parsed.to, parsed.toCoord.lat, parsed.toCoord.lng)
+      : resolveQuery(parsed.to);
+
+    if (parsed.at) {
+      setDeparture(parsed.at);
+    }
+    executeSearch(from, to, parsed.from, parsed.to, parsed.at, false);
+  }, []);
+
+  function getShareUrl(
+    from: SearchItem | null,
+    to: SearchItem | null,
+    fromTitle: string,
+    toTitle: string,
+    atOverride?: string,
+  ): string {
+    const baseUrl = `${window.location.origin}${window.location.pathname}`;
+    return buildTripShareUrl(baseUrl, {
+      from: fromTitle,
+      to: toTitle,
+      fromCoord: from?.mileInfo ? { lat: from.mileInfo.lat, lng: from.mileInfo.lng } : undefined,
+      toCoord: to?.mileInfo ? { lat: to.mileInfo.lat, lng: to.mileInfo.lng } : undefined,
+      at: atOverride || departure || undefined,
+    });
+  }
+
   function executeSearch(
     resolvedOrigin: SearchItem | null,
     resolvedDest: SearchItem | null,
     rawOriginText: string,
     rawDestText: string,
+    departureOverride?: string,
+    syncUrl = true,
   ) {
     setFallbackTarget(null);
 
@@ -164,7 +217,7 @@ export default function App() {
     setOriginText(from.title);
     setDestinationItem(to);
     setDestinationText(to.title);
-    const requestedDeparture = departure || getBandungDeparture();
+    const requestedDeparture = departureOverride || departure || getBandungDeparture();
     const trip = findTrip(graph, routesData, from, to, requestedDeparture);
     if (trip.kind !== 'found') {
       setResults([]);
@@ -185,6 +238,10 @@ export default function App() {
     setActiveMiles({ origin: trip.originMile, destination: trip.destinationMile });
     setStatusMessage(null);
     setResults(trip.options);
+    if (syncUrl) {
+      const shareUrl = getShareUrl(from, to, from.title, to.title, departureOverride);
+      window.history.replaceState(null, '', shareUrl);
+    }
     setRecentSearches(
       saveRecentSearch({
         originTitle: from.title,
@@ -310,6 +367,68 @@ export default function App() {
     setStatusMessage(null);
   }
 
+  function handleUseCurrentLocation() {
+    if (gpsLoading) return;
+    if (!navigator.geolocation) {
+      setStatusMessage('Browser tidak mendukung geolokasi.');
+      return;
+    }
+
+    setGpsLoading(true);
+    setStatusMessage(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = Number(pos.coords.latitude.toFixed(6));
+        const lng = Number(pos.coords.longitude.toFixed(6));
+        const item = buildAddressSearchItem('origin', 'Lokasi Saya', lat, lng);
+        if (item) {
+          setOriginItem(item);
+          setOriginText(item.title);
+          setFallbackTarget(null);
+          setStatusMessage(null);
+        } else {
+          setStatusMessage('Halte terdekat belum ditemukan dari lokasi saat ini.');
+        }
+        setGpsLoading(false);
+      },
+      () => {
+        setStatusMessage('Tidak bisa membaca lokasi GPS. Pastikan izin lokasi aktif atau pilih lewat peta.');
+        setGpsLoading(false);
+      },
+      { enableHighAccuracy: true, timeout: 10000 },
+    );
+  }
+
+  async function handleShareTrip() {
+    if (!searchedPair) return;
+    const shareUrl = getShareUrl(
+      originItem,
+      destinationItem,
+      searchedPair.from,
+      searchedPair.to,
+    );
+    const title = `Rute MJT: ${searchedPair.from} ke ${searchedPair.to}`;
+
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, url: shareUrl });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') {
+          return;
+        }
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedShare(true);
+      window.setTimeout(() => setCopiedShare(false), 2000);
+    } catch {
+      setStatusMessage(`Salin tautan rute ini: ${shareUrl}`);
+    }
+  }
+
   function handleConfirmMap(lat: number, lng: number) {
     if (!mapPickerRole) return;
     const label = `Pin Peta (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
@@ -426,6 +545,8 @@ export default function App() {
                   }}
                   onOpenMap={() => setMapPickerRole('origin')}
                   onSelectGeocoded={(place) => handleSelectGeocoded('origin', place)}
+                  onUseCurrentLocation={handleUseCurrentLocation}
+                  locationLoading={gpsLoading}
                 />
 
                 <div className="flex items-center justify-end gap-3">
@@ -581,7 +702,26 @@ export default function App() {
                     <h2 id="route-results" ref={resultsHeading} tabIndex={-1} className="scroll-mt-4 font-rounded text-xl leading-snug font-extrabold wrap-anywhere">
                       {searchedPair.from} ke {searchedPair.to}
                     </h2>
-                    <span className="shrink-0 rounded-full bg-lilac px-2.5 py-1 text-sm font-bold text-plum">{results.length} opsi</span>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span className="rounded-full bg-lilac px-2.5 py-1 text-sm font-bold text-plum">{results.length} opsi</span>
+                      <button
+                        type="button"
+                        onClick={() => void handleShareTrip()}
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-lilac px-3 text-sm font-bold text-plum hover:bg-blush cursor-pointer"
+                      >
+                        {copiedShare ? (
+                          <>
+                            <Check className="size-4 shrink-0" aria-hidden="true" />
+                            Tersalin
+                          </>
+                        ) : (
+                          <>
+                            <Share2 className="size-4 shrink-0" aria-hidden="true" />
+                            Bagikan
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                   <p className="mt-1 text-sm text-muted">Berangkat {formatDeparture(searchedPair.departure)}</p>
                 </div>
@@ -596,22 +736,47 @@ export default function App() {
                   <div className="space-y-2 rounded-2xl bg-mint p-3.5 text-leaf">
                     {[activeMiles.origin, activeMiles.destination].map((mile) => {
                       if (!mile) return null;
+                      const walkUrl =
+                        mile.role === 'origin'
+                          ? buildGoogleMapsWalkUrl(
+                              mile.lat,
+                              mile.lng,
+                              mile.nearestStop.lat,
+                              mile.nearestStop.lng,
+                            )
+                          : buildGoogleMapsWalkUrl(
+                              mile.nearestStop.lat,
+                              mile.nearestStop.lng,
+                              mile.lat,
+                              mile.lng,
+                            );
                       return (
                         <div key={mile.role} className="flex items-start gap-2.5 text-sm">
                           <Footprints className="size-[18px] shrink-0 mt-0.5" aria-hidden="true" />
-                          <p className="leading-relaxed">
-                            <span className="font-bold">
-                              {mile.role === 'origin' ? 'Jalan ke halte' : 'Jalan dari halte'}
-                            </span>{' '}
-                            <span className="font-bold">
-                              {mile.nearestStop.name}
-                            </span>{' '}
-                            <span className="tabular-nums">
-                              (±{formatDistance(mile.nearestStop.distanceMeters)} / ~
-                              {mile.nearestStop.walkMinutes} menit jalan kaki, perkiraan garis lurus)
-                            </span>
-                            .
-                          </p>
+                          <div className="space-y-0.5">
+                            <p className="leading-relaxed">
+                              <span className="font-bold">
+                                {mile.role === 'origin' ? 'Jalan ke halte' : 'Jalan dari halte'}
+                              </span>{' '}
+                              <span className="font-bold">
+                                {mile.nearestStop.name}
+                              </span>{' '}
+                              <span className="tabular-nums">
+                                (±{formatDistance(mile.nearestStop.distanceMeters)} / ~
+                                {mile.nearestStop.walkMinutes} menit jalan kaki, perkiraan garis lurus)
+                              </span>
+                              .
+                            </p>
+                            <a
+                              href={walkUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-leaf underline"
+                            >
+                              Buka arah jalan di Google Maps
+                              <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
+                            </a>
+                          </div>
                         </div>
                       );
                     })}
@@ -625,6 +790,7 @@ export default function App() {
                     departure={searchedPair.departure}
                     outsideHours={searchedPair.outsideHours}
                     isPrimary={idx === 0 && !searchedPair.outsideHours}
+                    onOpenMap={setMapRouteOption}
                   />
                 ))}
                 {!searchedPair.outsideHours && (
@@ -660,6 +826,16 @@ export default function App() {
           }
           onConfirm={handleConfirmMap}
           onClose={() => setMapPickerRole(null)}
+        />
+      )}
+
+      {mapRouteOption && searchedPair && (
+        <RouteMapModal
+          option={mapRouteOption}
+          title={`${searchedPair.from} ke ${searchedPair.to}`}
+          originMile={activeMiles.origin}
+          destinationMile={activeMiles.destination}
+          onClose={() => setMapRouteOption(null)}
         />
       )}
     </div>

@@ -40,6 +40,15 @@ export function formatDistance(meters: number): string {
   return `${km} km`;
 }
 
+export function buildGoogleMapsWalkUrl(
+  fromLat: number,
+  fromLng: number,
+  toLat: number,
+  toLng: number,
+): string {
+  return `https://www.google.com/maps/dir/?api=1&origin=${fromLat},${fromLng}&destination=${toLat},${toLng}&travelmode=walking`;
+}
+
 function normalizeStopName(name: string): string {
   return name.toLowerCase().replace(/\*/g, '').replace(/\s+/g, ' ').trim();
 }

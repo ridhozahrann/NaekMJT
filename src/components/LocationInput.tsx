@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Bus, Globe, Loader2, Map as MapIcon, MapPin, X } from 'lucide-react';
+import { Bus, Globe, Loader2, LocateFixed, Map as MapIcon, MapPin, X } from 'lucide-react';
 import { geocodeAddress } from '../lib/geo';
 import { searchLocations } from '../lib/search';
 import type { GeocodedPlace, SearchItem } from '../types/transit';
@@ -14,6 +14,8 @@ interface LocationInputProps {
   onClear: () => void;
   onOpenMap?: () => void;
   onSelectGeocoded?: (place: GeocodedPlace) => void;
+  onUseCurrentLocation?: () => void;
+  locationLoading?: boolean;
 }
 
 export default function LocationInput({
@@ -26,6 +28,8 @@ export default function LocationInput({
   onClear,
   onOpenMap,
   onSelectGeocoded,
+  onUseCurrentLocation,
+  locationLoading = false,
 }: LocationInputProps) {
   const inputId = useId();
   const suggestionsId = `${inputId}-suggestions`;
@@ -167,6 +171,26 @@ export default function LocationInput({
             </button>
           )}
         </div>
+
+        {onUseCurrentLocation && (
+          <button
+            type="button"
+            disabled={locationLoading}
+            onClick={() => {
+              setIsOpen(false);
+              onUseCurrentLocation();
+            }}
+            title="Gunakan lokasi saya"
+            aria-label="Gunakan lokasi saya"
+            className="grid size-[52px] shrink-0 place-items-center rounded-2xl bg-lilac text-plum hover:bg-blush cursor-pointer disabled:opacity-60"
+          >
+            {locationLoading ? (
+              <Loader2 className="size-5 animate-spin" aria-hidden="true" />
+            ) : (
+              <LocateFixed className="size-5" aria-hidden="true" />
+            )}
+          </button>
+        )}
 
         {onOpenMap && (
           <button
