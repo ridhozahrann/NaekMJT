@@ -3,6 +3,8 @@ export interface TripUrlParams {
   to: string;
   fromCoord?: { lat: number; lng: number };
   toCoord?: { lat: number; lng: number };
+  fromStops?: string[];
+  toStops?: string[];
   at?: string;
 }
 
@@ -23,12 +25,20 @@ export function parseCoord(raw: string | null): { lat: number; lng: number } | u
   return { lat, lng };
 }
 
+function parseStopIds(raw: string | null): string[] | undefined {
+  if (!raw) return undefined;
+  const ids = [...new Set(raw.split(',').filter((id) => /^[a-z0-9-]+$/.test(id)))];
+  return ids.length ? ids : undefined;
+}
+
 export function buildTripShareUrl(baseUrl: string, params: TripUrlParams): string {
   const url = new URL(baseUrl);
   url.searchParams.delete('from');
   url.searchParams.delete('to');
   url.searchParams.delete('fromCoord');
   url.searchParams.delete('toCoord');
+  url.searchParams.delete('fromStops');
+  url.searchParams.delete('toStops');
   url.searchParams.delete('at');
 
   url.searchParams.set('from', params.from);
@@ -39,6 +49,8 @@ export function buildTripShareUrl(baseUrl: string, params: TripUrlParams): strin
   if (params.toCoord) {
     url.searchParams.set('toCoord', formatCoord(params.toCoord));
   }
+  if (params.fromStops?.length) url.searchParams.set('fromStops', params.fromStops.join(','));
+  if (params.toStops?.length) url.searchParams.set('toStops', params.toStops.join(','));
   if (params.at && DEPARTURE_PATTERN.test(params.at)) {
     url.searchParams.set('at', params.at);
   }
@@ -53,6 +65,8 @@ export function parseTripUrlParams(search: string): TripUrlParams | null {
 
   const fromCoord = parseCoord(params.get('fromCoord'));
   const toCoord = parseCoord(params.get('toCoord'));
+  const fromStops = parseStopIds(params.get('fromStops'));
+  const toStops = parseStopIds(params.get('toStops'));
   const rawAt = params.get('at')?.trim() ?? '';
   const at = DEPARTURE_PATTERN.test(rawAt) ? rawAt : undefined;
 
@@ -61,6 +75,8 @@ export function parseTripUrlParams(search: string): TripUrlParams | null {
     to,
     ...(fromCoord ? { fromCoord } : {}),
     ...(toCoord ? { toCoord } : {}),
+    ...(fromStops ? { fromStops } : {}),
+    ...(toStops ? { toStops } : {}),
     ...(at ? { at } : {}),
   };
 }

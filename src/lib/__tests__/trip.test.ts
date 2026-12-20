@@ -65,6 +65,59 @@ describe('trip planning and schedules', () => {
     }
   });
 
+  it('routes Telkom University directly to Alun-alun Bandung via Puskesmas Bojongsoang', () => {
+    for (const destination of ['Alun-Alun Bandung', 'Alun-alun']) {
+      const from = resolveQuery('Telkom University')!;
+      const to = resolveQuery(destination)!;
+      const trip = findTrip(graph, routesData, from, to, '2026-05-04T09:00');
+      expect(trip.kind).toBe('found');
+      if (trip.kind !== 'found') continue;
+
+      expect(trip.options[0].transferCount).toBe(0);
+      expect(trip.options[0].segments).toHaveLength(1);
+      expect(trip.options[0].segments[0]).toMatchObject({
+        kind: 'ride',
+        corridor: { id: '3' },
+        direction: { id: '3-to-bec' },
+        fromStop: { id: 'puskesmas-bojongsoang-3-to-bec' },
+        toStop: { id: 'alun-alun-bandung-3-to-bec' },
+      });
+    }
+  });
+
+  it('uses the opposite campus stop on the return trip from Alun-alun', () => {
+    const trip = findTrip(
+      graph,
+      routesData,
+      resolveQuery('Alun-Alun Bandung')!,
+      resolveQuery('Tel-U')!,
+      '2026-05-04T09:00',
+    );
+    expect(trip.kind).toBe('found');
+    if (trip.kind !== 'found') return;
+
+    expect(trip.options[0].transferCount).toBe(0);
+    expect(trip.options[0].segments[0]).toMatchObject({
+      kind: 'ride',
+      direction: { id: '3-to-baleendah' },
+      toStop: { id: 'transmart-buah-batu-3-to-baleendah' },
+    });
+  });
+
+  it('chooses different campus boarding stops when precise pins are used', () => {
+    const destination = resolveQuery('Alun-Alun Bandung')!;
+    for (const stopId of ['puskesmas-bojongsoang-3-to-bec', 'sd-negeri-lengkong-3-to-bec']) {
+      const stop = graph.nodes.get(stopId)!.stop;
+      const origin = makeAddressItem('origin', 'Lokasi kampus', stop.lat!, stop.lng!);
+      const trip = findTrip(graph, routesData, origin, destination, '2026-05-04T09:00');
+      expect(trip.kind).toBe('found');
+      if (trip.kind !== 'found') continue;
+
+      expect(trip.options[0].segments[0]).toMatchObject({ kind: 'ride', fromStop: { id: stopId } });
+      expect(trip.originMile?.nearestStop.distanceMeters).toBe(0);
+    }
+  });
+
   it('falls back to reference route outside operating hours', () => {
     const origin = resolveQuery('Bojongsoang')!;
     const dest = resolveQuery('BIP')!;

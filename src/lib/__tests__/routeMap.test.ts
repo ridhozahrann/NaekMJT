@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import routesJson from '../../data/routes.json';
 import type { MileInfo, RouteOption, RoutesData } from '../../types/transit';
+import { haversineMeters } from '../geo';
 import { buildRouteMapGeometry } from '../routeMap';
 import { buildGraph, findRoutes } from '../routing';
 import { resolveQuery } from '../search';
@@ -20,6 +21,73 @@ describe('buildRouteMapGeometry', () => {
     expect(geom.markers.some((m) => m.kind === 'board')).toBe(true);
     expect(geom.markers.some((m) => m.kind === 'alight')).toBe(true);
     expect(geom.boundsPoints.length).toBeGreaterThan(0);
+  });
+
+  it('draws the direct Telkom University trip from Puskesmas to Alun-alun', () => {
+    const origin = resolveQuery('Tel-U')!;
+    const destination = resolveQuery('Alun-Alun Bandung')!;
+    const option = findRoutes(graph, origin.stopIds, destination.stopIds)[0];
+    const geometry = buildRouteMapGeometry(option);
+
+    expect(geometry.rideLines).toHaveLength(1);
+    expect(geometry.rideLines[0].corridorId).toBe('3');
+    const line = geometry.rideLines[0];
+    expect(line.followsRoad).toBe(true);
+    expect(line.points.length).toBeGreaterThan(option.totalStops + 1);
+    expect(haversineMeters(...line.points[0], -6.967603, 107.637407)).toBeLessThan(100);
+    expect(haversineMeters(...line.points.at(-1)!, -6.921285, 107.607149)).toBeLessThan(100);
+    expect(geometry.markers).toEqual(expect.arrayContaining([
+      expect.objectContaining({ kind: 'board', label: 'Puskesmas Bojongsoang', lat: -6.967603, lng: 107.637407 }),
+      expect.objectContaining({ kind: 'alight', label: 'Alun-alun Bandung', lat: -6.921285, lng: 107.607149 }),
+    ]));
+    expect(geometry.walkLines).toHaveLength(0);
+    expect(geometry.missingStopsCount).toBe(0);
+  });
+
+  it('provides road geometry for every direction with distinct, located stops', () => {
+    for (const corridor of routesData.corridors) {
+      for (const direction of corridor.directions) {
+        const option: RouteOption = {
+          id: direction.id,
+          label: 'Test route',
+          transferCount: 0,
+          totalStops: direction.stops.length - 1,
+          walkMinutes: 0,
+          totalWeight: 0,
+          segments: [{
+            kind: 'ride',
+            corridor,
+            direction,
+            fromStop: direction.stops[0],
+            toStop: direction.stops.at(-1)!,
+            intermediateStops: direction.stops.slice(1, -1),
+            stopCount: direction.stops.length - 1,
+          }],
+        };
+        const geometry = buildRouteMapGeometry(option);
+        expect(geometry.rideLines.length, direction.id).toBeGreaterThan(0);
+        expect(geometry.rideLines.every((line) => line.followsRoad), direction.id).toBe(true);
+        expect(geometry.missingStopsCount, direction.id).toBe(0);
+      }
+    }
+  });
+
+  it('draws a pedestrian path for a mapped transfer', () => {
+    const from = graph.nodes.get('stasiun-timur-3-to-bec')!.stop;
+    const to = graph.nodes.get('sma-pasundan-2-to-alun-alun')!.stop;
+    const transfer = routesData.transfers.find((edge) => edge.fromStopId === from.id && edge.toStopId === to.id)!;
+    const option: RouteOption = {
+      id: 'walking-transfer',
+      label: 'Test transfer',
+      transferCount: 1,
+      totalStops: 0,
+      walkMinutes: transfer.walkMinutes,
+      totalWeight: 0,
+      segments: [{ kind: 'transfer', fromStop: from, toStop: to, transfer }],
+    };
+    const geometry = buildRouteMapGeometry(option);
+    expect(geometry.walkLines[0].followsRoad).toBe(true);
+    expect(geometry.walkLines[0].points.length).toBeGreaterThan(2);
   });
 
   it('includes first-mile and last-mile walk lines and pin markers when mileInfo is present', () => {
@@ -61,6 +129,7 @@ describe('buildRouteMapGeometry', () => {
     const geom = buildRouteMapGeometry(option, originMile, destinationMile);
     expect(geom.walkLines.some((l) => l.kind === 'first-mile')).toBe(true);
     expect(geom.walkLines.some((l) => l.kind === 'last-mile')).toBe(true);
+    expect(geom.walkLines.filter((l) => l.kind !== 'transfer').every((l) => !l.followsRoad)).toBe(true);
     expect(geom.markers.some((m) => m.kind === 'origin-pin')).toBe(true);
     expect(geom.markers.some((m) => m.kind === 'destination-pin')).toBe(true);
   });
@@ -92,6 +161,7 @@ describe('buildRouteMapGeometry', () => {
     expect(geom.missingStopsCount).toBe(1);
     expect(geom.rideLines).toHaveLength(1);
     expect(geom.rideLines[0].points).toHaveLength(2);
+    expect(geom.rideLines[0].followsRoad).toBe(false);
     expect(geom.markers.some((m) => m.label === 'Halte Null')).toBe(false);
   });
 });

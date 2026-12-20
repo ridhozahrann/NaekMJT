@@ -3,6 +3,7 @@ import aliasesJson from '../data/aliases.json';
 import routesJson from '../data/routes.json';
 import type {
   AliasesData,
+  MileInfo,
   RecentSearch,
   RoutesData,
   SearchCorridorBadge,
@@ -146,6 +147,57 @@ export function resolveQuery(query: string): SearchItem | null {
 
   const results = fuse.search(trimmed, { limit: 1 });
   return results[0]?.item ?? null;
+}
+
+export function getLandmarkStopChoices(item: SearchItem): SearchItem[] {
+  if (item.kind !== 'alias') return [];
+  const stopIds = new Set(item.stopIds);
+  return ALL_SEARCH_ITEMS.filter(
+    (candidate) => candidate.kind === 'stop' && candidate.stopIds.some((id) => stopIds.has(id)),
+  );
+}
+
+export function resolveStopSelection(title: string, stopIds: string[]): SearchItem | null {
+  const stopItem = ALL_SEARCH_ITEMS.find(
+    (item) => item.kind === 'stop' && normalizeName(item.title) === normalizeName(title),
+  );
+  if (!stopItem) return null;
+  const matchingIds = stopItem.stopIds.filter((id) => stopIds.includes(id));
+  return matchingIds.length ? { ...stopItem, stopIds: matchingIds } : null;
+}
+
+export function restoreSavedLocation(
+  title: string,
+  stopIds: string[],
+  mileInfo?: MileInfo,
+): SearchItem {
+  if (!mileInfo) {
+    const normalizedTitle = normalizeName(title);
+    const stopItem = ALL_SEARCH_ITEMS.find(
+      (item) => item.kind === 'stop' && normalizeName(item.title) === normalizedTitle,
+    );
+
+    // Keep a single stop chosen from a specific corridor instead of expanding its direction.
+    if (!(stopItem && stopIds.length === 1 && stopItem.stopIds.includes(stopIds[0]))) {
+      if (stopItem && stopIds.every((id) => stopItem.stopIds.includes(id))) return stopItem;
+      const alias = ALL_SEARCH_ITEMS.find(
+        (item) => item.kind === 'alias' && normalizeName(item.title) === normalizedTitle,
+      );
+      if (alias) return alias;
+      if (stopItem) return stopItem;
+    }
+  }
+
+  return {
+    id: `saved:${title}:${stopIds.join(',')}`,
+    kind: mileInfo ? 'address' : 'stop',
+    title,
+    subtitle: '',
+    keywords: [title],
+    stopIds,
+    corridors: [],
+    mileInfo,
+  };
 }
 
 export function getRecentSearches(): RecentSearch[] {

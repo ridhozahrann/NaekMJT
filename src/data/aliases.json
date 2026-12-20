@@ -1,14 +1,13 @@
 {
   "aliases": [
     {
-      "keywords": ["tel-u", "telkom university", "bojongsoang"],
+      "keywords": ["tel-u", "telkom university", "universitas telkom"],
       "targetStopIds": [
-        "borma-bojongsoang-3-to-bec",
-        "griya-bandung-asri-3-to-baleendah",
-        "griya-bandung-asri-6-to-majalaya",
-        "borma-bojongsoang-6-to-leuwipanjang"
+        "puskesmas-bojongsoang-3-to-bec",
+        "sd-negeri-lengkong-3-to-bec",
+        "transmart-buah-batu-3-to-baleendah"
       ],
-      "note": "Halte terdekat area Bojongsoang / Telkom University (Koridor 3 & 6)."
+      "note": "Akses kampus Telkom University via Puskesmas Bojongsoang atau SD Negeri Lengkong (arah BEC), dan Transmart Buah Batu (arah Baleendah)."
     },
     {
       "keywords": ["bip", "bandung indah plaza"],
@@ -29,6 +28,7 @@
       "targetStopIds": [
         "alun-alun-bandung-2-to-alun-alun",
         "keb-hana-bank-2-to-kbp",
+        "alun-alun-bandung-3-to-bec",
         "alun-alun-bandung-3-to-baleendah",
         "alun-alun-bandung-fd2-to-elang",
         "jalan-alun-alun-timur-fd2-to-cicadas"
@@ -309,6 +309,16 @@
         "transmart-buah-batu-3-to-baleendah"
       ],
       "note": "Area Transmart Buah Batu (Koridor 3)."
+    },
+    {
+      "keywords": ["bojongsoang"],
+      "targetStopIds": [
+        "borma-bojongsoang-3-to-bec",
+        "griya-bandung-asri-3-to-baleendah",
+        "griya-bandung-asri-6-to-majalaya",
+        "borma-bojongsoang-6-to-leuwipanjang"
+      ],
+      "note": "Area Borma Bojongsoang dan Griya Bandung Asri (Koridor 3 & 6)."
     }
   ]
 }

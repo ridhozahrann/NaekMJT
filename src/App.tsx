@@ -38,6 +38,8 @@ import { buildGraph } from './lib/routing';
 import {
   getRecentSearches,
   resolveQuery,
+  resolveStopSelection,
+  restoreSavedLocation,
   saveRecentSearch,
 } from './lib/search';
 import { findTrip, getBandungDeparture } from './lib/trip';
@@ -158,10 +160,10 @@ export default function App() {
 
     const from = parsed.fromCoord
       ? buildAddressSearchItem('origin', parsed.from, parsed.fromCoord.lat, parsed.fromCoord.lng)
-      : resolveQuery(parsed.from);
+      : (parsed.fromStops && resolveStopSelection(parsed.from, parsed.fromStops)) || resolveQuery(parsed.from);
     const to = parsed.toCoord
       ? buildAddressSearchItem('destination', parsed.to, parsed.toCoord.lat, parsed.toCoord.lng)
-      : resolveQuery(parsed.to);
+      : (parsed.toStops && resolveStopSelection(parsed.to, parsed.toStops)) || resolveQuery(parsed.to);
 
     if (parsed.at) {
       setDeparture(parsed.at);
@@ -182,6 +184,8 @@ export default function App() {
       to: toTitle,
       fromCoord: from?.mileInfo ? { lat: from.mileInfo.lat, lng: from.mileInfo.lng } : undefined,
       toCoord: to?.mileInfo ? { lat: to.mileInfo.lat, lng: to.mileInfo.lng } : undefined,
+      fromStops: from?.kind === 'stop' ? from.stopIds : undefined,
+      toStops: to?.kind === 'stop' ? to.stopIds : undefined,
       at: atOverride || departure || undefined,
     });
   }
@@ -309,26 +313,8 @@ export default function App() {
   }
 
   function handleFavoriteClick(fav: FavoriteRoute) {
-    const fromItem: SearchItem = {
-      id: `fav-from-${fav.id}`,
-      kind: fav.originMileInfo ? 'address' : 'stop',
-      title: fav.originTitle,
-      subtitle: '',
-      keywords: [fav.originTitle],
-      stopIds: fav.originStopIds,
-      corridors: [],
-      mileInfo: fav.originMileInfo,
-    };
-    const toItem: SearchItem = {
-      id: `fav-to-${fav.id}`,
-      kind: fav.destinationMileInfo ? 'address' : 'stop',
-      title: fav.destinationTitle,
-      subtitle: '',
-      keywords: [fav.destinationTitle],
-      stopIds: fav.destinationStopIds,
-      corridors: [],
-      mileInfo: fav.destinationMileInfo,
-    };
+    const fromItem = restoreSavedLocation(fav.originTitle, fav.originStopIds, fav.originMileInfo);
+    const toItem = restoreSavedLocation(fav.destinationTitle, fav.destinationStopIds, fav.destinationMileInfo);
     executeSearch(fromItem, toItem, fav.originTitle, fav.destinationTitle);
   }
 
@@ -350,26 +336,8 @@ export default function App() {
   }
 
   function handleRecentClick(recent: RecentSearch) {
-    const fromItem: SearchItem = {
-      id: `recent-from-${recent.timestamp}`,
-      kind: recent.originMileInfo ? 'address' : 'stop',
-      title: recent.originTitle,
-      subtitle: '',
-      keywords: [recent.originTitle],
-      stopIds: recent.originStopIds,
-      corridors: [],
-      mileInfo: recent.originMileInfo,
-    };
-    const toItem: SearchItem = {
-      id: `recent-to-${recent.timestamp}`,
-      kind: recent.destinationMileInfo ? 'address' : 'stop',
-      title: recent.destinationTitle,
-      subtitle: '',
-      keywords: [recent.destinationTitle],
-      stopIds: recent.destinationStopIds,
-      corridors: [],
-      mileInfo: recent.destinationMileInfo,
-    };
+    const fromItem = restoreSavedLocation(recent.originTitle, recent.originStopIds, recent.originMileInfo);
+    const toItem = restoreSavedLocation(recent.destinationTitle, recent.destinationStopIds, recent.destinationMileInfo);
     executeSearch(fromItem, toItem, recent.originTitle, recent.destinationTitle);
   }
 
@@ -530,6 +498,11 @@ export default function App() {
 
   const accessWalkMinutes = (activeMiles.origin?.nearestStop.walkMinutes ?? 0)
     + (activeMiles.destination?.nearestStop.walkMinutes ?? 0);
+  const mapItem = mapPickerRole === 'origin' ? originItem
+    : mapPickerRole === 'destination' ? destinationItem : null;
+  const mapAnchor = mapItem?.stopIds
+    .map((id) => graph.nodes.get(id)?.stop)
+    .find((stop) => stop && stop.lat !== null && stop.lng !== null);
 
   return (
     <div className="min-h-screen bg-paper px-3 py-4 sm:px-4 sm:py-6">
@@ -941,16 +914,8 @@ export default function App() {
           <MapPickerModal
             role={mapPickerRole}
             routesData={routesData}
-            initialLat={
-              mapPickerRole === 'origin'
-                ? originItem?.mileInfo?.lat
-                : destinationItem?.mileInfo?.lat
-            }
-            initialLng={
-              mapPickerRole === 'origin'
-                ? originItem?.mileInfo?.lng
-                : destinationItem?.mileInfo?.lng
-            }
+            initialLat={mapItem?.mileInfo?.lat ?? mapAnchor?.lat ?? undefined}
+            initialLng={mapItem?.mileInfo?.lng ?? mapAnchor?.lng ?? undefined}
             onConfirm={handleConfirmMap}
             onClose={() => setMapPickerRole(null)}
           />

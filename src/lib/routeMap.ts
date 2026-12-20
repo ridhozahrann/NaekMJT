@@ -1,16 +1,32 @@
-import type { MileInfo, RouteOption } from '../types/transit';
+import roadShapesJson from '../data/route-shapes.json';
+import type { MileInfo, RouteOption, Stop } from '../types/transit';
+import { haversineMeters } from './geo';
+
+type MapPoint = [number, number];
+
+interface DirectionShape {
+  stops: [string, number | null, number | null][];
+  legs: (string | null)[];
+}
+
+const roadShapes = roadShapesJson as unknown as {
+  directions: Record<string, DirectionShape>;
+  transfers: Record<string, string>;
+};
 
 export interface RidePolyline {
   corridorId: string;
   shortLabel: string;
   color: string;
   textColor: string;
-  points: [number, number][];
+  points: MapPoint[];
+  followsRoad: boolean;
 }
 
 export interface WalkPolyline {
   kind: 'first-mile' | 'transfer' | 'last-mile';
-  points: [[number, number], [number, number]];
+  points: MapPoint[];
+  followsRoad: boolean;
 }
 
 export interface RouteMapMarker {
@@ -30,6 +46,61 @@ export interface RouteMapGeometry {
   missingStopsCount: number;
 }
 
+function samePoint(a: MapPoint, b: MapPoint): boolean {
+  return a[0] === b[0] && a[1] === b[1];
+}
+
+function decodePolyline(encoded: string): MapPoint[] | null {
+  const points: MapPoint[] = [];
+  const previous = [0, 0];
+  let index = 0;
+
+  while (index < encoded.length) {
+    for (let axis = 0; axis < 2; axis++) {
+      let value = 0;
+      let shift = 0;
+      let byte: number;
+      do {
+        if (index === encoded.length || shift > 30) return null;
+        byte = encoded.charCodeAt(index++) - 63;
+        if (byte < 0 || byte > 63) return null;
+        value |= (byte & 0x1f) << shift;
+        shift += 5;
+      } while (byte >= 0x20);
+      previous[axis] += (value & 1) ? ~(value >> 1) : value >> 1;
+    }
+    points.push([previous[0] / 1_000_000, previous[1] / 1_000_000]);
+  }
+
+  return points.length >= 2 ? points : null;
+}
+
+function findRideLeg(directionId: string, from: Stop, to: Stop): MapPoint[] | null {
+  const shape = roadShapes.directions[directionId];
+  if (!shape) return null;
+
+  const index = shape.stops.findIndex(([id]) => id === from.id);
+  const start = shape.stops[index];
+  const end = shape.stops[index + 1];
+  // Regenerated or edited stop coordinates must not reuse an outdated road shape.
+  if (!start || !end || end[0] !== to.id ||
+      start[1] !== from.lat || start[2] !== from.lng ||
+      end[1] !== to.lat || end[2] !== to.lng) return null;
+
+  const encoded = shape.legs[index];
+  return encoded ? decodePolyline(encoded) : null;
+}
+
+function makeWalkLine(kind: WalkPolyline['kind'], from: MapPoint, to: MapPoint): WalkPolyline {
+  const encoded = roadShapes.transfers[`${from.join(',')}>${to.join(',')}`];
+  const shape = encoded ? decodePolyline(encoded) : null;
+  return {
+    kind,
+    points: shape ?? [from, to],
+    followsRoad: Boolean(shape) || samePoint(from, to),
+  };
+}
+
 export function buildRouteMapGeometry(
   option: RouteOption,
   originMile?: MileInfo | null,
@@ -44,26 +115,42 @@ export function buildRouteMapGeometry(
   for (const segment of option.segments) {
     if (segment.kind === 'ride') {
       const stops = [segment.fromStop, ...segment.intermediateStops, segment.toStop];
-      const points: [number, number][] = [];
+      let previous: { stop: Stop; point: MapPoint } | null = null;
+      let line: RidePolyline | null = null;
 
       for (const stop of stops) {
         if (stop.lat === null || stop.lng === null) {
           missingStopIds.add(stop.id);
-        } else {
-          const point: [number, number] = [stop.lat, stop.lng];
-          points.push(point);
-          boundsPoints.push(point);
+          continue;
         }
-      }
 
-      if (points.length >= 2) {
-        rideLines.push({
-          corridorId: segment.corridor.id,
-          shortLabel: segment.corridor.shortLabel,
-          color: segment.corridor.color,
-          textColor: segment.corridor.textColor,
-          points,
-        });
+        const point: MapPoint = [stop.lat, stop.lng];
+        boundsPoints.push(point);
+
+        if (previous && !samePoint(previous.point, point)) {
+          const roadLeg = findRideLeg(segment.direction.id, previous.stop, stop);
+          const points = roadLeg ?? [previous.point, point];
+          const followsRoad = Boolean(roadLeg);
+          boundsPoints.push(...points);
+
+          const previousLineEnd = line?.points.at(-1);
+          if (line && previousLineEnd && line.followsRoad === followsRoad &&
+              haversineMeters(...previousLineEnd, ...points[0]) <= 2) {
+            line.points.push(...(samePoint(previousLineEnd, points[0]) ? points.slice(1) : points));
+          } else {
+            line = {
+              corridorId: segment.corridor.id,
+              shortLabel: segment.corridor.shortLabel,
+              color: segment.corridor.color,
+              textColor: segment.corridor.textColor,
+              points: [...points],
+              followsRoad,
+            };
+            rideLines.push(line);
+          }
+        }
+
+        previous = { stop, point };
       }
 
       for (const stop of segment.intermediateStops) {
@@ -114,11 +201,9 @@ export function buildRouteMapGeometry(
       ) {
         const fromPt: [number, number] = [segment.fromStop.lat, segment.fromStop.lng];
         const toPt: [number, number] = [segment.toStop.lat, segment.toStop.lng];
-        walkLines.push({
-          kind: 'transfer',
-          points: [fromPt, toPt],
-        });
-        boundsPoints.push(fromPt, toPt);
+        const line = makeWalkLine('transfer', fromPt, toPt);
+        walkLines.push(line);
+        boundsPoints.push(fromPt, toPt, ...line.points);
       }
     }
   }
@@ -134,11 +219,9 @@ export function buildRouteMapGeometry(
       lng: originMile.lng,
       color: '#382536',
     });
-    walkLines.push({
-      kind: 'first-mile',
-      points: [pinPt, stopPt],
-    });
-    boundsPoints.push(pinPt, stopPt);
+    const line = makeWalkLine('first-mile', pinPt, stopPt);
+    walkLines.push(line);
+    boundsPoints.push(pinPt, stopPt, ...line.points);
   }
 
   if (destinationMile) {
@@ -155,11 +238,9 @@ export function buildRouteMapGeometry(
       lng: destinationMile.lng,
       color: '#382536',
     });
-    walkLines.push({
-      kind: 'last-mile',
-      points: [stopPt, pinPt],
-    });
-    boundsPoints.push(stopPt, pinPt);
+    const line = makeWalkLine('last-mile', stopPt, pinPt);
+    walkLines.push(line);
+    boundsPoints.push(pinPt, stopPt, ...line.points);
   }
 
   return {

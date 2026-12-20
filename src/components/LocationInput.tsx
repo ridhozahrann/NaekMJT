@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { Bus, Globe, Loader2, LocateFixed, Map as MapIcon, MapPin, X } from 'lucide-react';
+import { Bus, ChevronDown, Globe, Loader2, LocateFixed, Map as MapIcon, MapPin, X } from 'lucide-react';
 import { geocodeAddress } from '../lib/geo';
-import { searchLocations } from '../lib/search';
+import { getLandmarkStopChoices, searchLocations } from '../lib/search';
 import type { GeocodedPlace, SearchItem } from '../types/transit';
 
 interface LocationInputProps {
@@ -43,6 +43,7 @@ export default function LocationInput({
   const [geoError, setGeoError] = useState<string | null>(null);
 
   const suggestions = searchLocations(value, 7);
+  const nearbyChoices = selectedItem ? getLandmarkStopChoices(selectedItem) : [];
 
   useEffect(() => {
     setActiveIndex(0);
@@ -207,6 +208,32 @@ export default function LocationInput({
           </button>
         )}
       </div>
+
+      {!isOpen && nearbyChoices.length > 1 && (
+        <details key={selectedItem?.id} className="group mt-2 rounded-2xl border border-line bg-white">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-2xl px-3 py-2 text-sm font-bold text-plum hover:bg-lilac [&::-webkit-details-marker]:hidden">
+            Pilih halte sekitar ({nearbyChoices.length})
+            <ChevronDown className="size-4 shrink-0 group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="space-y-1 border-t border-line px-2 pb-2 pt-2">
+            <p className="px-1 text-sm text-muted">Pilih halte yang mudah dijangkau, atau gunakan pin peta untuk menghitung jarak dari lokasi tepatmu.</p>
+            {nearbyChoices.map((choice) => (
+              <button
+                key={choice.id}
+                type="button"
+                onClick={() => handleSelect(choice)}
+                className="flex min-h-11 w-full items-center gap-2 rounded-xl bg-paper px-3 py-2 text-left hover:bg-blush cursor-pointer"
+              >
+                <Bus className="size-4 shrink-0 text-plum" aria-hidden="true" />
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold text-ink wrap-anywhere">{choice.title}</span>
+                  <span className="block text-sm text-muted">{choice.subtitle}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </details>
+      )}
 
       {isOpen && (suggestions.length > 0 || canGeocode) && (
         <div

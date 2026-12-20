@@ -706,6 +706,12 @@
               "lng": 107.606202
             },
             {
+              "id": "alun-alun-bandung-3-to-bec",
+              "name": "Alun-alun Bandung",
+              "lat": -6.921285,
+              "lng": 107.607149
+            },
+            {
               "id": "banceuy-3-to-bec",
               "name": "Banceuy",
               "lat": -6.918757,
@@ -5120,6 +5126,90 @@
       "type": "nearby",
       "walkMinutes": 3,
       "walkHint": "Jalan kaki menuju Buah Batu (Koridor 3 Arah Baleendah)"
+    },
+    {
+      "fromStopId": "alun-alun-bandung-3-to-bec",
+      "toStopId": "alun-alun-bandung-3-to-baleendah",
+      "type": "nearby",
+      "walkMinutes": 1,
+      "walkHint": "Pindah bus di halte Alun-alun Bandung (Koridor 3 Arah Baleendah)"
+    },
+    {
+      "fromStopId": "alun-alun-bandung-3-to-baleendah",
+      "toStopId": "alun-alun-bandung-3-to-bec",
+      "type": "nearby",
+      "walkMinutes": 1,
+      "walkHint": "Pindah bus di halte Alun-alun Bandung (Koridor 3 Arah Istana BEC)"
+    },
+    {
+      "fromStopId": "alun-alun-bandung-3-to-bec",
+      "toStopId": "alun-alun-bandung-2-to-alun-alun",
+      "type": "nearby",
+      "walkMinutes": 1,
+      "walkHint": "Pindah bus di halte Alun-alun Bandung (Koridor 2 Arah Alun-Alun Bandung)"
+    },
+    {
+      "fromStopId": "alun-alun-bandung-2-to-alun-alun",
+      "toStopId": "alun-alun-bandung-3-to-bec",
+      "type": "nearby",
+      "walkMinutes": 1,
+      "walkHint": "Pindah bus di halte Alun-alun Bandung (Koridor 3 Arah Istana BEC)"
+    },
+    {
+      "fromStopId": "alun-alun-bandung-3-to-bec",
+      "toStopId": "alun-alun-bandung-fd2-to-elang",
+      "type": "nearby",
+      "walkMinutes": 1,
+      "walkHint": "Pindah bus di halte Alun-alun Bandung (Koridor FD2 Arah Plaza Telkom Rajawali)"
+    },
+    {
+      "fromStopId": "alun-alun-bandung-fd2-to-elang",
+      "toStopId": "alun-alun-bandung-3-to-bec",
+      "type": "nearby",
+      "walkMinutes": 1,
+      "walkHint": "Pindah bus di halte Alun-alun Bandung (Koridor 3 Arah Istana BEC)"
+    },
+    {
+      "fromStopId": "alun-alun-bandung-3-to-bec",
+      "toStopId": "keb-hana-bank-2-to-kbp",
+      "type": "nearby",
+      "walkMinutes": 3,
+      "walkHint": "Jalan kaki menuju KEB Hana Bank (Koridor 2 Arah Kota Baru Parahyangan)"
+    },
+    {
+      "fromStopId": "keb-hana-bank-2-to-kbp",
+      "toStopId": "alun-alun-bandung-3-to-bec",
+      "type": "nearby",
+      "walkMinutes": 3,
+      "walkHint": "Jalan kaki menuju Alun-alun Bandung (Koridor 3 Arah Istana BEC)"
+    },
+    {
+      "fromStopId": "alun-alun-bandung-3-to-bec",
+      "toStopId": "dalem-kaum-4-to-leuwipanjang",
+      "type": "nearby",
+      "walkMinutes": 3,
+      "walkHint": "Jalan kaki menuju Dalem Kaum (Koridor 4 Arah Terminal Leuwipanjang)"
+    },
+    {
+      "fromStopId": "dalem-kaum-4-to-leuwipanjang",
+      "toStopId": "alun-alun-bandung-3-to-bec",
+      "type": "nearby",
+      "walkMinutes": 3,
+      "walkHint": "Jalan kaki menuju Alun-alun Bandung (Koridor 3 Arah Istana BEC)"
+    },
+    {
+      "fromStopId": "alun-alun-bandung-3-to-bec",
+      "toStopId": "jalan-alun-alun-timur-fd2-to-cicadas",
+      "type": "nearby",
+      "walkMinutes": 3,
+      "walkHint": "Jalan kaki menuju Jalan Alun-Alun Timur (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
+    },
+    {
+      "fromStopId": "jalan-alun-alun-timur-fd2-to-cicadas",
+      "toStopId": "alun-alun-bandung-3-to-bec",
+      "type": "nearby",
+      "walkMinutes": 3,
+      "walkHint": "Jalan kaki menuju Alun-alun Bandung (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "alun-alun-bandung-2-to-alun-alun",

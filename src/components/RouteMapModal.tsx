@@ -27,6 +27,8 @@ export default function RouteMapModal({
     () => buildRouteMapGeometry(option, originMile, destinationMile),
     [option, originMile, destinationMile],
   );
+  const hasApproximateRide = geometry.rideLines.some((line) => !line.followsRoad);
+  const hasApproximateWalk = geometry.walkLines.some((line) => !line.followsRoad);
 
   const uniqueCorridors = useMemo(() => {
     const result: Corridor[] = [];
@@ -63,7 +65,7 @@ export default function RouteMapModal({
     });
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://project-osrm.org/">OSRM</a>',
       maxZoom: 19,
     }).addTo(map);
 
@@ -71,7 +73,7 @@ export default function RouteMapModal({
       L.polyline(line.points, {
         color: '#644d60',
         weight: 3,
-        dashArray: '6 6',
+        dashArray: line.followsRoad ? '6 6' : '2 7',
         opacity: 0.9,
       }).addTo(map);
     }
@@ -81,6 +83,7 @@ export default function RouteMapModal({
         color: line.color,
         weight: 5,
         opacity: 0.92,
+        dashArray: line.followsRoad ? undefined : '8 6',
       }).addTo(map);
     }
 
@@ -101,11 +104,12 @@ export default function RouteMapModal({
           .bindTooltip(tooltipText, { direction: 'top' })
           .addTo(map);
       } else if (marker.kind === 'board' || marker.kind === 'alight') {
+        const isBoarding = marker.kind === 'board';
         L.circleMarker([marker.lat, marker.lng], {
           radius: 7,
-          color: '#FFFFFF',
+          color: isBoarding ? '#FFFFFF' : marker.color,
           weight: 2.5,
-          fillColor: marker.color,
+          fillColor: isBoarding ? marker.color : '#FFFFFF',
           fillOpacity: 1,
         })
           .bindTooltip(tooltipText, { direction: 'top' })
@@ -178,6 +182,14 @@ export default function RouteMapModal({
                 Koridor {corridor.shortLabel}
               </span>
             ))}
+            <span className="inline-flex items-center gap-1.5 text-muted">
+              <span aria-hidden="true" className="size-3 rounded-full bg-plum" />
+              Halte naik
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-muted">
+              <span aria-hidden="true" className="size-3 rounded-full border-2 border-plum bg-white" />
+              Halte turun
+            </span>
             {geometry.walkLines.length > 0 && (
               <span className="inline-flex items-center gap-1.5 text-muted">
                 <span
@@ -187,6 +199,20 @@ export default function RouteMapModal({
                 Jalan kaki / transit
               </span>
             )}
+          </div>
+
+          <div className="space-y-1 rounded-xl bg-lilac px-3 py-2 text-sm text-muted">
+            <p>Jalur bus mengikuti jaringan jalan OpenStreetMap berdasarkan urutan halte, sebagai perkiraan lintasan operasional.</p>
+            {hasApproximateRide && <p>Ruas bus yang bergaris putus-putus merupakan perkiraan garis lurus.</p>}
+            {hasApproximateWalk && <p>Titik-titik jalan kaki menunjukkan perkiraan garis lurus ketika lintasan pejalan kaki belum tersedia.</p>}
+            <a
+              href="https://www.openstreetmap.org/fixthemap"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center font-semibold text-plum underline"
+            >
+              Perbaiki peta
+            </a>
           </div>
 
           {geometry.missingStopsCount > 0 && (

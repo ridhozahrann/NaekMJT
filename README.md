@@ -23,9 +23,11 @@ Aplikasi ini menangani dua kendala utama penumpang MJT: jalur *loop* satu arah y
 
 - **Graf berarah per arah:** Setiap halte disimpan dengan ID unik `<slug-halte>-<direction-id>` di `src/data/routes.json` sehingga halte arah pergi dan pulang pada rute *loop* tidak tertukar.
 - **Dijkstra dengan penalti transit:** Mengurutkan opsi rute berdasarkan jumlah pindah bus paling sedikit, lalu jumlah halte dan waktu jalan kaki paling singkat.
-- **Pencarian toleran typo:** Menggunakan `Fuse.js` untuk mencocokkan nama halte resmi maupun 39 entri alias landmark di `src/data/aliases.json`.
+- **Pencarian toleran typo:** Menggunakan `Fuse.js` untuk mencocokkan nama halte resmi maupun 40 entri alias landmark di `src/data/aliases.json`.
 - **Fallback alamat bebas dan peta:** Jika lokasi tidak ada di daftar halte/alias, pengguna dapat mencari alamat melalui OpenStreetMap Nominatim atau menjatuhkan pin di peta Leaflet untuk menghitung jarak halte terdekat (*First Mile* / *Last Mile*) dengan rumus Haversine.
 - **Halte sekitar dan jam operasi:** Pencarian dari alamat atau pin mencoba hingga lima halte terdekat di tiap ujung perjalanan. Jam operasi disaring berdasarkan waktu berangkat dalam WIB. Jam di data berlaku dari terminal dan belum memperhitungkan waktu tiba bus di halte atau waktu transit.
+- **Pilihan halte landmark:** Landmark dengan beberapa halte menyediakan daftar pilihan halte sekitar. Gunakan GPS atau pin peta untuk menghitung jarak garis lurus dari lokasi yang tepat.
+- **Peta mengikuti jalan:** Lintasan bus disusun dari hasil routing OSRM pada jaringan jalan OpenStreetMap sesuai urutan halte setiap arah. Lintasan jalan kaki antartitik transfer yang tersedia juga disimpan. Garis lurus ditampilkan sebagai perkiraan untuk ruas yang belum memiliki lintasan, termasuk akses dari/ke pin pengguna. Data lintasan sudah dibundel dengan aplikasi agar dapat dipakai tanpa permintaan API routing per pencarian.
 - **Estimasi durasi perjalanan:** Menjumlahkan perkiraan waktu di bus, waktu tunggu setiap kali naik bus, dan jalan kaki (termasuk dari atau ke alamat). Asumsi waktu di bus 2–4 menit antarhalte, disesuaikan untuk jarak yang lebih jauh dengan asumsi kecepatan 15–30 km/jam berdasarkan garis lurus. Waktu tunggu diasumsikan 5–15 menit per naik bus.
 - **Lacak bus:** Buka [Passenger Information System MJT](https://mjt.trans.my.id/pis/web) atau unduh aplikasi Metro Jabar Trans di [Google Play](https://play.google.com/store/apps/details?id=ngi.muchi.mjt) dan [App Store](https://apps.apple.com/id/app/metro-jabar-trans/id6749563731). Pelacakan real-time dilakukan lewat layanan resmi MJT.
 - **Statis tanpa backend:** Seluruh data rute dan riwayat pencarian (`localStorage`) berjalan di browser.
@@ -48,6 +50,14 @@ npm run preview
 
 Preview produksi tersedia di path `/NaekMJT/`. Server pengembangan tetap memakai `/`.
 
+Untuk memperbarui data lintasan ketika urutan atau koordinat halte berubah, jalankan secara manual:
+
+```bash
+npm run generate:route-shapes
+```
+
+Proses ini menggunakan koordinat halte publik melalui [layanan routing OSRM](https://routing.openstreetmap.de/about.html) dan menyimpan polyline di `src/data/route-shapes.json`. Data jaringan jalan berasal dari [kontributor OpenStreetMap (ODbL)](https://www.openstreetmap.org/copyright). Lintasan bus merupakan perkiraan rute kendaraan, sedangkan peta dasar OpenStreetMap memerlukan koneksi internet.
+
 > **Catatan Windows:** Jika PowerShell memblokir `npm.ps1` karena *ExecutionPolicy*, gunakan `npm.cmd install`, `npm.cmd run dev`, dan `npm.cmd run build`.
 
 ## Struktur Proyek
@@ -69,5 +79,6 @@ NaekMJT/
 ## Catatan Data
 
 - Daftar halte disusun dari transkrip 8 peta resmi Metro Jabar Trans.
-- Seluruh 448 dari 448 node halte (100%) sudah memiliki koordinat `lat`/`lng` dari OpenStreetMap (Overpass API & Nominatim) dan verifikasi manual Google Maps.
+- Seluruh 449 dari 449 node halte (100%) sudah memiliki koordinat `lat`/`lng` dari OpenStreetMap (Overpass API & Nominatim) dan verifikasi manual Google Maps.
+- Akses Telkom University melalui Puskesmas Bojongsoang dan Transmart Buah Batu mengacu pada [Peta Transportasi Kampus Tel-U](https://transportforbandung.org/assets/peta/Peta_Transportasi_Kampus_Bojongsoang.pdf). Halte Alun-alun Bandung arah BEC ditambahkan di antara Grand Yogya Kepatihan dan Banceuy sesuai [urutan halte Koridor 3](https://modahub.petakpeta.com/en/route/bandung_raya/BDG_metro_jabar_trans_3/metro-jabar-trans-3-bandung-electronic-centre-baleendah), dengan koordinat [halte Alun-alun Bandung di OpenStreetMap](https://www.openstreetmap.org/node/1013421519).
 - Proyek ini bersifat independen dan tidak berafiliasi dengan Dinas Perhubungan Provinsi Jawa Barat maupun operator resmi Metro Jabar Trans.

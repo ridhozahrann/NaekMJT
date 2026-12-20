@@ -42,6 +42,16 @@ describe('trip share URL helpers', () => {
     expect(parseTripUrlParams('?to=BIP')).toBeNull();
   });
 
+  it('round-trips an explicitly selected stop instead of broadening it to a landmark', () => {
+    const params = {
+      from: 'Transmart Buah Batu',
+      to: 'Alun-Alun Bandung',
+      fromStops: ['transmart-buah-batu-3-to-baleendah'],
+    };
+    expect(parseTripUrlParams(new URL(buildTripShareUrl('https://ridhozahrann.github.io/NaekMJT/', params)).search))
+      .toEqual(params);
+  });
+
   it('drops malformed coordinates and timestamps', () => {
     const parsed = parseTripUrlParams(
       '?from=Bojongsoang&to=BIP&fromCoord=abc,107.6&toCoord=999,107.6&at=not-a-date',
