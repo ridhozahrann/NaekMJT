@@ -1,4 +1,4 @@
-import type { Corridor, MileInfo, RoutesData, SearchItem, TransitGraph } from '../types/transit';
+import type { Corridor, MileInfo, RouteOption, RoutesData, SearchItem, TransitGraph } from '../types/transit';
 import { findNearestStops } from './geo';
 import { findRoutes, hasSameStopOverlap } from './routing';
 
@@ -54,6 +54,21 @@ interface Endpoint {
   mileInfo?: MileInfo;
 }
 
+interface TripCandidate {
+  from: Endpoint;
+  to: Endpoint;
+  distance: number;
+  walkMinutes: number;
+  options: RouteOption[];
+}
+
+function compareTripCandidates(a: TripCandidate, b: TripCandidate): number {
+  return a.options[0].transferCount - b.options[0].transferCount
+    || a.walkMinutes - b.walkMinutes
+    || a.distance - b.distance
+    || a.options[0].totalStops - b.options[0].totalStops;
+}
+
 function getEndpoints(routes: RoutesData, item: SearchItem): Endpoint[] {
   const mileInfo = item.mileInfo;
   if (!mileInfo) return [{ stopIds: item.stopIds }];
@@ -82,22 +97,41 @@ export function findTrip(
     to,
     distance: (from.mileInfo?.nearestStop.distanceMeters ?? 0)
       + (to.mileInfo?.nearestStop.distanceMeters ?? 0),
-  }))).sort((a, b) => a.distance - b.distance);
+  })));
 
   const operatingGraph = filterOperatingRoutes(graph, routes, departure);
   const candidateGraphs = operatingGraph === graph ? [graph] : [operatingGraph, graph];
+  // Compare only the optimal route for each candidate pair, then generate alternatives for the winner.
+  const candidateOptionLimit = pairs.length === 1 ? 3 : 1;
   for (const candidateGraph of candidateGraphs) {
-    for (const { from, to } of pairs) {
-      const options = findRoutes(candidateGraph, from.stopIds, to.stopIds);
-      if (options.length > 0) {
-        return {
-          kind: 'found',
-          options,
-          outsideHours: candidateGraph !== operatingGraph,
-          originMile: from.mileInfo ?? null,
-          destinationMile: to.mileInfo ?? null,
-        } as const;
-      }
+    let best: TripCandidate | null = null;
+
+    for (const { from, to, distance } of pairs) {
+      const options = findRoutes(candidateGraph, from.stopIds, to.stopIds, candidateOptionLimit);
+      if (options.length === 0) continue;
+
+      const candidate: TripCandidate = {
+        from,
+        to,
+        distance,
+        options,
+        walkMinutes: options[0].walkMinutes
+          + (from.mileInfo?.nearestStop.walkMinutes ?? 0)
+          + (to.mileInfo?.nearestStop.walkMinutes ?? 0),
+      };
+      if (!best || compareTripCandidates(candidate, best) < 0) best = candidate;
+    }
+
+    if (best) {
+      return {
+        kind: 'found',
+        options: pairs.length === 1
+          ? best.options
+          : findRoutes(candidateGraph, best.from.stopIds, best.to.stopIds),
+        outsideHours: candidateGraph !== operatingGraph,
+        originMile: best.from.mileInfo ?? null,
+        destinationMile: best.to.mileInfo ?? null,
+      } as const;
     }
   }
 

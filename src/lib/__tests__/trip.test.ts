@@ -118,6 +118,39 @@ describe('trip planning and schedules', () => {
     }
   });
 
+  it('prefers the closest direct bus toward Alun-alun over a nearer stop toward Baleendah', () => {
+    const origin = makeAddressItem('origin', 'Area Telkom University', -6.971781, 107.634559);
+    expect(origin.mileInfo?.nearestStop.name).toBe('Permata Buah Batu');
+
+    const trip = findTrip(graph, routesData, origin, resolveQuery('Alun-Alun Bandung')!, '2026-05-04T09:00');
+    expect(trip.kind).toBe('found');
+    if (trip.kind !== 'found') return;
+
+    expect(trip.originMile?.nearestStop.name).toBe('SD Negeri Lengkong');
+    expect(trip.options[0].transferCount).toBe(0);
+    expect(trip.options[0].segments).toHaveLength(1);
+    expect(trip.options[0].segments[0]).toMatchObject({
+      kind: 'ride',
+      direction: { id: '3-to-bec' },
+      fromStop: { id: 'sd-negeri-lengkong-3-to-bec' },
+      toStop: { id: 'alun-alun-bandung-3-to-bec' },
+    });
+  });
+
+  it('keeps Permata Buah Batu for the return direction when it is closest to the destination', () => {
+    const destination = makeAddressItem('destination', 'Area Telkom University', -6.971781, 107.634559);
+    const trip = findTrip(graph, routesData, resolveQuery('Alun-Alun Bandung')!, destination, '2026-05-04T09:00');
+    expect(trip.kind).toBe('found');
+    if (trip.kind !== 'found') return;
+
+    expect(trip.destinationMile?.nearestStop.name).toBe('Permata Buah Batu');
+    expect(trip.options[0].transferCount).toBe(0);
+    expect(trip.options[0].segments[0]).toMatchObject({
+      direction: { id: '3-to-baleendah' },
+      toStop: { id: 'permata-buah-batu-3-to-baleendah' },
+    });
+  });
+
   it('falls back to reference route outside operating hours', () => {
     const origin = resolveQuery('Bojongsoang')!;
     const dest = resolveQuery('BIP')!;
@@ -139,4 +172,23 @@ describe('trip planning and schedules', () => {
       expect(trip.destinationMile).not.toBeNull();
     }
   });
+
+  for (const corridor of routesData.corridors) {
+    for (const direction of corridor.directions) {
+      it(`prioritizes a direct journey between nearby pins in ${direction.id}`, () => {
+        const from = direction.stops[Math.floor(direction.stops.length / 4)];
+        const to = direction.stops[Math.floor(direction.stops.length * 3 / 4)];
+        const origin = makeAddressItem('origin', from.name, from.lat!, from.lng!);
+        const destination = makeAddressItem('destination', to.name, to.lat!, to.lng!);
+        const trip = findTrip(graph, routesData, origin, destination, '2026-05-04T09:00');
+
+        expect(trip.kind).toBe('found');
+        if (trip.kind !== 'found') return;
+        expect(trip.outsideHours).toBe(false);
+        expect(trip.options[0].transferCount).toBe(0);
+        expect(trip.originMile?.nearestStop.stopIds).toContain(trip.options[0].segments[0].fromStop.id);
+        expect(trip.destinationMile?.nearestStop.stopIds).toContain(trip.options[0].segments.at(-1)!.toStop.id);
+      });
+    }
+  }
 });

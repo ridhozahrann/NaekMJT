@@ -56,8 +56,24 @@ export function buildGraph(routes: RoutesData): TransitGraph {
 
 interface DijkstraConfig {
   transferMultiplier: number;
-  transferBasePenalty?: number;
+  prioritizeBoardings?: boolean;
   penalizedEdges?: Set<string>;
+}
+
+type TravelState = 'start' | 'walk-before-ride' | 'ride' | 'walk-after-ride';
+
+interface PathCost {
+  boardings: number;
+  stops: number;
+  walkMinutes: number;
+  weight: number;
+}
+
+interface QueueState {
+  id: string;
+  key: string;
+  state: TravelState;
+  cost: PathCost;
 }
 
 interface DijkstraResult {
@@ -67,6 +83,19 @@ interface DijkstraResult {
 
 function edgeKey(edge: GraphEdge): string {
   return `${edge.kind}:${edge.from}->${edge.to}`;
+}
+
+function comparePathCosts(a: PathCost, b: PathCost, config: DijkstraConfig): number {
+  if (config.prioritizeBoardings) {
+    return a.boardings - b.boardings
+      || a.stops - b.stops
+      || a.walkMinutes - b.walkMinutes
+      || a.weight - b.weight;
+  }
+  return a.weight - b.weight
+    || a.boardings - b.boardings
+    || a.stops - b.stops
+    || a.walkMinutes - b.walkMinutes;
 }
 
 function runDijkstra(
@@ -81,14 +110,17 @@ function runDijkstra(
     return null;
   }
 
-  const dist = new Map<string, number>();
-  const prevEdge = new Map<string, GraphEdge>();
+  // Arriving at a stop by walking and arriving on a bus permit different next steps.
+  const dist = new Map<string, PathCost>();
+  const prevEdge = new Map<string, { previousKey: string; edge: GraphEdge }>();
   const visited = new Set<string>();
-  const queue: Array<{ id: string; cost: number }> = [];
+  const queue: QueueState[] = [];
 
   for (const startId of validStarts) {
-    dist.set(startId, 0);
-    queue.push({ id: startId, cost: 0 });
+    const key = `${startId}:start`;
+    const cost = { boardings: 0, stops: 0, walkMinutes: 0, weight: 0 };
+    dist.set(key, cost);
+    queue.push({ id: startId, key, state: 'start', cost });
   }
 
   let reachedEnd: string | null = null;
@@ -96,40 +128,51 @@ function runDijkstra(
   while (queue.length > 0) {
     let minIdx = 0;
     for (let i = 1; i < queue.length; i++) {
-      if (queue[i].cost < queue[minIdx].cost) {
+      if (comparePathCosts(queue[i].cost, queue[minIdx].cost, config) < 0) {
         minIdx = i;
       }
     }
     const current = queue.splice(minIdx, 1)[0];
 
-    if (visited.has(current.id)) continue;
-    visited.add(current.id);
+    if (visited.has(current.key)) continue;
+    visited.add(current.key);
 
     if (endSet.has(current.id)) {
-      reachedEnd = current.id;
-      break;
+      if (current.cost.boardings > 0) {
+        reachedEnd = current.key;
+        break;
+      }
+      // A destination already reached on foot does not need a subsequent ride.
+      continue;
     }
 
     const edges = graph.adjacency.get(current.id) ?? [];
-    const cameFromTransfer = prevEdge.get(current.id)?.kind === 'transfer';
+    const cameFromTransfer = current.state === 'walk-before-ride' || current.state === 'walk-after-ride';
     for (const edge of edges) {
-      if (visited.has(edge.to)) continue;
       if (cameFromTransfer && edge.kind === 'transfer') continue;
 
-      let stepCost =
-        edge.kind === 'transfer'
-          ? (config.transferBasePenalty ?? 0) + edge.weight * config.transferMultiplier
-          : edge.weight;
+      const isRide = edge.kind === 'ride';
+      const state: TravelState = isRide ? 'ride'
+        : current.cost.boardings === 0 ? 'walk-before-ride' : 'walk-after-ride';
+      const key = `${edge.to}:${state}`;
+      if (visited.has(key)) continue;
+
+      let stepCost = isRide ? edge.weight : edge.weight * config.transferMultiplier;
       if (config.penalizedEdges?.has(edgeKey(edge))) {
         stepCost += 25;
       }
 
-      const nextCost = current.cost + stepCost;
-      const prevBest = dist.get(edge.to);
-      if (prevBest === undefined || nextCost < prevBest) {
-        dist.set(edge.to, nextCost);
-        prevEdge.set(edge.to, edge);
-        queue.push({ id: edge.to, cost: nextCost });
+      const nextCost: PathCost = {
+        boardings: current.cost.boardings + (isRide && current.state !== 'ride' ? 1 : 0),
+        stops: current.cost.stops + (isRide ? 1 : 0),
+        walkMinutes: current.cost.walkMinutes + (edge.kind === 'transfer' ? edge.transfer.walkMinutes : 0),
+        weight: current.cost.weight + stepCost,
+      };
+      const prevBest = dist.get(key);
+      if (prevBest === undefined || comparePathCosts(nextCost, prevBest, config) < 0) {
+        dist.set(key, nextCost);
+        prevEdge.set(key, { previousKey: current.key, edge });
+        queue.push({ id: edge.to, key, state, cost: nextCost });
       }
     }
   }
@@ -141,15 +184,15 @@ function runDijkstra(
   const edges: GraphEdge[] = [];
   let cursor = reachedEnd;
   while (prevEdge.has(cursor)) {
-    const edge = prevEdge.get(cursor)!;
-    edges.push(edge);
-    cursor = edge.from;
+    const previous = prevEdge.get(cursor)!;
+    edges.push(previous.edge);
+    cursor = previous.previousKey;
   }
   edges.reverse();
 
   return {
     edges,
-    totalWeight: dist.get(reachedEnd) ?? 0,
+    totalWeight: dist.get(reachedEnd)?.weight ?? 0,
   };
 }
 
@@ -271,32 +314,34 @@ export function findRoutes(
 
   const fewestTransfersResult = runDijkstra(graph, startIds, endIds, {
     transferMultiplier: 1,
-    transferBasePenalty: 50,
+    prioritizeBoardings: true,
   });
   if (!fewestTransfersResult) {
     return [];
   }
   collect(fewestTransfersResult);
 
-  const balancedResult = runDijkstra(graph, startIds, endIds, {
-    transferMultiplier: 1,
-  });
-  collect(balancedResult);
-
-  const fewestStopsResult = runDijkstra(graph, startIds, endIds, {
-    transferMultiplier: 0.25,
-  });
-  collect(fewestStopsResult);
-
-  const primaryTransfers = new Set(
-    fewestTransfersResult.edges.filter((e) => e.kind === 'transfer').map(edgeKey),
-  );
-  if (primaryTransfers.size > 0) {
-    const altResult = runDijkstra(graph, startIds, endIds, {
+  if (maxOptions > 1) {
+    const balancedResult = runDijkstra(graph, startIds, endIds, {
       transferMultiplier: 1,
-      penalizedEdges: primaryTransfers,
     });
-    collect(altResult);
+    collect(balancedResult);
+
+    const fewestStopsResult = runDijkstra(graph, startIds, endIds, {
+      transferMultiplier: 0.25,
+    });
+    collect(fewestStopsResult);
+
+    const primaryTransfers = new Set(
+      fewestTransfersResult.edges.filter((e) => e.kind === 'transfer').map(edgeKey),
+    );
+    if (primaryTransfers.size > 0) {
+      const altResult = runDijkstra(graph, startIds, endIds, {
+        transferMultiplier: 1,
+        penalizedEdges: primaryTransfers,
+      });
+      collect(altResult);
+    }
   }
 
   candidates.sort((a, b) => {
