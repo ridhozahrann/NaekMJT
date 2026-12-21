@@ -54,6 +54,7 @@ function buildSearchItems(): SearchItem[] {
 
     for (const direction of corridor.directions) {
       for (const stop of direction.stops) {
+        if (stop.inactive) continue;
         stopCorridorMap.set(stop.id, badge);
 
         const key = normalizeName(stop.name);

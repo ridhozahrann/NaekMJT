@@ -90,6 +90,16 @@ describe('buildRouteMapGeometry', () => {
     expect(geometry.walkLines[0].points.length).toBeGreaterThan(2);
   });
 
+  it('draws the road through inactive stops without advertising them as passenger stops', () => {
+    const direction = routesData.corridors.find((corridor) => corridor.id === '6')!.directions[1];
+    const [option] = findRoutes(graph, [direction.stops[0].id], [direction.stops.at(-1)!.id], 1);
+    const geometry = buildRouteMapGeometry(option);
+    expect(geometry.rideLines.every((line) => line.followsRoad)).toBe(true);
+    for (const stop of direction.stops.filter((stop) => stop.inactive)) {
+      expect(geometry.markers.some((marker) => marker.label === stop.name)).toBe(false);
+    }
+  });
+
   it('includes first-mile and last-mile walk lines and pin markers when mileInfo is present', () => {
     const origin = resolveQuery('Bojongsoang')!;
     const dest = resolveQuery('BIP')!;

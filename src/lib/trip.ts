@@ -1,4 +1,4 @@
-import type { Corridor, MileInfo, RouteOption, RoutesData, SearchItem, TransitGraph } from '../types/transit';
+import type { Corridor, MileInfo, RideSegment, RouteOption, RoutesData, SearchItem, Stop, TransitGraph } from '../types/transit';
 import { findNearestStops } from './geo';
 import { findRoutes, hasSameStopOverlap } from './routing';
 
@@ -32,19 +32,30 @@ export function isOperating(corridor: Corridor, departure: string): boolean {
     : time >= start || time <= end;
 }
 
+export function isStopOperating(stop: Stop, departure: string): boolean {
+  if (stop.inactive) return false;
+  const sunday = new Date(`${departure.slice(0, 10)}T00:00:00Z`).getUTCDay() === 0;
+  return !sunday || !stop.sundayAvailableFrom || departure.slice(11, 16) >= stop.sundayAvailableFrom;
+}
+
+export function isRideOperating(ride: RideSegment, departure: string): boolean {
+  return isOperating(ride.corridor, departure)
+    && [ride.fromStop, ...ride.intermediateStops, ride.toStop].every((stop) => isStopOperating(stop, departure));
+}
+
 function filterOperatingRoutes(graph: TransitGraph, routes: RoutesData, departure: string): TransitGraph {
   const operating = new Set(routes.corridors
     .filter((corridor) => isOperating(corridor, departure))
     .map((corridor) => corridor.id));
-  if (operating.size === routes.corridors.length) return graph;
+  const unavailable = new Set([...graph.nodes].filter(([, node]) => !isStopOperating(node.stop, departure)).map(([id]) => id));
+  if (operating.size === routes.corridors.length && unavailable.size === 0) return graph;
 
   return {
     nodes: graph.nodes,
     adjacency: new Map(Array.from(graph.adjacency, ([id, edges]) => [
       id,
-      operating.has(graph.nodes.get(id)!.corridor.id)
-        ? edges
-        : edges.filter((edge) => edge.kind === 'transfer'),
+      edges.filter((edge) => edge.kind === 'transfer' ||
+        (operating.has(graph.nodes.get(id)!.corridor.id) && !unavailable.has(id) && !unavailable.has(edge.to))),
     ])),
   };
 }
@@ -86,7 +97,7 @@ export function findTrip(
   destination: SearchItem,
   departure: string,
 ) {
-  if (hasSameStopOverlap(origin.stopIds, destination.stopIds)) {
+  if (hasSameStopOverlap(origin.stopIds.filter((id) => graph.nodes.has(id)), destination.stopIds)) {
     return { kind: 'same-stop' } as const;
   }
 

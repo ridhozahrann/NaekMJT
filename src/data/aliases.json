@@ -12,16 +12,16 @@
     {
       "keywords": ["bip", "bandung indah plaza"],
       "targetStopIds": ["bandung-indah-plaza-4-to-leuwipanjang"],
-      "note": "Dilayani langsung Koridor 4 (arah Leuwipanjang), atau jalan kaki 3 menit dari Istana BEC."
+      "note": "Dilayani Koridor 4 arah Leuwipanjang, atau jalan kaki dari kawasan BEC."
     },
     {
       "keywords": ["bec", "istana bec", "bandung electronic center", "bandung electronic centre"],
       "targetStopIds": [
         "istana-bec-3-to-bec",
-        "istana-bec-3-to-baleendah",
+        "museum-kota-bandung-3-to-baleendah",
         "bandung-electronic-centre-4-to-dago"
       ],
-      "note": "Titik temu Koridor 3 dan Koridor 4 arah UNPAD Dipatiukur."
+      "note": "Koridor 3 arah BEC dan Koridor 4 arah Dipatiukur. Arah Baleendah naik dari Museum Kota Bandung."
     },
     {
       "keywords": ["alun-alun", "asia afrika", "gedung merdeka"],
@@ -161,22 +161,13 @@
       "note": "Halte Pasar Induk Caringin di Koridor 1 arah Leuwipanjang."
     },
     {
-      "keywords": ["jatinangor", "unpad jatinangor", "itb jatinangor", "jatos"],
+      "keywords": ["jatinangor", "unpad jatinangor", "jatos"],
       "targetStopIds": [
         "unpad-jatinangor-5-to-jatinangor",
         "unpad-jatinangor-5-to-dipatiukur",
-        "itb-jatinangor-5-to-jatinangor",
         "jatos-5-to-dipatiukur"
       ],
       "note": "Kawasan kampus & mall Jatinangor (Koridor 5)."
-    },
-    {
-      "keywords": ["itb", "itb ganesa", "ganesha"],
-      "targetStopIds": [
-        "itb-ganesa-a-5-to-jatinangor",
-        "itb-ganesa-b-5-to-dipatiukur"
-      ],
-      "note": "Halte ITB Ganesa (Koridor 5)."
     },
     {
       "keywords": ["gasibu", "gedung sate", "lapangan gasibu"],
@@ -188,11 +179,6 @@
         "lapangan-gasibu-a-fd1-to-kircon"
       ],
       "note": "Kawasan Gasibu & Gedung Sate (Koridor 5 & FD1)."
-    },
-    {
-      "keywords": ["baltos", "balubur town square"],
-      "targetStopIds": ["baltos-5-to-dipatiukur"],
-      "note": "Halte Baltos di Koridor 5 arah Dipatiukur."
     },
     {
       "keywords": ["tsm", "trans studio mall", "trans studio"],
@@ -252,7 +238,10 @@
     },
     {
       "keywords": ["ciparay", "terminal ciparay"],
-      "targetStopIds": ["terminal-ciparay-6-to-majalaya"],
+      "targetStopIds": [
+        "terminal-ciparay-6-to-majalaya",
+        "terminal-ciparay-b-6-to-leuwipanjang"
+      ],
       "note": "Halte Terminal Ciparay (Koridor 6)."
     },
     {

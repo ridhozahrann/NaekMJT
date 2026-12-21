@@ -5,6 +5,7 @@ import type {
   RouteSegment,
   RoutesData,
   StopNode,
+  Stop,
   Transfer,
   TransitGraph,
 } from '../types/transit';
@@ -19,21 +20,24 @@ export function buildGraph(routes: RoutesData): TransitGraph {
 
   for (const corridor of routes.corridors) {
     for (const direction of corridor.directions) {
+      let prevStop: Stop | undefined;
       direction.stops.forEach((stop, index) => {
+        if (stop.inactive) return;
         nodes.set(stop.id, { stop, corridor, direction, index });
         if (!adjacency.has(stop.id)) {
           adjacency.set(stop.id, []);
         }
 
-        if (index > 0) {
-          const prevStop = direction.stops[index - 1];
+        if (prevStop) {
           adjacency.get(prevStop.id)!.push({
             kind: 'ride',
             from: prevStop.id,
             to: stop.id,
             weight: 1,
+            requiresReboarding: prevStop.requiresReboarding,
           });
         }
+        prevStop = stop;
       });
     }
   }
@@ -157,13 +161,14 @@ function runDijkstra(
       const key = `${edge.to}:${state}`;
       if (visited.has(key)) continue;
 
-      let stepCost = isRide ? edge.weight : edge.weight * config.transferMultiplier;
+      const reboarding = isRide && edge.requiresReboarding && current.state === 'ride';
+      let stepCost = isRide ? edge.weight + (reboarding ? 10 * config.transferMultiplier : 0) : edge.weight * config.transferMultiplier;
       if (config.penalizedEdges?.has(edgeKey(edge))) {
         stepCost += 25;
       }
 
       const nextCost: PathCost = {
-        boardings: current.cost.boardings + (isRide && current.state !== 'ride' ? 1 : 0),
+        boardings: current.cost.boardings + (isRide && (current.state !== 'ride' || reboarding) ? 1 : 0),
         stops: current.cost.stops + (isRide ? 1 : 0),
         walkMinutes: current.cost.walkMinutes + (edge.kind === 'transfer' ? edge.transfer.walkMinutes : 0),
         weight: current.cost.weight + stepCost,
@@ -205,6 +210,21 @@ function buildSegments(graph: TransitGraph, edges: GraphEdge[]): RouteSegment[] 
       const fromNode = graph.nodes.get(edge.from)!;
       const toNode = graph.nodes.get(edge.to)!;
 
+      if (currentRide && edge.requiresReboarding) {
+        segments.push(currentRide, {
+          kind: 'transfer',
+          fromStop: fromNode.stop,
+          toStop: fromNode.stop,
+          transfer: {
+            fromStopId: edge.from,
+            toStopId: edge.from,
+            type: 'reboard',
+            walkMinutes: 0,
+            walkHint: 'Turun dan berganti bus Koridor 1 ke arah Leuwipanjang di titik pengendapan.',
+          },
+        });
+        currentRide = null;
+      }
       if (currentRide && currentRide.direction.id === fromNode.direction.id) {
         currentRide.intermediateStops.push(currentRide.toStop);
         currentRide.toStop = toNode.stop;

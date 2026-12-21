@@ -56,7 +56,7 @@ function minimumBoardingsFrom(startId: string): Map<string, number> {
     for (const edge of graph.adjacency.get(state.id) ?? []) {
       const walking = edge.kind === 'transfer';
       if (walking && state.lastWasWalk) continue;
-      const boarding = !walking && (state.boardings === 0 || state.lastWasWalk) ? 1 : 0;
+      const boarding = !walking && (state.boardings === 0 || state.lastWasWalk || edge.requiresReboarding) ? 1 : 0;
       const next = { id: edge.to, lastWasWalk: walking, boardings: state.boardings + boarding };
       const key = stateKey(next);
       if (next.boardings >= (best.get(key) ?? Infinity)) continue;
@@ -123,10 +123,10 @@ describe('routing', () => {
   });
 
   it('finds the minimum number of boardings across representative stops in every direction', () => {
-    const anchors = directions.flatMap((direction) => [
-      direction.stops[Math.floor(direction.stops.length / 3)],
-      direction.stops[Math.floor(direction.stops.length * 2 / 3)],
-    ]);
+    const anchors = directions.flatMap((direction) => {
+      const active = direction.stops.filter((stop) => !stop.inactive);
+      return [active[Math.floor(active.length / 3)], active[Math.floor(active.length * 2 / 3)]];
+    });
 
     for (const origin of anchors) {
       const reference = minimumBoardingsFrom(origin.id);
@@ -149,15 +149,34 @@ describe('routing', () => {
   }, 20_000);
 
   for (const direction of directions) {
-    it(`keeps a direct bus option for every ordered stop pair in ${direction.id}`, () => {
+    it(`routes every ordered active stop pair in ${direction.id}`, () => {
       for (let from = 0; from < direction.stops.length - 1; from++) {
         for (let to = from + 1; to < direction.stops.length; to++) {
           const origin = direction.stops[from];
           const destination = direction.stops[to];
           const [option] = findRoutes(graph, [origin.id], [destination.id], 1);
-          expect(option?.transferCount, `${origin.id} → ${destination.id}`).toBe(0);
+          const context = `${origin.id} → ${destination.id}`;
+          if (origin.inactive || destination.inactive) {
+            expect(option, context).toBeUndefined();
+          } else {
+            const reboards = direction.stops.slice(from + 1, to).filter((stop) => stop.requiresReboarding).length;
+            expect(option?.transferCount, context).toBe(reboards);
+          }
         }
       }
     }, 20_000);
   }
+
+  it('requires a bus change only when continuing through Pengendapan Bus Soreang', () => {
+    const direction = directions.find((item) => item.id === '1-to-leuwipanjang')!;
+    const depot = direction.stops.find((stop) => stop.requiresReboarding)!;
+    const start = direction.stops[0].id;
+    const end = direction.stops.at(-1)!.id;
+    const [option] = findRoutes(graph, [start], [end], 1);
+    expect(option.transferCount).toBe(1);
+    expect(option.segments[1]).toMatchObject({ kind: 'transfer', fromStop: depot, toStop: depot,
+      transfer: { type: 'reboard', walkMinutes: 0 } });
+    expect(findRoutes(graph, [start], [depot.id], 1)[0].transferCount).toBe(0);
+    expect(findRoutes(graph, [depot.id], [end], 1)[0].transferCount).toBe(0);
+  });
 });

@@ -4,7 +4,7 @@ import type { RoutesData, SearchItem } from '../../types/transit';
 import { findNearestStops } from '../geo';
 import { buildGraph } from '../routing';
 import { resolveQuery } from '../search';
-import { findTrip, isOperating } from '../trip';
+import { findTrip, isOperating, isStopOperating } from '../trip';
 
 const routesData = routesJson as RoutesData;
 const graph = buildGraph(routesData);
@@ -35,6 +35,26 @@ function makeAddressItem(
 }
 
 describe('trip planning and schedules', () => {
+  it('enforces the published daily windows for all six main corridors', () => {
+    const windows = [
+      ['04:40', '20:30'], ['04:30', '20:00'], ['04:30', '20:00'],
+      ['04:30', '20:30'], ['04:30', '19:30'], ['06:00', '13:00'],
+    ];
+    for (const [index, [start, end]] of windows.entries()) {
+      const corridor = routesData.corridors[index];
+      for (const day of ['2026-05-03', '2026-05-04', '2026-05-09']) {
+        expect(isOperating(corridor, `${day}T${start}`)).toBe(true);
+        expect(isOperating(corridor, `${day}T${end}`)).toBe(true);
+        const outside = (time: string, delta: number) => {
+          const minutes = Number(time.slice(0, 2)) * 60 + Number(time.slice(3)) + delta;
+          return `${day}T${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+        };
+        expect(isOperating(corridor, outside(start, -1))).toBe(false);
+        expect(isOperating(corridor, outside(end, 1))).toBe(false);
+      }
+    }
+  });
+
   it('checks Corridor 6 weekday afternoon cutoff correctly', () => {
     const corridor6 = routesData.corridors.find((c) => c.id === '6')!;
     expect(isOperating(corridor6, '2026-05-04T12:30')).toBe(true);
@@ -43,8 +63,22 @@ describe('trip planning and schedules', () => {
 
   it('checks Corridor 3 Sunday start time correctly', () => {
     const corridor3 = routesData.corridors.find((c) => c.id === '3')!;
-    expect(isOperating(corridor3, '2026-05-03T10:00')).toBe(false);
+    expect(isOperating(corridor3, '2026-05-03T04:29')).toBe(false);
+    expect(isOperating(corridor3, '2026-05-03T10:00')).toBe(true);
     expect(isOperating(corridor3, '2026-05-03T16:30')).toBe(true);
+  });
+
+  it('uses the shorter Sunday service in both directions before 16:00', () => {
+    const corridor = routesData.corridors.find((c) => c.id === '3')!;
+    for (const stop of corridor.directions.flatMap((direction) => direction.stops)) {
+      expect(isStopOperating(stop, '2026-05-03T15:59')).toBe(!stop.sundayAvailableFrom);
+      expect(isStopOperating(stop, '2026-05-03T16:00')).toBe(true);
+      expect(isStopOperating(stop, '2026-05-04T09:00')).toBe(true);
+    }
+    const huda = resolveQuery('Masjid Jami Baitul Huda A')!;
+    const square = resolveQuery('Alun-alun Bandung')!;
+    const trip = findTrip(graph, routesData, huda, square, '2026-05-03T10:00');
+    expect(trip).toMatchObject({ kind: 'found', outsideHours: false });
   });
 
   it('returns same-stop when origin and destination match', () => {
@@ -176,8 +210,12 @@ describe('trip planning and schedules', () => {
   for (const corridor of routesData.corridors) {
     for (const direction of corridor.directions) {
       it(`prioritizes a direct journey between nearby pins in ${direction.id}`, () => {
-        const from = direction.stops[Math.floor(direction.stops.length / 4)];
-        const to = direction.stops[Math.floor(direction.stops.length * 3 / 4)];
+        const active = direction.stops.filter((stop) => !stop.inactive);
+        // Test direct portions; the mandatory change is verified independently.
+        const depotIndex = active.findIndex((stop) => stop.requiresReboarding);
+        const direct = depotIndex === -1 ? active : active.slice(depotIndex);
+        const from = direct[Math.floor(direct.length / 4)];
+        const to = direct[Math.floor(direct.length * 3 / 4)];
         const origin = makeAddressItem('origin', from.name, from.lat!, from.lng!);
         const destination = makeAddressItem('destination', to.name, to.lat!, to.lng!);
         const trip = findTrip(graph, routesData, origin, destination, '2026-05-04T09:00');

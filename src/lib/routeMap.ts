@@ -1,5 +1,5 @@
 import roadShapesJson from '../data/route-shapes.json';
-import type { MileInfo, RouteOption, Stop } from '../types/transit';
+import type { Direction, MileInfo, RouteOption, Stop } from '../types/transit';
 import { haversineMeters } from './geo';
 import type { MapPoint, WalkingRoute } from './walkingRoute';
 
@@ -77,20 +77,28 @@ function decodePolyline(encoded: string): MapPoint[] | null {
   return points.length >= 2 ? points : null;
 }
 
-function findRideLeg(directionId: string, from: Stop, to: Stop): MapPoint[] | null {
-  const shape = roadShapes.directions[directionId];
+function findRideLeg(direction: Direction, from: Stop, to: Stop): MapPoint[] | null {
+  const shape = roadShapes.directions[direction.id];
   if (!shape) return null;
 
+  const start = direction.stops.findIndex((stop) => stop.id === from.id);
+  const end = direction.stops.findIndex((stop) => stop.id === to.id);
   const index = shape.stops.findIndex(([id]) => id === from.id);
-  const start = shape.stops[index];
-  const end = shape.stops[index + 1];
-  // Regenerated or edited stop coordinates must not reuse an outdated road shape.
-  if (!start || !end || end[0] !== to.id ||
-      start[1] !== from.lat || start[2] !== from.lng ||
-      end[1] !== to.lat || end[2] !== to.lng) return null;
-
-  const encoded = shape.legs[index];
-  return encoded ? decodePolyline(encoded) : null;
+  if (start < 0 || index < 0 || end <= start) return null;
+  const stops = direction.stops.slice(start, end + 1);
+  if (stops.slice(1, -1).some((stop) => !stop.inactive)) return null;
+  // Keep the path through inactive stops but verify every waypoint against the cached shape.
+  const points: MapPoint[] = [];
+  for (const [offset, stop] of stops.entries()) {
+    const cached = shape.stops[index + offset];
+    if (!cached || cached[0] !== stop.id || cached[1] !== stop.lat || cached[2] !== stop.lng) return null;
+    if (offset === stops.length - 1) break;
+    const encoded = shape.legs[index + offset];
+    const leg = encoded ? decodePolyline(encoded) : null;
+    if (!leg) return null;
+    points.push(...leg);
+  }
+  return points;
 }
 
 function makeWalkLine(kind: WalkPolyline['kind'], from: MapPoint, to: MapPoint): WalkPolyline {
@@ -152,7 +160,7 @@ export function buildRouteMapGeometry(
         boundsPoints.push(point);
 
         if (previous && !samePoint(previous.point, point)) {
-          const roadLeg = findRideLeg(segment.direction.id, previous.stop, stop);
+          const roadLeg = findRideLeg(segment.direction, previous.stop, stop);
           const points = roadLeg ?? [previous.point, point];
           const followsRoad = Boolean(roadLeg);
           boundsPoints.push(...points);
@@ -192,7 +200,7 @@ export function buildRouteMapGeometry(
         markers.push({
           kind: 'board',
           label: segment.fromStop.name,
-          sublabel: `Naik · Koridor ${segment.corridor.shortLabel}`,
+          sublabel: `Naik · Koridor ${segment.corridor.shortLabel}${segment.fromStop.approximateLocation ? ' · Lokasi perkiraan' : ''}`,
           lat: segment.fromStop.lat,
           lng: segment.fromStop.lng,
           color: segment.corridor.color,
@@ -203,13 +211,14 @@ export function buildRouteMapGeometry(
         markers.push({
           kind: 'alight',
           label: segment.toStop.name,
-          sublabel: `Turun · Koridor ${segment.corridor.shortLabel}`,
+          sublabel: `Turun · Koridor ${segment.corridor.shortLabel}${segment.toStop.approximateLocation ? ' · Lokasi perkiraan' : ''}`,
           lat: segment.toStop.lat,
           lng: segment.toStop.lng,
           color: segment.corridor.color,
         });
       }
     } else {
+      if (segment.transfer.type === 'reboard') continue;
       if (segment.fromStop.lat === null || segment.fromStop.lng === null) {
         missingStopIds.add(segment.fromStop.id);
       }

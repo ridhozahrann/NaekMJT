@@ -196,6 +196,12 @@ export default function CorridorExplorer({ routesData, onPickStop }: CorridorExp
                               {sIdx + 1}.
                             </span>
                             <span className="text-sm font-semibold wrap-anywhere">{stop.name}</span>
+                            {stop.inactive && <span className="rounded-md bg-amber-100 px-1.5 text-xs font-bold text-amber-900">Nonaktif</span>}
+                            {stop.requiresReboarding && <span className="rounded-md bg-amber-100 px-1.5 text-xs font-bold text-amber-900">Wajib ganti bus</span>}
+                            {stop.sundayAvailableFrom && <span className="rounded-md bg-paper px-1.5 text-xs text-muted">Minggu mulai {stop.sundayAvailableFrom}</span>}
+                            {stop.approximateLocation && <span className="text-xs text-muted">Lokasi perkiraan</span>}
+                            {stop.connections?.includes('rail') && <span className="rounded-md bg-paper px-1.5 text-xs text-muted">Kereta api</span>}
+                            {stop.connections?.includes('terminal') && <span className="rounded-md bg-paper px-1.5 text-xs text-muted">Terminal</span>}
                             {transferBadges.map((b) => (
                               <span
                                 key={b.id}
@@ -208,7 +214,7 @@ export default function CorridorExplorer({ routesData, onPickStop }: CorridorExp
                             ))}
                           </div>
 
-                          <div className="flex items-center gap-1 shrink-0">
+                          {!stop.inactive && <div className="flex items-center gap-1 shrink-0">
                             <button
                               type="button"
                               aria-label={`Pilih ${stop.name} sebagai asal`}
@@ -225,7 +231,7 @@ export default function CorridorExplorer({ routesData, onPickStop }: CorridorExp
                             >
                               Tujuan
                             </button>
-                          </div>
+                          </div>}
                         </li>
                       );
                     })}

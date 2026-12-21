@@ -35,7 +35,7 @@ describe('search', () => {
       'Transmart Buah Batu',
     ]));
     const square = getLandmarkStopChoices(resolveQuery('Alun-alun')!);
-    expect(square.map((item) => item.title)).toContain('Alun-Alun Bandung');
+    expect(square.map((item) => item.title)).toContain('Alun-alun Bandung');
     expect(square.length).toBeGreaterThan(1);
     expect(getLandmarkStopChoices(resolveQuery('SD Negeri Lengkong')!)).toEqual([]);
   });
@@ -72,6 +72,16 @@ describe('search', () => {
 
   it('returns null for empty query', () => {
     expect(resolveQuery('   ')).toBeNull();
+  });
+
+  it('excludes the three inactive stops from search results', () => {
+    for (const [name, id] of [
+      ['Palasari Ceres', 'palasari-ceres-6-to-leuwipanjang'],
+      ['TK Kemala Bhayangkari 49', 'tk-kemala-bkari-49-6-to-leuwipanjang'],
+      ['Biddokes', 'biddokkes-6-to-leuwipanjang'],
+    ]) {
+      expect(searchLocations(name).some((item) => item.stopIds.includes(id))).toBe(false);
+    }
   });
 
   it('returns popular alias items when search query is empty', () => {

@@ -81,7 +81,7 @@ export function findNearestStops(
 
     for (const direction of corridor.directions) {
       for (const stop of direction.stops) {
-        if (stop.lat === null || stop.lng === null) continue;
+        if (stop.inactive || stop.lat === null || stop.lng === null) continue;
 
         const dist = haversineMeters(lat, lng, stop.lat, stop.lng);
         const key = normalizeStopName(stop.name);

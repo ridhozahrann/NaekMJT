@@ -5,6 +5,10 @@ const routes = JSON.parse(await readFile(new URL('../src/data/routes.json', impo
 const directions = routes.corridors.flatMap((corridor) => corridor.directions);
 const stopsById = new Map(directions.flatMap((direction) => direction.stops.map((stop) => [stop.id, stop])));
 const output = { directions: {}, transfers: {} };
+const shapeFile = new URL('../src/data/route-shapes.json', import.meta.url);
+const previous = process.argv.includes('--reuse-existing')
+  ? await readFile(shapeFile, 'utf8').then(JSON.parse, () => ({ directions: {}, transfers: {} }))
+  : { directions: {}, transfers: {} };
 
 const CAR_ROUTER = 'https://routing.openstreetmap.de/routed-car/route/v1/driving/';
 const FOOT_ROUTER = 'https://routing.openstreetmap.de/routed-foot/route/v1/driving/';
@@ -121,6 +125,13 @@ async function fillRideLegs(points, legs, start, end) {
 }
 
 for (const direction of directions) {
+  const stops = direction.stops.map((stop) => [stop.id, stop.lat, stop.lng]);
+  const cached = previous.directions[direction.id];
+  if (cached && JSON.stringify(cached.stops) === JSON.stringify(stops)) {
+    output.directions[direction.id] = cached;
+    console.log(`${direction.id}: unchanged`);
+    continue;
+  }
   const points = direction.stops.map(pointFor);
   const legs = Array(points.length - 1).fill(null);
   let start = 0;
@@ -133,7 +144,7 @@ for (const direction of directions) {
   }
 
   output.directions[direction.id] = {
-    stops: direction.stops.map((stop) => [stop.id, stop.lat, stop.lng]),
+    stops,
     legs,
   };
   console.log(`${direction.id}: ${legs.filter(Boolean).length}/${legs.length} ride legs`);
@@ -147,6 +158,13 @@ for (const transfer of routes.transfers) {
   const to = pointFor(stopsById.get(transfer.toStopId));
   if (!from || !to || pointKey(from) === pointKey(to)) continue;
   const [first, second] = pointKey(from) < pointKey(to) ? [from, to] : [to, from];
+  const forward = transferKey(first, second);
+  const reverse = transferKey(second, first);
+  if (previous.transfers[forward] && previous.transfers[reverse]) {
+    output.transfers[forward] = previous.transfers[forward];
+    output.transfers[reverse] = previous.transfers[reverse];
+    continue;
+  }
   walkPairs.set(transferKey(first, second), [first, second]);
 }
 
@@ -194,5 +212,5 @@ const transferJson = Object.entries(output.transfers)
   .map(([key, points]) => `    ${JSON.stringify(key)}: ${JSON.stringify(points)}`)
   .join(',\n');
 const json = `{\n  "directions": {\n${directionJson}\n  },\n  "transfers": {\n${transferJson}\n  }\n}\n`;
-await writeFile(new URL('../src/data/route-shapes.json', import.meta.url), json, 'utf8');
+await writeFile(shapeFile, json, 'utf8');
 console.log(`Generated ${Object.keys(output.directions).length} directions, ${Object.keys(output.transfers).length} walking paths.`);

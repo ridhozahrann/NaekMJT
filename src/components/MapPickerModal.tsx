@@ -57,7 +57,7 @@ export default function MapPickerModal({
     for (const corridor of routesData.corridors) {
       for (const direction of corridor.directions) {
         for (const stop of direction.stops) {
-          if (stop.lat === null || stop.lng === null) continue;
+          if (stop.inactive || stop.lat === null || stop.lng === null) continue;
           L.circleMarker([stop.lat, stop.lng], {
             radius: 4,
             color: '#FFFFFF',

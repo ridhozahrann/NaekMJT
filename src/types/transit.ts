@@ -16,6 +16,11 @@ export interface Stop {
   name: string;
   lat: number | null;
   lng: number | null;
+  inactive?: boolean;
+  requiresReboarding?: boolean;
+  sundayAvailableFrom?: string;
+  approximateLocation?: boolean;
+  connections?: ('rail' | 'terminal')[];
 }
 
 export interface Direction {
@@ -35,7 +40,7 @@ export interface Corridor {
   directions: Direction[];
 }
 
-export type TransferType = 'opposing' | 'nearby';
+export type TransferType = 'opposing' | 'nearby' | 'reboard';
 
 export interface Transfer {
   fromStopId: string;
@@ -73,6 +78,7 @@ export type GraphEdge =
       from: string;
       to: string;
       weight: number;
+      requiresReboarding?: boolean;
     }
   | {
       kind: 'transfer';

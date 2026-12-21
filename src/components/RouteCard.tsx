@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { buildGoogleMapsWalkUrl } from '../lib/geo';
 import { estimateTripDuration, formatDurationRange } from '../lib/duration';
-import { getServiceWindow, isOperating } from '../lib/trip';
+import { getServiceWindow, isRideOperating } from '../lib/trip';
 import type { Corridor, RideSegment, RouteOption } from '../types/transit';
 
 interface RouteCardProps {
@@ -89,6 +89,12 @@ export default function RouteCard({
           </div>
         </div>
 
+        {option.segments.some((segment) => segment.kind === 'transfer' && segment.transfer.type === 'reboard') && (
+          <p className="flex items-center gap-2 rounded-xl bg-amber-50 px-3 py-2 text-sm font-bold text-amber-900">
+            <AlertTriangle className="size-4 shrink-0" aria-hidden="true" />
+            Wajib ganti bus di Pengendapan Bus Soreang
+          </p>
+        )}
         <div className="flex items-start gap-2 rounded-xl bg-white px-3 py-2.5 text-ink">
           <Clock className="mt-0.5 size-[18px] shrink-0 text-plum" aria-hidden="true" />
           <div className="min-w-0">
@@ -254,8 +260,9 @@ export default function RouteCard({
             }
 
             const isOpposing = segment.transfer.type === 'opposing';
+            const isReboard = segment.transfer.type === 'reboard';
             const canOpenWalkMap =
-              segment.fromStop.lat !== null &&
+              !isReboard && segment.fromStop.lat !== null &&
               segment.fromStop.lng !== null &&
               segment.toStop.lat !== null &&
               segment.toStop.lng !== null;
@@ -270,11 +277,11 @@ export default function RouteCard({
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="text-sm font-bold">
-                        {isOpposing ? 'Seberang jalan' : 'Jalan kaki'}
+                        {isReboard ? 'Wajib ganti bus' : isOpposing ? 'Seberang jalan' : 'Jalan kaki'}
                       </span>
-                      <span className="text-sm font-semibold tabular-nums">
+                      {!isReboard && <span className="text-sm font-semibold tabular-nums">
                         · ~{segment.transfer.walkMinutes} menit
-                      </span>
+                      </span>}
                     </div>
                     <p className="text-sm leading-relaxed">
                       {segment.transfer.walkHint}
@@ -307,7 +314,8 @@ export default function RouteCard({
           <div className="flex flex-wrap items-center gap-1.5">
             {uniqueCorridors.map((corridor) => {
               const { start, end } = getServiceWindow(corridor, departure);
-              const operating = isOperating(corridor, departure);
+              const operating = option.segments.every((segment) =>
+                segment.kind !== 'ride' || segment.corridor.id !== corridor.id || isRideOperating(segment, departure));
               return (
                 <span
                   key={corridor.id}
@@ -316,7 +324,7 @@ export default function RouteCard({
                   <Clock className="size-4 shrink-0" aria-hidden="true" />
                   <span className="font-bold text-ink">Koridor {corridor.shortLabel}</span>
                   <span>{start}–{end} WIB</span>
-                  {!operating && <span className="font-semibold text-[#92400E]">Di luar jam operasi</span>}
+                  {!operating && <span className="font-semibold text-[#92400E]">Di luar jadwal layanan</span>}
                 </span>
               );
             })}
