@@ -226,6 +226,10 @@ describe('trip planning and schedules', () => {
         expect(trip.options[0].transferCount).toBe(0);
         expect(trip.originMile?.nearestStop.stopIds).toContain(trip.options[0].segments[0].fromStop.id);
         expect(trip.destinationMile?.nearestStop.stopIds).toContain(trip.options[0].segments.at(-1)!.toStop.id);
+        const boarding = trip.options[0].segments[0].fromStop;
+        const alighting = trip.options[0].segments.at(-1)!.toStop;
+        expect(trip.originMile?.nearestStop).toMatchObject({ lat: boarding.lat, lng: boarding.lng });
+        expect(trip.destinationMile?.nearestStop).toMatchObject({ lat: alighting.lat, lng: alighting.lng });
       });
     }
   }

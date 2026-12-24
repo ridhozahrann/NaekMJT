@@ -18,6 +18,18 @@ const WALK_PAIRS_PER_REQUEST = 12;
 const REQUEST_INTERVAL_MS = 1200;
 let lastRequestStarted = 0;
 
+// The transcript explicitly requires these four motorway legs.
+const tollLegs = new Map([
+  ['spbu-pasir-koja-1-to-soreang', { road: /Tol Soreang|Soroja/i }],
+  ['hotel-soreang-b-1-to-leuwipanjang', { road: /Tol Soreang|Soroja/i }],
+  ['spbu-moh-toha-5-to-jatinangor', { road: /Tol Padalarang|Padaleunyi/i }],
+  ['cileunyi-b-5-to-dipatiukur', {
+    road: /Tol Padalarang|Padaleunyi/i,
+    // OSRM's westbound motorway snap (heading 270 degrees), not a passenger stop.
+    via: [-6.968428, 107.679107],
+  }],
+]);
+
 function pointFor(stop) {
   return stop.lat === null || stop.lng === null ? null : [stop.lat, stop.lng];
 }
@@ -57,6 +69,30 @@ function encodePolyline(points) {
   return encoded;
 }
 
+function polylineMeters(encoded) {
+  const previous = [0, 0];
+  let last = null;
+  let meters = 0;
+  let index = 0;
+  while (index < encoded.length) {
+    for (let axis = 0; axis < 2; axis++) {
+      let value = 0;
+      let shift = 0;
+      let byte;
+      do {
+        byte = encoded.charCodeAt(index++) - 63;
+        value |= (byte & 0x1f) << shift;
+        shift += 5;
+      } while (byte >= 0x20);
+      previous[axis] += value & 1 ? ~(value >> 1) : value >> 1;
+    }
+    const point = previous.map((coordinate) => coordinate / 1_000_000);
+    if (last) meters += metersBetween(last, point);
+    last = point;
+  }
+  return Math.round(meters);
+}
+
 async function requestRoute(endpoint, points, continueStraight) {
   const coordinates = points.map(([lat, lng]) => `${lng},${lat}`).join(';');
   const options = 'steps=true&overview=false&geometries=geojson&generate_hints=false';
@@ -90,13 +126,13 @@ async function requestRoute(endpoint, points, continueStraight) {
   }
 }
 
-function extractLeg(result, index, maxSnapMeters) {
+function extractLeg(result, index, maxSnapMeters, endIndex = index + 1) {
   const from = result.waypoints[index];
-  const to = result.waypoints[index + 1];
+  const to = result.waypoints[endIndex];
   if (from.distance > maxSnapMeters || to.distance > maxSnapMeters) return null;
 
   const points = [];
-  for (const step of result.routes[0].legs[index].steps) {
+  for (const step of result.routes[0].legs.slice(index, endIndex).flatMap((leg) => leg.steps)) {
     for (const [lng, lat] of step.geometry.coordinates) {
       const point = [Number(lat.toFixed(6)), Number(lng.toFixed(6))];
       if (points.length === 0 || pointKey(points.at(-1)) !== pointKey(point)) {
@@ -108,26 +144,50 @@ function extractLeg(result, index, maxSnapMeters) {
   return points.length >= 2 ? encodePolyline(points) : null;
 }
 
-async function fillRideLegs(points, legs, start, end) {
+async function fillRideLegs(direction, points, legs, start, end) {
   if (end - start < 2) return;
-  const result = await requestRoute(CAR_ROUTER, points.slice(start, end), true);
+  const expanded = [points[start]];
+  const indices = [0];
+  for (let index = start; index < end - 1; index++) {
+    const requirement = tollLegs.get(direction.stops[index].id);
+    if (requirement?.via) expanded.push(requirement.via);
+    expanded.push(points[index + 1]);
+    indices.push(expanded.length - 1);
+  }
+  const result = await requestRoute(CAR_ROUTER, expanded, true);
   if (result) {
     for (let index = start; index < end - 1; index++) {
-      legs[index] = extractLeg(result, index - start, MAX_BUS_SNAP_METERS);
+      const first = indices[index - start];
+      const last = indices[index - start + 1];
+      const requirement = tollLegs.get(direction.stops[index].id);
+      if (requirement) {
+        const motorwayMeters = result.routes[0].legs.slice(first, last)
+          .flatMap((leg) => leg.steps)
+          .filter((step) => requirement.road.test(step.name))
+          .reduce((sum, step) => sum + step.distance, 0);
+        if (motorwayMeters < 5000) throw new Error(`Required toll road missing: ${direction.stops[index].id}`);
+        console.log(`  ${direction.id}: verified ${Math.round(motorwayMeters)} m on toll road`);
+      }
+      legs[index] = extractLeg(result, first, MAX_BUS_SNAP_METERS, last);
+      if (requirement && !legs[index]) throw new Error(`Cannot map required toll leg: ${direction.stops[index].id}`);
     }
     return;
   }
   // A disconnected waypoint must not prevent the rest of the direction from being mapped.
-  if (end - start === 2) return;
+  if (end - start === 2) {
+    if (tollLegs.has(direction.stops[start].id)) throw new Error(`No route on required toll leg: ${direction.stops[start].id}`);
+    return;
+  }
   const middle = start + Math.floor((end - start) / 2);
-  await fillRideLegs(points, legs, start, middle + 1);
-  await fillRideLegs(points, legs, middle, end);
+  await fillRideLegs(direction, points, legs, start, middle + 1);
+  await fillRideLegs(direction, points, legs, middle, end);
 }
 
 for (const direction of directions) {
   const stops = direction.stops.map((stop) => [stop.id, stop.lat, stop.lng]);
   const cached = previous.directions[direction.id];
-  if (cached && JSON.stringify(cached.stops) === JSON.stringify(stops)) {
+  const requiresToll = direction.stops.some((stop) => tollLegs.has(stop.id));
+  if (cached && !requiresToll && JSON.stringify(cached.stops) === JSON.stringify(stops)) {
     output.directions[direction.id] = cached;
     console.log(`${direction.id}: unchanged`);
     continue;
@@ -138,7 +198,7 @@ for (const direction of directions) {
 
   for (let index = 0; index <= points.length; index++) {
     if (index === points.length || points[index] === null) {
-      await fillRideLegs(points, legs, start, index);
+      await fillRideLegs(direction, points, legs, start, index);
       start = index + 1;
     }
   }
@@ -213,4 +273,18 @@ const transferJson = Object.entries(output.transfers)
   .join(',\n');
 const json = `{\n  "directions": {\n${directionJson}\n  },\n  "transfers": {\n${transferJson}\n  }\n}\n`;
 await writeFile(shapeFile, json, 'utf8');
+// A lightweight index lets route planning use road distances without loading map geometry.
+const distances = { rides: {}, transfers: {} };
+for (const direction of Object.values(output.directions)) {
+  for (const [index, leg] of direction.legs.entries()) {
+    if (!leg) continue;
+    const from = direction.stops[index];
+    const to = direction.stops[index + 1];
+    distances.rides[`${from.join(',')}>${to.join(',')}`] = polylineMeters(leg);
+  }
+}
+for (const [key, encoded] of Object.entries(output.transfers)) {
+  distances.transfers[key] = polylineMeters(encoded);
+}
+await writeFile(new URL('../src/data/route-distances.json', import.meta.url), JSON.stringify(distances, null, 2) + '\n', 'utf8');
 console.log(`Generated ${Object.keys(output.directions).length} directions, ${Object.keys(output.transfers).length} walking paths.`);

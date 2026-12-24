@@ -9,9 +9,11 @@ import type {
   Transfer,
   TransitGraph,
 } from '../types/transit';
+import { getRideDistanceMeters, getTransferWalkMinutes } from './routeDistances';
+import { estimateTripDuration } from './duration';
 
 function getTransferWeight(transfer: Transfer): number {
-  return transfer.type === 'opposing' ? 6 : 10 + transfer.walkMinutes;
+  return (transfer.type === 'opposing' ? 5 : 10) + transfer.walkMinutes;
 }
 
 export function buildGraph(routes: RoutesData): TransitGraph {
@@ -33,7 +35,7 @@ export function buildGraph(routes: RoutesData): TransitGraph {
             kind: 'ride',
             from: prevStop.id,
             to: stop.id,
-            weight: 1,
+            weight: Math.max(2, getRideDistanceMeters(direction, prevStop, stop) / 375),
             requiresReboarding: prevStop.requiresReboarding,
           });
         }
@@ -46,12 +48,15 @@ export function buildGraph(routes: RoutesData): TransitGraph {
     if (!nodes.has(transfer.fromStopId) || !nodes.has(transfer.toStopId)) {
       continue;
     }
+    const from = nodes.get(transfer.fromStopId)!.stop;
+    const to = nodes.get(transfer.toStopId)!.stop;
+    const correctedTransfer = { ...transfer, walkMinutes: getTransferWalkMinutes(transfer, from, to) };
     adjacency.get(transfer.fromStopId)!.push({
       kind: 'transfer',
       from: transfer.fromStopId,
       to: transfer.toStopId,
-      weight: getTransferWeight(transfer),
-      transfer,
+      weight: getTransferWeight(correctedTransfer),
+      transfer: correctedTransfer,
     });
   }
 
@@ -61,6 +66,7 @@ export function buildGraph(routes: RoutesData): TransitGraph {
 interface DijkstraConfig {
   transferMultiplier: number;
   prioritizeBoardings?: boolean;
+  preferFewerStops?: boolean;
   penalizedEdges?: Set<string>;
 }
 
@@ -92,9 +98,9 @@ function edgeKey(edge: GraphEdge): string {
 function comparePathCosts(a: PathCost, b: PathCost, config: DijkstraConfig): number {
   if (config.prioritizeBoardings) {
     return a.boardings - b.boardings
-      || a.stops - b.stops
+      || a.weight - b.weight
       || a.walkMinutes - b.walkMinutes
-      || a.weight - b.weight;
+      || a.stops - b.stops;
   }
   return a.weight - b.weight
     || a.boardings - b.boardings
@@ -162,7 +168,9 @@ function runDijkstra(
       if (visited.has(key)) continue;
 
       const reboarding = isRide && edge.requiresReboarding && current.state === 'ride';
-      let stepCost = isRide ? edge.weight + (reboarding ? 10 * config.transferMultiplier : 0) : edge.weight * config.transferMultiplier;
+      let stepCost = isRide
+        ? (config.preferFewerStops ? 1 : edge.weight) + (reboarding ? 10 * config.transferMultiplier : 0)
+        : edge.weight * config.transferMultiplier;
       if (config.penalizedEdges?.has(edgeKey(edge))) {
         stepCost += 25;
       }
@@ -349,6 +357,7 @@ export function findRoutes(
 
     const fewestStopsResult = runDijkstra(graph, startIds, endIds, {
       transferMultiplier: 0.25,
+      preferFewerStops: true,
     });
     collect(fewestStopsResult);
 
@@ -366,6 +375,10 @@ export function findRoutes(
 
   candidates.sort((a, b) => {
     if (a.transferCount !== b.transferCount) return a.transferCount - b.transferCount;
+    const aDuration = estimateTripDuration(a).total;
+    const bDuration = estimateTripDuration(b).total;
+    const durationDifference = aDuration.min + aDuration.max - bDuration.min - bDuration.max;
+    if (durationDifference !== 0) return durationDifference;
     if (a.totalStops !== b.totalStops) return a.totalStops - b.totalStops;
     if (a.walkMinutes !== b.walkMinutes) return a.walkMinutes - b.walkMinutes;
     return a.totalWeight - b.totalWeight;

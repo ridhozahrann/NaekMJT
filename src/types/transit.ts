@@ -20,6 +20,7 @@ export interface Stop {
   requiresReboarding?: boolean;
   sundayAvailableFrom?: string;
   approximateLocation?: boolean;
+  osmNodeId?: number;
   connections?: ('rail' | 'terminal')[];
 }
 

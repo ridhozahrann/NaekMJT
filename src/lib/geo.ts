@@ -84,7 +84,8 @@ export function findNearestStops(
         if (stop.inactive || stop.lat === null || stop.lng === null) continue;
 
         const dist = haversineMeters(lat, lng, stop.lat, stop.lng);
-        const key = normalizeStopName(stop.name);
+        // Identical names can refer to different boarding platforms.
+        const key = `${normalizeStopName(stop.name)}:${stop.lat},${stop.lng}`;
         const existing = grouped.get(key);
 
         if (existing) {

@@ -45,4 +45,16 @@ describe('geo helpers', () => {
       expect(nearest[i].distanceMeters).toBeGreaterThanOrEqual(nearest[i - 1].distanceMeters);
     }
   });
+
+  it('keeps different platforms with the same name and their real coordinates', () => {
+    const stops = findNearestStops(routesData, -6.8923042, 107.6178302, 8)
+      .filter((stop) => stop.name === 'UNPAD Dipatiukur');
+    expect(stops).toHaveLength(2);
+    expect(stops[0]).toMatchObject({
+      lat: -6.8923042, lng: 107.6178302, distanceMeters: 0,
+      stopIds: ['unpad-dipatiukur-4-to-dago', 'unpad-dipatiukur-4-to-leuwipanjang'],
+    });
+    expect(stops[1].stopIds).toContain('unpad-dipatiukur-5-to-jatinangor');
+    expect(stops[1].distanceMeters).toBeGreaterThan(50);
+  });
 });

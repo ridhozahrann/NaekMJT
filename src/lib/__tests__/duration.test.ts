@@ -4,6 +4,7 @@ import type { RideSegment, RoutesData, Stop } from '../../types/transit';
 import { estimateTripDuration, formatDurationRange } from '../duration';
 import { buildGraph, findRoutes } from '../routing';
 import { resolveQuery } from '../search';
+import { getRideDistanceMeters } from '../routeDistances';
 
 const routes = routesJson as RoutesData;
 const corridor = routes.corridors[0];
@@ -89,6 +90,21 @@ describe('trip duration estimation', () => {
       expect(estimate.wait.min).toBe((option.transferCount + 1) * 5);
       expect(estimate.total.max).toBeGreaterThan(estimate.total.min);
     }
+  });
+
+  it('uses the toll road distance for the return from Cileunyi', () => {
+    const returnDirection = routes.corridors[4].directions[1];
+    const from = returnDirection.stops.find((stop) => stop.name === 'Cileunyi B')!;
+    const to = returnDirection.stops.find((stop) => stop.name === 'Tatang Sumantri')!;
+    expect(getRideDistanceMeters(returnDirection, from, to)).toBeGreaterThan(19000);
+  });
+
+  it('does not estimate a kilometer-long transfer as a three-minute walk', () => {
+    const graph = buildGraph(routes);
+    const edges = graph.adjacency.get('baleendah-3-to-bec')!;
+    const transfer = edges.find((edge) => edge.kind === 'transfer' && edge.to === 'pasar-baleendah-a-6-to-majalaya');
+    expect(transfer?.kind).toBe('transfer');
+    if (transfer?.kind === 'transfer') expect(transfer.transfer.walkMinutes).toBeGreaterThanOrEqual(14);
   });
 
   it('formats short, long, and equal duration estimates in Indonesian', () => {

@@ -55,8 +55,9 @@
             {
               "id": "simpang-pasirkoja-1-to-soreang",
               "name": "Simpang Pasirkoja",
-              "lat": -6.92993,
-              "lng": 107.577006
+              "lat": -6.9270868,
+              "lng": 107.5849703,
+              "osmNodeId": 11869564206
             },
             {
               "id": "spbu-pasir-koja-1-to-soreang",
@@ -214,14 +215,16 @@
             {
               "id": "parahyangan-timur-2-2-to-alun-alun",
               "name": "Parahyangan Timur 2",
-              "lat": -6.866303,
-              "lng": 107.471214
+              "lat": -6.8664983,
+              "lng": 107.4733818,
+              "osmNodeId": 10680256946
             },
             {
               "id": "parahyangan-utara-a-2-to-alun-alun",
               "name": "Parahyangan Utara A",
-              "lat": -6.865196,
-              "lng": 107.478311
+              "lat": -6.8648004,
+              "lng": 107.4782629,
+              "osmNodeId": 10680256947
             },
             {
               "id": "tatar-wangsakerta-a-2-to-alun-alun",
@@ -238,11 +241,12 @@
             {
               "id": "stasiun-padalarang-2-to-alun-alun",
               "name": "Stasiun Padalarang",
-              "lat": -6.841664,
-              "lng": 107.49635,
+              "lat": -6.8426255,
+              "lng": 107.4966091,
               "connections": [
                 "rail"
-              ]
+              ],
+              "osmNodeId": 13608216792
             },
             {
               "id": "stei-lppm-a-2-to-alun-alun",
@@ -280,8 +284,9 @@
             {
               "id": "rancabelut-a-2-to-alun-alun",
               "name": "Rancabelut A",
-              "lat": -6.868734,
-              "lng": 107.527238
+              "lat": -6.8687513,
+              "lng": 107.5319488,
+              "osmNodeId": 8418027605
             },
             {
               "id": "pln-cisangkan-a-2-to-alun-alun",
@@ -337,8 +342,9 @@
             {
               "id": "telkom-rajawali-2-to-alun-alun",
               "name": "Plaza Telkom Rajawali",
-              "lat": -6.912732,
-              "lng": 107.575483
+              "lat": -6.9129112,
+              "lng": 107.5754041,
+              "osmNodeId": 10680256987
             },
             {
               "id": "rajawali-1-2-to-alun-alun",
@@ -349,8 +355,9 @@
             {
               "id": "dungus-cariang-2-to-alun-alun",
               "name": "Dungus Cariang",
-              "lat": -6.914479,
-              "lng": 107.580514
+              "lat": -6.914862,
+              "lng": 107.5829074,
+              "osmNodeId": 11735239265
             },
             {
               "id": "sma-trinitas-2-to-alun-alun",
@@ -361,8 +368,9 @@
             {
               "id": "rs-kebon-jati-2-to-alun-alun",
               "name": "RS Kebon Jati",
-              "lat": -6.915942,
-              "lng": 107.596369
+              "lat": -6.9162875,
+              "lng": 107.5966128,
+              "osmNodeId": 11735248670
             },
             {
               "id": "sma-pasundan-2-to-alun-alun",
@@ -448,17 +456,19 @@
             {
               "id": "sman-13-b-2-to-kbp",
               "name": "SMAN 13 B",
-              "lat": -6.903325,
-              "lng": 107.564836
+              "lat": -6.90342,
+              "lng": 107.5646834,
+              "osmNodeId": 10680256980
             },
             {
               "id": "cilember-2-to-kbp",
               "name": "Cilember",
-              "lat": -6.892179,
-              "lng": 107.558061,
+              "lat": -6.8923614,
+              "lng": 107.5579585,
               "connections": [
                 "rail"
-              ]
+              ],
+              "osmNodeId": 10680256978
             },
             {
               "id": "rs-mitra-kasih-2-to-kbp",
@@ -499,8 +509,9 @@
             {
               "id": "rancabelut-b-2-to-kbp",
               "name": "Rancabelut B",
-              "lat": -6.868734,
-              "lng": 107.527238
+              "lat": -6.8688266,
+              "lng": 107.5318491,
+              "osmNodeId": 10680256962
             },
             {
               "id": "padasuka-indah-b-2-to-kbp",
@@ -556,8 +567,9 @@
             {
               "id": "parahyangan-selatan-2-to-kbp",
               "name": "Parahyangan Selatan",
-              "lat": -6.866303,
-              "lng": 107.471214
+              "lat": -6.8665817,
+              "lng": 107.4738238,
+              "osmNodeId": 10680256945
             },
             {
               "id": "ikea-kota-baru-parahyangan-2-to-kbp",
@@ -618,14 +630,16 @@
             {
               "id": "masjid-baitul-huda-a-3-to-bec",
               "name": "Masjid Jami Baitul Huda A",
-              "lat": -7.000311,
-              "lng": 107.632058
+              "lat": -7.0002137,
+              "lng": 107.6318407,
+              "osmNodeId": 11876512401
             },
             {
               "id": "bubur-ayam-haji-amid-3-to-bec",
               "name": "Bubur Ayam Haji Amid",
-              "lat": -6.994794,
-              "lng": 107.630627
+              "lat": -6.9946728,
+              "lng": 107.630756,
+              "osmNodeId": 11876512402
             },
             {
               "id": "borma-bojongsoang-3-to-bec",
@@ -696,8 +710,9 @@
             {
               "id": "muhammad-toha-3-to-bec",
               "name": "Muhammad Toha",
-              "lat": -6.94519,
-              "lng": 107.608401
+              "lat": -6.9454217,
+              "lng": 107.6083271,
+              "osmNodeId": 10815837029
             },
             {
               "id": "sekolah-ganesha-3-to-bec",
@@ -708,14 +723,16 @@
             {
               "id": "taman-tegallega-3-to-bec",
               "name": "Taman Tegallega",
-              "lat": -6.934006,
-              "lng": 107.60333
+              "lat": -6.9365605,
+              "lng": 107.6062226,
+              "osmNodeId": 11181449063
             },
             {
               "id": "sekolah-moh-toha-3-to-bec",
               "name": "Sekolah Moh Toha",
-              "lat": -6.929221,
-              "lng": 107.607201
+              "lat": -6.9301378,
+              "lng": 107.6067557,
+              "osmNodeId": 11883812980
             },
             {
               "id": "itc-kebon-kelapa-3-to-bec",
@@ -828,8 +845,9 @@
             {
               "id": "pt-inti-3-to-baleendah",
               "name": "PT INTI",
-              "lat": -6.938626,
-              "lng": 107.60706
+              "lat": -6.9390173,
+              "lng": 107.6063452,
+              "osmNodeId": 10815724000
             },
             {
               "id": "madurasa-tengah-3-to-baleendah",
@@ -864,14 +882,16 @@
             {
               "id": "buah-batu-3-to-baleendah",
               "name": "Buah Batu",
-              "lat": -6.943651,
-              "lng": 107.628787
+              "lat": -6.9484506,
+              "lng": 107.6339645,
+              "osmNodeId": 11079292221
             },
             {
               "id": "swadharma-bni-3-to-baleendah",
               "name": "Swadharma BNI",
-              "lat": -6.951253,
-              "lng": 107.636447
+              "lat": -6.950362,
+              "lng": 107.6358162,
+              "osmNodeId": 11871915369
             },
             {
               "id": "pasar-kordon-b-3-to-baleendah",
@@ -894,8 +914,9 @@
             {
               "id": "transmart-buah-batu-3-to-baleendah",
               "name": "Transmart Buah Batu",
-              "lat": -6.966818,
-              "lng": 107.638699
+              "lat": -6.9672094,
+              "lng": 107.6376602,
+              "osmNodeId": 11102748150
             },
             {
               "id": "permata-buah-batu-3-to-baleendah",
@@ -924,14 +945,16 @@
             {
               "id": "spbu-bojongsoang-3-to-baleendah",
               "name": "Alfamart SPBU Bojongsoang",
-              "lat": -6.990545,
-              "lng": 107.631855
+              "lat": -6.9914388,
+              "lng": 107.6317045,
+              "osmNodeId": 11871915376
             },
             {
               "id": "masjid-baitul-huda-b-3-to-baleendah",
               "name": "Masjid Jami Baitul Huda B",
-              "lat": -7.000311,
-              "lng": 107.632058
+              "lat": -7.0003056,
+              "lng": 107.6318834,
+              "osmNodeId": 11871915377
             },
             {
               "id": "apotek-k24-3-to-baleendah",
@@ -1002,14 +1025,16 @@
             {
               "id": "rs-immanuel-a-4-to-dago",
               "name": "RS Immanuel A",
-              "lat": -6.935807,
-              "lng": 107.59648
+              "lat": -6.9371915,
+              "lng": 107.5956852,
+              "osmNodeId": 11739021651
             },
             {
               "id": "taman-tegallega-4-to-dago",
               "name": "Taman Tegallega",
-              "lat": -6.934006,
-              "lng": 107.60333
+              "lat": -6.9364866,
+              "lng": 107.6030151,
+              "osmNodeId": 11739021645
             },
             {
               "id": "terminal-tegallega-4-to-dago",
@@ -1035,8 +1060,9 @@
             {
               "id": "balaikota-4-to-dago",
               "name": "Balaikota",
-              "lat": -6.910962,
-              "lng": 107.610255
+              "lat": -6.913012,
+              "lng": 107.6089856,
+              "osmNodeId": 9805665836
             },
             {
               "id": "bandung-electronic-centre-4-to-dago",
@@ -1047,8 +1073,9 @@
             {
               "id": "hotel-the-101-a-4-to-dago",
               "name": "Hotel The-One-O-One A",
-              "lat": -6.906368,
-              "lng": 107.610232
+              "lat": -6.9064821,
+              "lng": 107.6104987,
+              "osmNodeId": 11739021635
             },
             {
               "id": "taman-radio-a-4-to-dago",
@@ -1059,14 +1086,16 @@
             {
               "id": "kartika-sari-a-4-to-dago",
               "name": "Kartika Sari A",
-              "lat": -6.897446,
-              "lng": 107.612372
+              "lat": -6.8975222,
+              "lng": 107.6127527,
+              "osmNodeId": 10778322180
             },
             {
               "id": "rs-santo-borromeus-a-4-to-dago",
               "name": "RS Santo Borromeus A",
-              "lat": -6.955472,
-              "lng": 107.701574
+              "lat": -6.8944686,
+              "lng": 107.6129282,
+              "osmNodeId": 1663274764
             },
             {
               "id": "masjid-baiturrahman-4-to-dago",
@@ -1077,8 +1106,9 @@
             {
               "id": "unpad-dipatiukur-4-to-dago",
               "name": "UNPAD Dipatiukur",
-              "lat": -6.892885,
-              "lng": 107.618083
+              "lat": -6.8923042,
+              "lng": 107.6178302,
+              "osmNodeId": 3797907525
             }
           ]
         },
@@ -1089,20 +1119,23 @@
             {
               "id": "unpad-dipatiukur-4-to-leuwipanjang",
               "name": "UNPAD Dipatiukur",
-              "lat": -6.892885,
-              "lng": 107.618083
+              "lat": -6.8923042,
+              "lng": 107.6178302,
+              "osmNodeId": 3797907525
             },
             {
               "id": "rs-santo-borromeus-b-4-to-leuwipanjang",
               "name": "RS Santo Borromeus B",
-              "lat": -6.955472,
-              "lng": 107.701574
+              "lat": -6.8948767,
+              "lng": 107.613435,
+              "osmNodeId": 25448775
             },
             {
               "id": "kartika-sari-b-4-to-leuwipanjang",
               "name": "Kartika Sari B",
-              "lat": -6.897446,
-              "lng": 107.612372
+              "lat": -6.8975176,
+              "lng": 107.6129141,
+              "osmNodeId": 11104718109
             },
             {
               "id": "taman-radio-b-4-to-leuwipanjang",
@@ -1113,8 +1146,9 @@
             {
               "id": "hotel-the-101-b-4-to-leuwipanjang",
               "name": "Hotel The-One-O-One B",
-              "lat": -6.906368,
-              "lng": 107.610232
+              "lat": -6.9065967,
+              "lng": 107.6106928,
+              "osmNodeId": 11739021636
             },
             {
               "id": "bandung-indah-plaza-4-to-leuwipanjang",
@@ -1149,26 +1183,30 @@
             {
               "id": "ibu-inggit-garnasih-4-to-leuwipanjang",
               "name": "Ibu Inggit Garnasih A",
-              "lat": -6.931463,
-              "lng": 107.602489
+              "lat": -6.9314493,
+              "lng": 107.6039255,
+              "osmNodeId": 11690863390
             },
             {
               "id": "pasar-tegallega-4-to-leuwipanjang",
               "name": "Pasar Tegallega A",
-              "lat": -6.934831,
-              "lng": 107.604833
+              "lat": -6.9368521,
+              "lng": 107.6063222,
+              "osmNodeId": 11181449064
             },
             {
               "id": "simpang-moh-toha-4-to-leuwipanjang",
               "name": "Simpang Moh Toha A",
-              "lat": -6.934893,
-              "lng": 107.606425
+              "lat": -6.9376268,
+              "lng": 107.6055045,
+              "osmNodeId": 11690907978
             },
             {
               "id": "rs-immanuel-b-4-to-leuwipanjang",
               "name": "RS Immanuel B",
-              "lat": -6.935807,
-              "lng": 107.59648
+              "lat": -6.9373737,
+              "lng": 107.5955215,
+              "osmNodeId": 11690921606
             },
             {
               "id": "terminal-leuwipanjang-4-to-leuwipanjang",
@@ -1228,14 +1266,16 @@
             {
               "id": "pusdaia-5-to-jatinangor",
               "name": "PUSDAI A",
-              "lat": -6.900138,
-              "lng": 107.62622
+              "lat": -6.9010136,
+              "lng": 107.6241889,
+              "osmNodeId": 3375793682
             },
             {
               "id": "lapangan-supratman-a-5-to-jatinangor",
               "name": "Lapangan Supratman A",
-              "lat": -6.907683,
-              "lng": 107.629887
+              "lat": -6.9081075,
+              "lng": 107.630157,
+              "osmNodeId": 9807953321
             },
             {
               "id": "taman-pramuka-5-to-jatinangor",
@@ -1264,14 +1304,16 @@
             {
               "id": "pt-inti-a-5-to-jatinangor",
               "name": "PT INTI A",
-              "lat": -6.938626,
-              "lng": 107.60706
+              "lat": -6.9390173,
+              "lng": 107.6063452,
+              "osmNodeId": 10815724000
             },
             {
               "id": "simpang-bypass-soetta-a-5-to-jatinangor",
               "name": "Simpang By Pass Soetta A",
-              "lat": -6.948391,
-              "lng": 107.608666
+              "lat": -6.9473658,
+              "lng": 107.6091213,
+              "osmNodeId": 11707031626
             },
             {
               "id": "spbu-moh-toha-5-to-jatinangor",
@@ -1312,8 +1354,9 @@
             {
               "id": "jatos-5-to-dipatiukur",
               "name": "Jatinangor Town Square A",
-              "lat": -6.934302,
-              "lng": 107.771372
+              "lat": -6.9340124,
+              "lng": 107.7712456,
+              "osmNodeId": 10771913965
             },
             {
               "id": "ipdn-b-5-to-dipatiukur",
@@ -1330,20 +1373,23 @@
             {
               "id": "tatang-sumantri-5-to-dipatiukur",
               "name": "Tatang Sumantri",
-              "lat": -6.954605,
-              "lng": 107.611567
+              "lat": -6.9546803,
+              "lng": 107.6114323,
+              "osmNodeId": 3476277705
             },
             {
               "id": "simpang-bypass-soetta-b-5-to-dipatiukur",
               "name": "Simpang By Pass Soetta B",
-              "lat": -6.948391,
-              "lng": 107.608668
+              "lat": -6.9483976,
+              "lng": 107.6087474,
+              "osmNodeId": 10771913959
             },
             {
               "id": "pt-inti-b-5-to-dipatiukur",
               "name": "PT INTI B",
-              "lat": -6.938626,
-              "lng": 107.60706
+              "lat": -6.9374679,
+              "lng": 107.6067581,
+              "osmNodeId": 3272569138
             },
             {
               "id": "hotel-horison-b-5-to-dipatiukur",
@@ -1366,14 +1412,16 @@
             {
               "id": "lapangan-supratman-b-5-to-dipatiukur",
               "name": "Lapangan Supratman B",
-              "lat": -6.907683,
-              "lng": 107.629887
+              "lat": -6.9072435,
+              "lng": 107.6296905,
+              "osmNodeId": 9807948645
             },
             {
               "id": "pusdaib-5-to-dipatiukur",
               "name": "PUSDAI B",
-              "lat": -6.900138,
-              "lng": 107.62622
+              "lat": -6.9012082,
+              "lng": 107.6241716,
+              "osmNodeId": 3377028653
             },
             {
               "id": "lapangan-gasibu-b-5-to-dipatiukur",
@@ -1440,8 +1488,9 @@
             {
               "id": "rs-immanuel-a-6-to-majalaya",
               "name": "RS Immanuel A",
-              "lat": -6.935807,
-              "lng": 107.59648
+              "lat": -6.9371915,
+              "lng": 107.5956852,
+              "osmNodeId": 11739021651
             },
             {
               "id": "muara-a-6-to-majalaya",
@@ -1452,8 +1501,9 @@
             {
               "id": "pt-inti-6-to-majalaya",
               "name": "PT INTI",
-              "lat": -6.938626,
-              "lng": 107.60706
+              "lat": -6.9390173,
+              "lng": 107.6063452,
+              "osmNodeId": 10815724000
             },
             {
               "id": "palasari-radio-6-to-majalaya",
@@ -1464,8 +1514,9 @@
             {
               "id": "yonzipur-dayeuhkolot-6-to-majalaya",
               "name": "Zipur Dayeuhkolot",
-              "lat": -6.986589,
-              "lng": 107.624647
+              "lat": -6.9861121,
+              "lng": 107.6248421,
+              "osmNodeId": 12628930747
             },
             {
               "id": "griya-bandung-asri-6-to-majalaya",
@@ -1551,16 +1602,18 @@
             {
               "id": "tk-kemala-bkari-49-6-to-leuwipanjang",
               "name": "TK Kemala Bhayangkari 49",
-              "lat": -6.945538,
-              "lng": 107.608222,
-              "inactive": true
+              "lat": -6.9454217,
+              "lng": 107.6083271,
+              "inactive": true,
+              "osmNodeId": 10815837029
             },
             {
               "id": "biddokkes-6-to-leuwipanjang",
               "name": "Biddokes",
-              "lat": -6.93832,
-              "lng": 107.604491,
-              "inactive": true
+              "lat": -6.9376268,
+              "lng": 107.6055045,
+              "inactive": true,
+              "osmNodeId": 11690907978
             },
             {
               "id": "terminal-leuwipanjang-6-to-leuwipanjang",
@@ -2995,14 +3048,14 @@
       "fromStopId": "parahyangan-timur-2-2-to-alun-alun",
       "toStopId": "parahyangan-selatan-2-to-kbp",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 3,
       "walkHint": "Seberang jalan menuju halte Parahyangan Selatan (Koridor 2 Arah Kota Baru Parahyangan)"
     },
     {
       "fromStopId": "parahyangan-selatan-2-to-kbp",
       "toStopId": "parahyangan-timur-2-2-to-alun-alun",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 3,
       "walkHint": "Seberang jalan menuju halte Parahyangan Timur 2 (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
@@ -3023,28 +3076,28 @@
       "fromStopId": "tatar-wangsakerta-a-2-to-alun-alun",
       "toStopId": "tatar-wangsakerta-b-2-to-kbp",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 4,
       "walkHint": "Seberang jalan menuju halte Tatar Wangsakerta B (Koridor 2 Arah Kota Baru Parahyangan)"
     },
     {
       "fromStopId": "tatar-wangsakerta-b-2-to-kbp",
       "toStopId": "tatar-wangsakerta-a-2-to-alun-alun",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 4,
       "walkHint": "Seberang jalan menuju halte Tatar Wangsakerta A (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "bale-pare-a-2-to-alun-alun",
       "toStopId": "bale-pare-b-2-to-kbp",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte Bale Pare B (Koridor 2 Arah Kota Baru Parahyangan)"
     },
     {
       "fromStopId": "bale-pare-b-2-to-kbp",
       "toStopId": "bale-pare-a-2-to-alun-alun",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte Bale Pare A (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
@@ -3219,14 +3272,14 @@
       "fromStopId": "borma-bojongsoang-3-to-bec",
       "toStopId": "griya-bandung-asri-3-to-baleendah",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte Griya Bandung Asri (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "griya-bandung-asri-3-to-baleendah",
       "toStopId": "borma-bojongsoang-3-to-bec",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte Borma Bojongsoang (Koridor 3 Arah Istana BEC)"
     },
     {
@@ -3247,42 +3300,42 @@
       "fromStopId": "bluebird-a-3-to-bec",
       "toStopId": "bluebird-b-3-to-baleendah",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 3,
       "walkHint": "Seberang jalan menuju halte Bluebird B (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "bluebird-b-3-to-baleendah",
       "toStopId": "bluebird-a-3-to-bec",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 3,
       "walkHint": "Seberang jalan menuju halte Bluebird A (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "pasar-kordon-a-3-to-bec",
       "toStopId": "pasar-kordon-b-3-to-baleendah",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 4,
       "walkHint": "Seberang jalan menuju halte Pasar Kordon B (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "pasar-kordon-b-3-to-baleendah",
       "toStopId": "pasar-kordon-a-3-to-bec",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 4,
       "walkHint": "Seberang jalan menuju halte Pasar Kordon A (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "japnas-3-to-bec",
       "toStopId": "swadharma-bni-3-to-baleendah",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 4,
       "walkHint": "Seberang jalan menuju halte Swadharma BNI (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "swadharma-bni-3-to-baleendah",
       "toStopId": "japnas-3-to-bec",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 4,
       "walkHint": "Seberang jalan menuju halte JAPNAS (Koridor 3 Arah Istana BEC)"
     },
     {
@@ -3303,14 +3356,14 @@
       "fromStopId": "lpkia-a-3-to-bec",
       "toStopId": "lpkia-b-3-to-baleendah",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte LPKIA B (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "lpkia-b-3-to-baleendah",
       "toStopId": "lpkia-a-3-to-bec",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte LPKIA A (Koridor 3 Arah Istana BEC)"
     },
     {
@@ -3359,98 +3412,98 @@
       "fromStopId": "rs-immanuel-a-4-to-dago",
       "toStopId": "rs-immanuel-b-4-to-leuwipanjang",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 3,
       "walkHint": "Seberang jalan menuju halte RS Immanuel B (Koridor 4 Arah Terminal Leuwipanjang)"
     },
     {
       "fromStopId": "rs-immanuel-b-4-to-leuwipanjang",
       "toStopId": "rs-immanuel-a-4-to-dago",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 3,
       "walkHint": "Seberang jalan menuju halte RS Immanuel A (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "hotel-the-101-a-4-to-dago",
       "toStopId": "hotel-the-101-b-4-to-leuwipanjang",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberangi jalan menuju Hotel The-One-O-One B (Koridor 4)."
     },
     {
       "fromStopId": "hotel-the-101-b-4-to-leuwipanjang",
       "toStopId": "hotel-the-101-a-4-to-dago",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberangi jalan menuju Hotel The-One-O-One A (Koridor 4)."
     },
     {
       "fromStopId": "taman-radio-a-4-to-dago",
       "toStopId": "taman-radio-b-4-to-leuwipanjang",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte Taman Radio B (Koridor 4 Arah Terminal Leuwipanjang)"
     },
     {
       "fromStopId": "taman-radio-b-4-to-leuwipanjang",
       "toStopId": "taman-radio-a-4-to-dago",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte Taman Radio A (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "kartika-sari-a-4-to-dago",
       "toStopId": "kartika-sari-b-4-to-leuwipanjang",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 4,
       "walkHint": "Seberang jalan menuju halte Kartika Sari B (Koridor 4 Arah Terminal Leuwipanjang)"
     },
     {
       "fromStopId": "kartika-sari-b-4-to-leuwipanjang",
       "toStopId": "kartika-sari-a-4-to-dago",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 4,
       "walkHint": "Seberang jalan menuju halte Kartika Sari A (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "rs-santo-borromeus-a-4-to-dago",
       "toStopId": "rs-santo-borromeus-b-4-to-leuwipanjang",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 3,
       "walkHint": "Seberang jalan menuju halte RS Santo Borromeus B (Koridor 4 Arah Terminal Leuwipanjang)"
     },
     {
       "fromStopId": "rs-santo-borromeus-b-4-to-leuwipanjang",
       "toStopId": "rs-santo-borromeus-a-4-to-dago",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 3,
       "walkHint": "Seberang jalan menuju halte RS Santo Borromeus A (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "lapangan-gasibu-a-5-to-jatinangor",
       "toStopId": "lapangan-gasibu-b-5-to-dipatiukur",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 3,
       "walkHint": "Seberang jalan menuju halte Lapangan Gasibu B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "lapangan-gasibu-b-5-to-dipatiukur",
       "toStopId": "lapangan-gasibu-a-5-to-jatinangor",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 3,
       "walkHint": "Seberang jalan menuju halte Lapangan Gasibu A (Koridor 5 Arah UNPAD Jatinangor)"
     },
     {
       "fromStopId": "pusdaia-5-to-jatinangor",
       "toStopId": "pusdaib-5-to-dipatiukur",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberangi jalan menuju PUSDAI B (Koridor 5)."
     },
     {
       "fromStopId": "pusdaib-5-to-dipatiukur",
       "toStopId": "pusdaia-5-to-jatinangor",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberangi jalan menuju PUSDAI A (Koridor 5)."
     },
     {
@@ -3485,28 +3538,28 @@
       "fromStopId": "pt-inti-a-5-to-jatinangor",
       "toStopId": "pt-inti-b-5-to-dipatiukur",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 4,
       "walkHint": "Seberang jalan menuju halte PT INTI B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "pt-inti-b-5-to-dipatiukur",
       "toStopId": "pt-inti-a-5-to-jatinangor",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 4,
       "walkHint": "Seberang jalan menuju halte PT INTI A (Koridor 5 Arah UNPAD Jatinangor)"
     },
     {
       "fromStopId": "simpang-bypass-soetta-a-5-to-jatinangor",
       "toStopId": "simpang-bypass-soetta-b-5-to-dipatiukur",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 5,
       "walkHint": "Seberangi jalan menuju Simpang By Pass Soetta B (Koridor 5)."
     },
     {
       "fromStopId": "simpang-bypass-soetta-b-5-to-dipatiukur",
       "toStopId": "simpang-bypass-soetta-a-5-to-jatinangor",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 5,
       "walkHint": "Seberangi jalan menuju Simpang By Pass Soetta A (Koridor 5)."
     },
     {
@@ -3527,14 +3580,14 @@
       "fromStopId": "cileunyi-a-5-to-jatinangor",
       "toStopId": "cileunyi-b-5-to-dipatiukur",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 5,
       "walkHint": "Seberang jalan menuju halte Cileunyi B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "cileunyi-b-5-to-dipatiukur",
       "toStopId": "cileunyi-a-5-to-jatinangor",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 5,
       "walkHint": "Seberang jalan menuju halte Cileunyi A (Koridor 5 Arah UNPAD Jatinangor)"
     },
     {
@@ -3555,14 +3608,14 @@
       "fromStopId": "griya-bandung-asri-6-to-majalaya",
       "toStopId": "borma-bojongsoang-6-to-leuwipanjang",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberangi jalan menuju Borma Bojongsoang A (Koridor 6)."
     },
     {
       "fromStopId": "borma-bojongsoang-6-to-leuwipanjang",
       "toStopId": "griya-bandung-asri-6-to-majalaya",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberangi jalan menuju Griya Bandung Asri (Koridor 6)."
     },
     {
@@ -4213,42 +4266,42 @@
       "fromStopId": "hotel-grand-pasundan-1-to-soreang",
       "toStopId": "rs-immanuel-a-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju RS Immanuel A (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "rs-immanuel-a-4-to-dago",
       "toStopId": "hotel-grand-pasundan-1-to-soreang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Hotel Grand Pasundan (Koridor 1 Arah Pasar Ikan Modern)"
     },
     {
       "fromStopId": "hotel-grand-pasundan-1-to-soreang",
       "toStopId": "rs-immanuel-b-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju RS Immanuel B (Koridor 4 Arah Terminal Leuwipanjang)"
     },
     {
       "fromStopId": "rs-immanuel-b-4-to-leuwipanjang",
       "toStopId": "hotel-grand-pasundan-1-to-soreang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Hotel Grand Pasundan (Koridor 1 Arah Pasar Ikan Modern)"
     },
     {
       "fromStopId": "hotel-grand-pasundan-1-to-soreang",
       "toStopId": "rs-immanuel-a-6-to-majalaya",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju RS Immanuel A (Koridor 6 Arah Terminal Majalaya)"
     },
     {
       "fromStopId": "rs-immanuel-a-6-to-majalaya",
       "toStopId": "hotel-grand-pasundan-1-to-soreang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Hotel Grand Pasundan (Koridor 1 Arah Pasar Ikan Modern)"
     },
     {
@@ -4339,112 +4392,112 @@
       "fromStopId": "baleendah-3-to-bec",
       "toStopId": "pasar-baleendah-a-6-to-majalaya",
       "type": "nearby",
-      "walkMinutes": 4,
+      "walkMinutes": 19,
       "walkHint": "Jalan kaki menuju Pasar Baleendah A (Koridor 6)."
     },
     {
       "fromStopId": "pasar-baleendah-a-6-to-majalaya",
       "toStopId": "baleendah-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 4,
+      "walkMinutes": 19,
       "walkHint": "Jalan kaki menuju Baleendah (Koridor 3)."
     },
     {
       "fromStopId": "baleendah-3-to-bec",
       "toStopId": "pasar-baleendah-b-6-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 4,
+      "walkMinutes": 20,
       "walkHint": "Jalan kaki menuju Pasar Baleendah B (Koridor 6)."
     },
     {
       "fromStopId": "pasar-baleendah-b-6-to-leuwipanjang",
       "toStopId": "baleendah-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 4,
+      "walkMinutes": 20,
       "walkHint": "Jalan kaki menuju Baleendah (Koridor 3)."
     },
     {
       "fromStopId": "baleendah-3-to-baleendah",
       "toStopId": "pasar-baleendah-a-6-to-majalaya",
       "type": "nearby",
-      "walkMinutes": 4,
+      "walkMinutes": 19,
       "walkHint": "Jalan kaki menuju Pasar Baleendah A (Koridor 6)."
     },
     {
       "fromStopId": "pasar-baleendah-a-6-to-majalaya",
       "toStopId": "baleendah-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 4,
+      "walkMinutes": 19,
       "walkHint": "Jalan kaki menuju Baleendah (Koridor 3)."
     },
     {
       "fromStopId": "baleendah-3-to-baleendah",
       "toStopId": "pasar-baleendah-b-6-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 4,
+      "walkMinutes": 20,
       "walkHint": "Jalan kaki menuju Pasar Baleendah B (Koridor 6)."
     },
     {
       "fromStopId": "pasar-baleendah-b-6-to-leuwipanjang",
       "toStopId": "baleendah-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 4,
+      "walkMinutes": 20,
       "walkHint": "Jalan kaki menuju Baleendah (Koridor 3)."
     },
     {
       "fromStopId": "muhammad-toha-3-to-bec",
       "toStopId": "simpang-moh-toha-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 13,
       "walkHint": "Jalan kaki menuju Simpang Moh Toha A (Koridor 4)."
     },
     {
       "fromStopId": "simpang-moh-toha-4-to-leuwipanjang",
       "toStopId": "muhammad-toha-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 13,
       "walkHint": "Jalan kaki menuju Muhammad Toha (Koridor 3)."
     },
     {
       "fromStopId": "muhammad-toha-3-to-bec",
       "toStopId": "pt-inti-a-5-to-jatinangor",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju PT INTI A (Koridor 5 Arah UNPAD Jatinangor)"
     },
     {
       "fromStopId": "pt-inti-a-5-to-jatinangor",
       "toStopId": "muhammad-toha-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Muhammad Toha (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "muhammad-toha-3-to-bec",
       "toStopId": "pt-inti-b-5-to-dipatiukur",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 14,
       "walkHint": "Jalan kaki menuju PT INTI B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "pt-inti-b-5-to-dipatiukur",
       "toStopId": "muhammad-toha-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 14,
       "walkHint": "Jalan kaki menuju Muhammad Toha (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "muhammad-toha-3-to-bec",
       "toStopId": "pt-inti-6-to-majalaya",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju PT INTI (Koridor 6 Arah Terminal Majalaya)"
     },
     {
       "fromStopId": "pt-inti-6-to-majalaya",
       "toStopId": "muhammad-toha-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Muhammad Toha (Koridor 3 Arah Istana BEC)"
     },
     {
@@ -4479,14 +4532,14 @@
       "fromStopId": "sekolah-ganesha-3-to-bec",
       "toStopId": "pt-inti-b-5-to-dipatiukur",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju PT INTI B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "pt-inti-b-5-to-dipatiukur",
       "toStopId": "sekolah-ganesha-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Sekolah Ganesha (Koridor 3 Arah Istana BEC)"
     },
     {
@@ -4507,14 +4560,14 @@
       "fromStopId": "pt-inti-3-to-baleendah",
       "toStopId": "simpang-moh-toha-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Simpang Moh Toha A (Koridor 4)."
     },
     {
       "fromStopId": "simpang-moh-toha-4-to-leuwipanjang",
       "toStopId": "pt-inti-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju PT INTI (Koridor 3)."
     },
     {
@@ -4535,14 +4588,14 @@
       "fromStopId": "pt-inti-3-to-baleendah",
       "toStopId": "pt-inti-b-5-to-dipatiukur",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju PT INTI B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "pt-inti-b-5-to-dipatiukur",
       "toStopId": "pt-inti-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju PT INTI (Koridor 3 Arah Baleendah)"
     },
     {
@@ -4563,70 +4616,70 @@
       "fromStopId": "madurasa-tengah-3-to-baleendah",
       "toStopId": "simpang-moh-toha-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 13,
       "walkHint": "Jalan kaki menuju Simpang Moh Toha A (Koridor 4)."
     },
     {
       "fromStopId": "simpang-moh-toha-4-to-leuwipanjang",
       "toStopId": "madurasa-tengah-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 13,
       "walkHint": "Jalan kaki menuju Madurasa Tengah (Koridor 3)."
     },
     {
       "fromStopId": "madurasa-tengah-3-to-baleendah",
       "toStopId": "pt-inti-a-5-to-jatinangor",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 10,
       "walkHint": "Jalan kaki menuju PT INTI A (Koridor 5 Arah UNPAD Jatinangor)"
     },
     {
       "fromStopId": "pt-inti-a-5-to-jatinangor",
       "toStopId": "madurasa-tengah-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 10,
       "walkHint": "Jalan kaki menuju Madurasa Tengah (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "madurasa-tengah-3-to-baleendah",
       "toStopId": "pt-inti-b-5-to-dipatiukur",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 13,
       "walkHint": "Jalan kaki menuju PT INTI B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "pt-inti-b-5-to-dipatiukur",
       "toStopId": "madurasa-tengah-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 13,
       "walkHint": "Jalan kaki menuju Madurasa Tengah (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "madurasa-tengah-3-to-baleendah",
       "toStopId": "pt-inti-6-to-majalaya",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 10,
       "walkHint": "Jalan kaki menuju PT INTI (Koridor 6 Arah Terminal Majalaya)"
     },
     {
       "fromStopId": "pt-inti-6-to-majalaya",
       "toStopId": "madurasa-tengah-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 10,
       "walkHint": "Jalan kaki menuju Madurasa Tengah (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "simpang-moh-toha-4-to-leuwipanjang",
       "toStopId": "pt-inti-a-5-to-jatinangor",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju PT INTI A (Koridor 5)."
     },
     {
       "fromStopId": "pt-inti-a-5-to-jatinangor",
       "toStopId": "simpang-moh-toha-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Simpang Moh Toha A (Koridor 4)."
     },
     {
@@ -4647,14 +4700,14 @@
       "fromStopId": "simpang-moh-toha-4-to-leuwipanjang",
       "toStopId": "pt-inti-6-to-majalaya",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju PT INTI (Koridor 6)."
     },
     {
       "fromStopId": "pt-inti-6-to-majalaya",
       "toStopId": "simpang-moh-toha-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Simpang Moh Toha A (Koridor 4)."
     },
     {
@@ -4675,42 +4728,42 @@
       "fromStopId": "pt-inti-b-5-to-dipatiukur",
       "toStopId": "pt-inti-6-to-majalaya",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju PT INTI (Koridor 6 Arah Terminal Majalaya)"
     },
     {
       "fromStopId": "pt-inti-6-to-majalaya",
       "toStopId": "pt-inti-b-5-to-dipatiukur",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju PT INTI B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "taman-tegallega-3-to-bec",
       "toStopId": "taman-tegallega-4-to-dago",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 7,
       "walkHint": "Seberang jalan menuju halte Taman Tegallega (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "taman-tegallega-4-to-dago",
       "toStopId": "taman-tegallega-3-to-bec",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 7,
       "walkHint": "Seberang jalan menuju halte Taman Tegallega (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "taman-tegallega-3-to-bec",
       "toStopId": "terminal-tegallega-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Pintu Keluar Terminal Tegalega (Koridor 4)."
     },
     {
       "fromStopId": "terminal-tegallega-4-to-dago",
       "toStopId": "taman-tegallega-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Taman Tegallega (Koridor 3)."
     },
     {
@@ -4731,28 +4784,28 @@
       "fromStopId": "taman-tegallega-3-to-bec",
       "toStopId": "muara-a-6-to-majalaya",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Muara A (Koridor 6 Arah Terminal Majalaya)"
     },
     {
       "fromStopId": "muara-a-6-to-majalaya",
       "toStopId": "taman-tegallega-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Taman Tegallega (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "lapang-tegallega-3-to-baleendah",
       "toStopId": "taman-tegallega-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Taman Tegallega (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "taman-tegallega-4-to-dago",
       "toStopId": "lapang-tegallega-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Lapang Tegallega (Koridor 3 Arah Baleendah)"
     },
     {
@@ -4773,28 +4826,28 @@
       "fromStopId": "lapang-tegallega-3-to-baleendah",
       "toStopId": "pasar-tegallega-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Pasar Tegallega A (Koridor 4)."
     },
     {
       "fromStopId": "pasar-tegallega-4-to-leuwipanjang",
       "toStopId": "lapang-tegallega-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Lapang Tegallega (Koridor 3)."
     },
     {
       "fromStopId": "lapang-tegallega-3-to-baleendah",
       "toStopId": "muara-a-6-to-majalaya",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Muara A (Koridor 6 Arah Terminal Majalaya)"
     },
     {
       "fromStopId": "muara-a-6-to-majalaya",
       "toStopId": "lapang-tegallega-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Lapang Tegallega (Koridor 3 Arah Baleendah)"
     },
     {
@@ -4815,70 +4868,70 @@
       "fromStopId": "terminal-tegallega-4-to-dago",
       "toStopId": "muara-a-6-to-majalaya",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Muara A (Koridor 6)."
     },
     {
       "fromStopId": "muara-a-6-to-majalaya",
       "toStopId": "terminal-tegallega-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Pintu Keluar Terminal Tegalega (Koridor 4)."
     },
     {
       "fromStopId": "pasar-tegallega-4-to-leuwipanjang",
       "toStopId": "muara-a-6-to-majalaya",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Muara A (Koridor 6)."
     },
     {
       "fromStopId": "muara-a-6-to-majalaya",
       "toStopId": "pasar-tegallega-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Pasar Tegallega A (Koridor 4)."
     },
     {
       "fromStopId": "pt-medal-sekarwangi-3-to-bec",
       "toStopId": "spbu-simpang-buahbatu-soekarno-hatta-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju SPBU Simpang Buahbatu Soekarno Hatta (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "spbu-simpang-buahbatu-soekarno-hatta-fd1-to-pasar-baru",
       "toStopId": "pt-medal-sekarwangi-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju PT Medal Sekarwangi (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "pt-medal-sekarwangi-3-to-bec",
       "toStopId": "simpang-buahbatu-soekarno-hatta-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Simpang Buahbatu Soekarno Hatta (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "simpang-buahbatu-soekarno-hatta-fd1-to-kircon",
       "toStopId": "pt-medal-sekarwangi-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju PT Medal Sekarwangi (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "buah-batu-3-to-baleendah",
       "toStopId": "spbu-simpang-buahbatu-soekarno-hatta-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju SPBU Simpang Buahbatu Soekarno Hatta (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "spbu-simpang-buahbatu-soekarno-hatta-fd1-to-pasar-baru",
       "toStopId": "buah-batu-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Buah Batu (Koridor 3 Arah Baleendah)"
     },
     {
@@ -4941,28 +4994,28 @@
       "fromStopId": "alun-alun-bandung-3-to-bec",
       "toStopId": "keb-hana-bank-2-to-kbp",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju KEB Hana Bank (Koridor 2 Arah Kota Baru Parahyangan)"
     },
     {
       "fromStopId": "keb-hana-bank-2-to-kbp",
       "toStopId": "alun-alun-bandung-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Alun-alun Bandung (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "alun-alun-bandung-3-to-bec",
       "toStopId": "dalem-kaum-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Dalem Kaum (Koridor 4 Arah Terminal Leuwipanjang)"
     },
     {
       "fromStopId": "dalem-kaum-4-to-leuwipanjang",
       "toStopId": "alun-alun-bandung-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Alun-alun Bandung (Koridor 3 Arah Istana BEC)"
     },
     {
@@ -4997,14 +5050,14 @@
       "fromStopId": "alun-alun-bandung-2-to-alun-alun",
       "toStopId": "dalem-kaum-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Dalem Kaum (Koridor 4)."
     },
     {
       "fromStopId": "dalem-kaum-4-to-leuwipanjang",
       "toStopId": "alun-alun-bandung-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Alun-alun Bandung (Koridor 2)."
     },
     {
@@ -5039,70 +5092,70 @@
       "fromStopId": "keb-hana-bank-2-to-kbp",
       "toStopId": "alun-alun-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Alun-alun Bandung (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "alun-alun-bandung-3-to-baleendah",
       "toStopId": "keb-hana-bank-2-to-kbp",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju KEB Hana Bank (Koridor 2 Arah Kota Baru Parahyangan)"
     },
     {
       "fromStopId": "keb-hana-bank-2-to-kbp",
       "toStopId": "dalem-kaum-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Dalem Kaum (Koridor 4 Arah Terminal Leuwipanjang)"
     },
     {
       "fromStopId": "dalem-kaum-4-to-leuwipanjang",
       "toStopId": "keb-hana-bank-2-to-kbp",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju KEB Hana Bank (Koridor 2 Arah Kota Baru Parahyangan)"
     },
     {
       "fromStopId": "keb-hana-bank-2-to-kbp",
       "toStopId": "alun-alun-bandung-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Alun-Alun Bandung (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "alun-alun-bandung-fd2-to-elang",
       "toStopId": "keb-hana-bank-2-to-kbp",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju KEB Hana Bank (Koridor 2 Arah Kota Baru Parahyangan)"
     },
     {
       "fromStopId": "keb-hana-bank-2-to-kbp",
       "toStopId": "jalan-alun-alun-timur-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 10,
       "walkHint": "Jalan kaki menuju Jalan Alun-Alun Timur (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "jalan-alun-alun-timur-fd2-to-cicadas",
       "toStopId": "keb-hana-bank-2-to-kbp",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 10,
       "walkHint": "Jalan kaki menuju KEB Hana Bank (Koridor 2 Arah Kota Baru Parahyangan)"
     },
     {
       "fromStopId": "alun-alun-bandung-3-to-baleendah",
       "toStopId": "dalem-kaum-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Dalem Kaum (Koridor 4 Arah Terminal Leuwipanjang)"
     },
     {
       "fromStopId": "dalem-kaum-4-to-leuwipanjang",
       "toStopId": "alun-alun-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Alun-alun Bandung (Koridor 3 Arah Baleendah)"
     },
     {
@@ -5137,84 +5190,84 @@
       "fromStopId": "dalem-kaum-4-to-leuwipanjang",
       "toStopId": "alun-alun-bandung-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Alun-Alun Bandung (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "alun-alun-bandung-fd2-to-elang",
       "toStopId": "dalem-kaum-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Dalem Kaum (Koridor 4 Arah Terminal Leuwipanjang)"
     },
     {
       "fromStopId": "dalem-kaum-4-to-leuwipanjang",
       "toStopId": "jalan-alun-alun-timur-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Jalan Alun-Alun Timur (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "jalan-alun-alun-timur-fd2-to-cicadas",
       "toStopId": "dalem-kaum-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Dalem Kaum (Koridor 4 Arah Terminal Leuwipanjang)"
     },
     {
       "fromStopId": "banceuy-3-to-bec",
       "toStopId": "pasar-baru-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Pasar Baru A (Koridor 4)."
     },
     {
       "fromStopId": "pasar-baru-4-to-leuwipanjang",
       "toStopId": "banceuy-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Banceuy (Koridor 3)."
     },
     {
       "fromStopId": "banceuy-3-to-bec",
       "toStopId": "banceuy-suniaraja-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Banceuy - Suniaraja (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "banceuy-suniaraja-fd1-to-pasar-baru",
       "toStopId": "banceuy-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Banceuy (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "banceuy-3-to-bec",
       "toStopId": "pasar-baru-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Pasar Baru (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "pasar-baru-fd1-to-pasar-baru",
       "toStopId": "banceuy-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Banceuy (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "banceuy-3-to-bec",
       "toStopId": "pasar-baru-abc-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Pasar Baru ABC (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "pasar-baru-abc-fd1-to-pasar-baru",
       "toStopId": "banceuy-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Banceuy (Koridor 3 Arah Istana BEC)"
     },
     {
@@ -5235,42 +5288,42 @@
       "fromStopId": "banceuy-3-to-bec",
       "toStopId": "banceuy-suniaraja-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Banceuy - Suniaraja (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "banceuy-suniaraja-fd2-to-elang",
       "toStopId": "banceuy-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Banceuy (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "banceuy-3-to-bec",
       "toStopId": "pasar-baru-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Pasar Baru (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "pasar-baru-fd2-to-cicadas",
       "toStopId": "banceuy-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Banceuy (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "banceuy-3-to-bec",
       "toStopId": "pasar-baru-abc-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Pasar Baru ABC (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "pasar-baru-abc-fd2-to-cicadas",
       "toStopId": "banceuy-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Banceuy (Koridor 3 Arah Istana BEC)"
     },
     {
@@ -5291,126 +5344,126 @@
       "fromStopId": "toko-mas-abc-3-to-baleendah",
       "toStopId": "pasar-baru-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Pasar Baru A (Koridor 4)."
     },
     {
       "fromStopId": "pasar-baru-4-to-leuwipanjang",
       "toStopId": "toko-mas-abc-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Toko Mas ABC (Koridor 3)."
     },
     {
       "fromStopId": "toko-mas-abc-3-to-baleendah",
       "toStopId": "banceuy-suniaraja-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 13,
       "walkHint": "Jalan kaki menuju Banceuy - Suniaraja (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "banceuy-suniaraja-fd1-to-pasar-baru",
       "toStopId": "toko-mas-abc-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 13,
       "walkHint": "Jalan kaki menuju Toko Mas ABC (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "toko-mas-abc-3-to-baleendah",
       "toStopId": "pasar-baru-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Pasar Baru (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "pasar-baru-fd1-to-pasar-baru",
       "toStopId": "toko-mas-abc-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Toko Mas ABC (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "toko-mas-abc-3-to-baleendah",
       "toStopId": "pasar-baru-abc-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Pasar Baru ABC (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "pasar-baru-abc-fd1-to-pasar-baru",
       "toStopId": "toko-mas-abc-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Toko Mas ABC (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "toko-mas-abc-3-to-baleendah",
       "toStopId": "simpang-banceuy-abc-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Simpang Banceuy - ABC (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "simpang-banceuy-abc-fd1-to-kircon",
       "toStopId": "toko-mas-abc-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Toko Mas ABC (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "toko-mas-abc-3-to-baleendah",
       "toStopId": "banceuy-suniaraja-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 13,
       "walkHint": "Jalan kaki menuju Banceuy - Suniaraja (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "banceuy-suniaraja-fd2-to-elang",
       "toStopId": "toko-mas-abc-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 13,
       "walkHint": "Jalan kaki menuju Toko Mas ABC (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "toko-mas-abc-3-to-baleendah",
       "toStopId": "pasar-baru-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Pasar Baru (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "pasar-baru-fd2-to-cicadas",
       "toStopId": "toko-mas-abc-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Toko Mas ABC (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "toko-mas-abc-3-to-baleendah",
       "toStopId": "pasar-baru-abc-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Pasar Baru ABC (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "pasar-baru-abc-fd2-to-cicadas",
       "toStopId": "toko-mas-abc-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Toko Mas ABC (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "toko-mas-abc-3-to-baleendah",
       "toStopId": "simpang-banceuy-abc-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Simpang Banceuy - ABC (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "simpang-banceuy-abc-fd2-to-cicadas",
       "toStopId": "toko-mas-abc-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Toko Mas ABC (Koridor 3 Arah Baleendah)"
     },
     {
@@ -5445,28 +5498,28 @@
       "fromStopId": "pasar-baru-4-to-leuwipanjang",
       "toStopId": "pasar-baru-abc-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Pasar Baru ABC (Koridor FD1)."
     },
     {
       "fromStopId": "pasar-baru-abc-fd1-to-pasar-baru",
       "toStopId": "pasar-baru-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Pasar Baru A (Koridor 4)."
     },
     {
       "fromStopId": "pasar-baru-4-to-leuwipanjang",
       "toStopId": "simpang-banceuy-abc-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Simpang Banceuy - ABC (Koridor FD1)."
     },
     {
       "fromStopId": "simpang-banceuy-abc-fd1-to-kircon",
       "toStopId": "pasar-baru-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Pasar Baru A (Koridor 4)."
     },
     {
@@ -5501,28 +5554,28 @@
       "fromStopId": "pasar-baru-4-to-leuwipanjang",
       "toStopId": "pasar-baru-abc-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Pasar Baru ABC (Koridor FD2)."
     },
     {
       "fromStopId": "pasar-baru-abc-fd2-to-cicadas",
       "toStopId": "pasar-baru-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Pasar Baru A (Koridor 4)."
     },
     {
       "fromStopId": "pasar-baru-4-to-leuwipanjang",
       "toStopId": "simpang-banceuy-abc-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Simpang Banceuy - ABC (Koridor FD2)."
     },
     {
       "fromStopId": "simpang-banceuy-abc-fd2-to-cicadas",
       "toStopId": "pasar-baru-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Pasar Baru A (Koridor 4)."
     },
     {
@@ -5753,70 +5806,70 @@
       "fromStopId": "sma-pasundan-2-to-alun-alun",
       "toStopId": "stasiun-timur-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Stasiun Timur (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "stasiun-timur-3-to-bec",
       "toStopId": "sma-pasundan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju SMA Pasundan (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "sma-pasundan-2-to-alun-alun",
       "toStopId": "stasiun-bandung-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 15,
       "walkHint": "Jalan kaki menuju Stasiun Bandung (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "stasiun-bandung-3-to-bec",
       "toStopId": "sma-pasundan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 15,
       "walkHint": "Jalan kaki menuju SMA Pasundan (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "sma-pasundan-2-to-alun-alun",
       "toStopId": "stasiun-hall-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Stasiun Bandung Pintu Selatan (Koridor 4)."
     },
     {
       "fromStopId": "stasiun-hall-4-to-dago",
       "toStopId": "sma-pasundan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju SMA Pasundan (Koridor 2)."
     },
     {
       "fromStopId": "sma-pasundan-2-to-alun-alun",
       "toStopId": "stasiun-timur-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Stasiun Timur (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "stasiun-timur-fd2-to-elang",
       "toStopId": "sma-pasundan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju SMA Pasundan (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "sma-pasundan-2-to-alun-alun",
       "toStopId": "stasiun-bandung-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 15,
       "walkHint": "Jalan kaki menuju Stasiun Bandung (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "stasiun-bandung-fd2-to-elang",
       "toStopId": "sma-pasundan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 15,
       "walkHint": "Jalan kaki menuju SMA Pasundan (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
@@ -5837,28 +5890,28 @@
       "fromStopId": "sma-pasundan-2-to-alun-alun",
       "toStopId": "terminal-stasiun-hall-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Terminal Stasiun Hall (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "terminal-stasiun-hall-fd2-to-cicadas",
       "toStopId": "sma-pasundan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju SMA Pasundan (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "stasiun-timur-3-to-bec",
       "toStopId": "stasiun-hall-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Stasiun Bandung Pintu Selatan (Koridor 4)."
     },
     {
       "fromStopId": "stasiun-hall-4-to-dago",
       "toStopId": "stasiun-timur-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Stasiun Timur (Koridor 3)."
     },
     {
@@ -5879,70 +5932,70 @@
       "fromStopId": "stasiun-timur-3-to-bec",
       "toStopId": "stasiun-bandung-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Stasiun Bandung (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "stasiun-bandung-fd2-to-elang",
       "toStopId": "stasiun-timur-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Stasiun Timur (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "stasiun-timur-3-to-bec",
       "toStopId": "sma-pasundan-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju SMA Pasundan (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "sma-pasundan-fd2-to-cicadas",
       "toStopId": "stasiun-timur-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Stasiun Timur (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "stasiun-timur-3-to-bec",
       "toStopId": "terminal-stasiun-hall-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Terminal Stasiun Hall (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "terminal-stasiun-hall-fd2-to-cicadas",
       "toStopId": "stasiun-timur-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Stasiun Timur (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "stasiun-bandung-3-to-bec",
       "toStopId": "stasiun-hall-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Stasiun Bandung Pintu Selatan (Koridor 4)."
     },
     {
       "fromStopId": "stasiun-hall-4-to-dago",
       "toStopId": "stasiun-bandung-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Stasiun Bandung (Koridor 3)."
     },
     {
       "fromStopId": "stasiun-bandung-3-to-bec",
       "toStopId": "stasiun-timur-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Stasiun Timur (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "stasiun-timur-fd2-to-elang",
       "toStopId": "stasiun-bandung-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Stasiun Bandung (Koridor 3 Arah Istana BEC)"
     },
     {
@@ -5963,70 +6016,70 @@
       "fromStopId": "stasiun-bandung-3-to-bec",
       "toStopId": "sma-pasundan-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 15,
       "walkHint": "Jalan kaki menuju SMA Pasundan (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "sma-pasundan-fd2-to-cicadas",
       "toStopId": "stasiun-bandung-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 15,
       "walkHint": "Jalan kaki menuju Stasiun Bandung (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "stasiun-bandung-3-to-bec",
       "toStopId": "terminal-stasiun-hall-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Terminal Stasiun Hall (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "terminal-stasiun-hall-fd2-to-cicadas",
       "toStopId": "stasiun-bandung-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Stasiun Bandung (Koridor 3 Arah Istana BEC)"
     },
     {
       "fromStopId": "stasiun-hall-4-to-dago",
       "toStopId": "stasiun-timur-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Stasiun Timur (Koridor FD2)."
     },
     {
       "fromStopId": "stasiun-timur-fd2-to-elang",
       "toStopId": "stasiun-hall-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Stasiun Bandung Pintu Selatan (Koridor 4)."
     },
     {
       "fromStopId": "stasiun-hall-4-to-dago",
       "toStopId": "stasiun-bandung-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Stasiun Bandung (Koridor FD2)."
     },
     {
       "fromStopId": "stasiun-bandung-fd2-to-elang",
       "toStopId": "stasiun-hall-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Stasiun Bandung Pintu Selatan (Koridor 4)."
     },
     {
       "fromStopId": "stasiun-hall-4-to-dago",
       "toStopId": "sma-pasundan-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju SMA Pasundan (Koridor FD2)."
     },
     {
       "fromStopId": "sma-pasundan-fd2-to-cicadas",
       "toStopId": "stasiun-hall-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Stasiun Bandung Pintu Selatan (Koridor 4)."
     },
     {
@@ -6047,28 +6100,28 @@
       "fromStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "toStopId": "merdeka-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Merdeka (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "merdeka-3-to-baleendah",
       "toStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
@@ -6089,14 +6142,14 @@
       "fromStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "toStopId": "santa-angela-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Santa Angela (Merdeka) (Koridor 4)."
     },
     {
       "fromStopId": "santa-angela-4-to-leuwipanjang",
       "toStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor 2)."
     },
     {
@@ -6117,28 +6170,28 @@
       "fromStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "toStopId": "sdn-merdeka-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju SDN Merdeka (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "sdn-merdeka-fd1-to-pasar-baru",
       "toStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "toStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung I (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "toStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
@@ -6173,42 +6226,42 @@
       "fromStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "toStopId": "museum-kota-bandung-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "museum-kota-bandung-fd1-to-kircon",
       "toStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "toStopId": "santa-angela-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Santa Angela (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "santa-angela-fd1-to-kircon",
       "toStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "toStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung II (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "toStopId": "perintis-kemerdekaan-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
@@ -6243,70 +6296,70 @@
       "fromStopId": "lembong-2-to-alun-alun",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 12,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "lembong-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 12,
       "walkHint": "Jalan kaki menuju Lembong (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "lembong-2-to-alun-alun",
       "toStopId": "merdeka-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Merdeka (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "merdeka-3-to-baleendah",
       "toStopId": "lembong-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Lembong (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "lembong-2-to-alun-alun",
       "toStopId": "balaikota-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Balaikota (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "balaikota-4-to-dago",
       "toStopId": "lembong-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Lembong (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "lembong-2-to-alun-alun",
       "toStopId": "santa-angela-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Santa Angela (Merdeka) (Koridor 4)."
     },
     {
       "fromStopId": "santa-angela-4-to-leuwipanjang",
       "toStopId": "lembong-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Lembong (Koridor 2)."
     },
     {
       "fromStopId": "lembong-2-to-alun-alun",
       "toStopId": "bank-indonesia-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Bank Indonesia A (Koridor 4)."
     },
     {
       "fromStopId": "bank-indonesia-4-to-leuwipanjang",
       "toStopId": "lembong-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Lembong (Koridor 2)."
     },
     {
@@ -6327,210 +6380,210 @@
       "fromStopId": "lembong-2-to-alun-alun",
       "toStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung I (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "toStopId": "lembong-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Lembong (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "lembong-2-to-alun-alun",
       "toStopId": "perintis-kemerdekaan-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "perintis-kemerdekaan-fd1-to-kircon",
       "toStopId": "lembong-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Lembong (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "lembong-2-to-alun-alun",
       "toStopId": "balai-kota-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Balai Kota (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "balai-kota-fd1-to-kircon",
       "toStopId": "lembong-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Lembong (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "lembong-2-to-alun-alun",
       "toStopId": "museum-kota-bandung-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 12,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "museum-kota-bandung-fd1-to-kircon",
       "toStopId": "lembong-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 12,
       "walkHint": "Jalan kaki menuju Lembong (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "lembong-2-to-alun-alun",
       "toStopId": "santa-angela-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Santa Angela (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "santa-angela-fd1-to-kircon",
       "toStopId": "lembong-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Lembong (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "lembong-2-to-alun-alun",
       "toStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung II (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "toStopId": "lembong-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Lembong (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "lembong-2-to-alun-alun",
       "toStopId": "perintis-kemerdekaan-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "perintis-kemerdekaan-fd2-to-elang",
       "toStopId": "lembong-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Lembong (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "lembong-2-to-alun-alun",
       "toStopId": "balai-kota-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Balai Kota (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "balai-kota-fd2-to-elang",
       "toStopId": "lembong-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Lembong (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "balaikota-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Balaikota (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "balaikota-4-to-dago",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "santa-angela-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Santa Angela (Merdeka) (Koridor 4)."
     },
     {
       "fromStopId": "santa-angela-4-to-leuwipanjang",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3)."
     },
     {
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "bank-indonesia-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Bank Indonesia A (Koridor 4)."
     },
     {
       "fromStopId": "bank-indonesia-4-to-leuwipanjang",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3)."
     },
     {
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "sdn-merdeka-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju SDN Merdeka (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "sdn-merdeka-fd1-to-pasar-baru",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung I (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "perintis-kemerdekaan-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "perintis-kemerdekaan-fd1-to-kircon",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "balai-kota-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Balai Kota (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "balai-kota-fd1-to-kircon",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3 Arah Baleendah)"
     },
     {
@@ -6551,70 +6604,70 @@
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "santa-angela-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Santa Angela (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "santa-angela-fd1-to-kircon",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung II (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "perintis-kemerdekaan-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "perintis-kemerdekaan-fd2-to-elang",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "balai-kota-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Balai Kota (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "balai-kota-fd2-to-elang",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "merdeka-3-to-baleendah",
       "toStopId": "balaikota-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Balaikota (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "balaikota-4-to-dago",
       "toStopId": "merdeka-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Merdeka (Koridor 3 Arah Baleendah)"
     },
     {
@@ -6635,84 +6688,84 @@
       "fromStopId": "merdeka-3-to-baleendah",
       "toStopId": "bank-indonesia-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Bank Indonesia A (Koridor 4)."
     },
     {
       "fromStopId": "bank-indonesia-4-to-leuwipanjang",
       "toStopId": "merdeka-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Merdeka (Koridor 3)."
     },
     {
       "fromStopId": "merdeka-3-to-baleendah",
       "toStopId": "sdn-merdeka-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju SDN Merdeka (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "sdn-merdeka-fd1-to-pasar-baru",
       "toStopId": "merdeka-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Merdeka (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "merdeka-3-to-baleendah",
       "toStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung I (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "toStopId": "merdeka-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Merdeka (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "merdeka-3-to-baleendah",
       "toStopId": "perintis-kemerdekaan-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "perintis-kemerdekaan-fd1-to-kircon",
       "toStopId": "merdeka-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Merdeka (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "merdeka-3-to-baleendah",
       "toStopId": "balai-kota-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Balai Kota (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "balai-kota-fd1-to-kircon",
       "toStopId": "merdeka-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Merdeka (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "merdeka-3-to-baleendah",
       "toStopId": "museum-kota-bandung-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "museum-kota-bandung-fd1-to-kircon",
       "toStopId": "merdeka-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Merdeka (Koridor 3 Arah Baleendah)"
     },
     {
@@ -6733,70 +6786,70 @@
       "fromStopId": "merdeka-3-to-baleendah",
       "toStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung II (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "toStopId": "merdeka-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Merdeka (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "merdeka-3-to-baleendah",
       "toStopId": "perintis-kemerdekaan-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "perintis-kemerdekaan-fd2-to-elang",
       "toStopId": "merdeka-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Merdeka (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "merdeka-3-to-baleendah",
       "toStopId": "balai-kota-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Balai Kota (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "balai-kota-fd2-to-elang",
       "toStopId": "merdeka-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Merdeka (Koridor 3 Arah Baleendah)"
     },
     {
       "fromStopId": "balaikota-4-to-dago",
       "toStopId": "sdn-merdeka-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju SDN Merdeka (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "sdn-merdeka-fd1-to-pasar-baru",
       "toStopId": "balaikota-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 7,
       "walkHint": "Jalan kaki menuju Balaikota (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "balaikota-4-to-dago",
       "toStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung I (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "toStopId": "balaikota-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Balaikota (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
@@ -6831,42 +6884,42 @@
       "fromStopId": "balaikota-4-to-dago",
       "toStopId": "museum-kota-bandung-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "museum-kota-bandung-fd1-to-kircon",
       "toStopId": "balaikota-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Balaikota (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "balaikota-4-to-dago",
       "toStopId": "santa-angela-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Santa Angela (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "santa-angela-fd1-to-kircon",
       "toStopId": "balaikota-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Balaikota (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "balaikota-4-to-dago",
       "toStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung II (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "toStopId": "balaikota-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Balaikota (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
@@ -6901,70 +6954,70 @@
       "fromStopId": "santa-angela-4-to-leuwipanjang",
       "toStopId": "sdn-merdeka-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju SDN Merdeka (Koridor FD1)."
     },
     {
       "fromStopId": "sdn-merdeka-fd1-to-pasar-baru",
       "toStopId": "santa-angela-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Santa Angela (Merdeka) (Koridor 4)."
     },
     {
       "fromStopId": "santa-angela-4-to-leuwipanjang",
       "toStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung I (Koridor FD1)."
     },
     {
       "fromStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "toStopId": "santa-angela-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Santa Angela (Merdeka) (Koridor 4)."
     },
     {
       "fromStopId": "santa-angela-4-to-leuwipanjang",
       "toStopId": "perintis-kemerdekaan-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor FD1)."
     },
     {
       "fromStopId": "perintis-kemerdekaan-fd1-to-kircon",
       "toStopId": "santa-angela-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Santa Angela (Merdeka) (Koridor 4)."
     },
     {
       "fromStopId": "santa-angela-4-to-leuwipanjang",
       "toStopId": "balai-kota-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Balai Kota (Koridor FD1)."
     },
     {
       "fromStopId": "balai-kota-fd1-to-kircon",
       "toStopId": "santa-angela-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Santa Angela (Merdeka) (Koridor 4)."
     },
     {
       "fromStopId": "santa-angela-4-to-leuwipanjang",
       "toStopId": "museum-kota-bandung-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor FD1)."
     },
     {
       "fromStopId": "museum-kota-bandung-fd1-to-kircon",
       "toStopId": "santa-angela-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Santa Angela (Merdeka) (Koridor 4)."
     },
     {
@@ -6985,70 +7038,70 @@
       "fromStopId": "santa-angela-4-to-leuwipanjang",
       "toStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung II (Koridor FD1)."
     },
     {
       "fromStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "toStopId": "santa-angela-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Santa Angela (Merdeka) (Koridor 4)."
     },
     {
       "fromStopId": "santa-angela-4-to-leuwipanjang",
       "toStopId": "perintis-kemerdekaan-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Perintis Kemerdekaan (Koridor FD2)."
     },
     {
       "fromStopId": "perintis-kemerdekaan-fd2-to-elang",
       "toStopId": "santa-angela-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Santa Angela (Merdeka) (Koridor 4)."
     },
     {
       "fromStopId": "santa-angela-4-to-leuwipanjang",
       "toStopId": "balai-kota-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Balai Kota (Koridor FD2)."
     },
     {
       "fromStopId": "balai-kota-fd2-to-elang",
       "toStopId": "santa-angela-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Santa Angela (Merdeka) (Koridor 4)."
     },
     {
       "fromStopId": "bank-indonesia-4-to-leuwipanjang",
       "toStopId": "sdn-merdeka-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju SDN Merdeka (Koridor FD1)."
     },
     {
       "fromStopId": "sdn-merdeka-fd1-to-pasar-baru",
       "toStopId": "bank-indonesia-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Bank Indonesia A (Koridor 4)."
     },
     {
       "fromStopId": "bank-indonesia-4-to-leuwipanjang",
       "toStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung I (Koridor FD1)."
     },
     {
       "fromStopId": "polrestabes-bandung-i-fd1-to-pasar-baru",
       "toStopId": "bank-indonesia-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Bank Indonesia A (Koridor 4)."
     },
     {
@@ -7083,42 +7136,42 @@
       "fromStopId": "bank-indonesia-4-to-leuwipanjang",
       "toStopId": "museum-kota-bandung-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor FD1)."
     },
     {
       "fromStopId": "museum-kota-bandung-fd1-to-kircon",
       "toStopId": "bank-indonesia-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Bank Indonesia A (Koridor 4)."
     },
     {
       "fromStopId": "bank-indonesia-4-to-leuwipanjang",
       "toStopId": "santa-angela-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Santa Angela (Koridor FD1)."
     },
     {
       "fromStopId": "santa-angela-fd1-to-kircon",
       "toStopId": "bank-indonesia-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Bank Indonesia A (Koridor 4)."
     },
     {
       "fromStopId": "bank-indonesia-4-to-leuwipanjang",
       "toStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Polrestabes Bandung II (Koridor FD1)."
     },
     {
       "fromStopId": "polrestabes-bandung-ii-fd1-to-kircon",
       "toStopId": "bank-indonesia-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 8,
       "walkHint": "Jalan kaki menuju Bank Indonesia A (Koridor 4)."
     },
     {
@@ -7349,28 +7402,28 @@
       "fromStopId": "sthb-3-to-bec",
       "toStopId": "bandung-electronic-centre-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 15,
       "walkHint": "Jalan kaki menuju Bandung Electronic Centre (BEC) (Koridor 4)."
     },
     {
       "fromStopId": "bandung-electronic-centre-4-to-dago",
       "toStopId": "sthb-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 15,
       "walkHint": "Jalan kaki menuju STHB (Koridor 3)."
     },
     {
       "fromStopId": "sthb-3-to-bec",
       "toStopId": "bandung-indah-plaza-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 14,
       "walkHint": "Jalan kaki menuju Bandung Indah Plaza A (Koridor 4)."
     },
     {
       "fromStopId": "bandung-indah-plaza-4-to-leuwipanjang",
       "toStopId": "sthb-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 14,
       "walkHint": "Jalan kaki menuju STHB (Koridor 3)."
     },
     {
@@ -7391,28 +7444,28 @@
       "fromStopId": "istana-bec-3-to-bec",
       "toStopId": "bandung-indah-plaza-4-to-leuwipanjang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Bandung Indah Plaza A (Koridor 4)."
     },
     {
       "fromStopId": "bandung-indah-plaza-4-to-leuwipanjang",
       "toStopId": "istana-bec-3-to-bec",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Bandung Electronic Centre (Koridor 3)."
     },
     {
       "fromStopId": "museum-kota-bandung-3-to-baleendah",
       "toStopId": "bandung-electronic-centre-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 4,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Bandung Electronic Centre (BEC) (Koridor 4)."
     },
     {
       "fromStopId": "bandung-electronic-centre-4-to-dago",
       "toStopId": "museum-kota-bandung-3-to-baleendah",
       "type": "nearby",
-      "walkMinutes": 4,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Museum Kota Bandung (Koridor 3)."
     },
     {
@@ -7433,14 +7486,14 @@
       "fromStopId": "hotel-the-101-a-4-to-dago",
       "toStopId": "simpang-merdeka-riau-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Simpang Merdeka - Riau (Koridor FD1)."
     },
     {
       "fromStopId": "simpang-merdeka-riau-fd1-to-pasar-baru",
       "toStopId": "hotel-the-101-a-4-to-dago",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 4,
       "walkHint": "Jalan kaki menuju Hotel The-One-O-One A (Koridor 4)."
     },
     {
@@ -7461,56 +7514,56 @@
       "fromStopId": "unpad-dipatiukur-4-to-dago",
       "toStopId": "unpad-dipatiukur-5-to-jatinangor",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte UNPAD Dipatiukur (Koridor 5 Arah UNPAD Jatinangor)"
     },
     {
       "fromStopId": "unpad-dipatiukur-5-to-jatinangor",
       "toStopId": "unpad-dipatiukur-4-to-dago",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte UNPAD Dipatiukur (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "unpad-dipatiukur-4-to-dago",
       "toStopId": "unpad-dipatiukur-5-to-dipatiukur",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte UNPAD Dipatiukur (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "unpad-dipatiukur-5-to-dipatiukur",
       "toStopId": "unpad-dipatiukur-4-to-dago",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte UNPAD Dipatiukur (Koridor 4 Arah UNPAD Dipatiukur (Dago))"
     },
     {
       "fromStopId": "unpad-dipatiukur-4-to-leuwipanjang",
       "toStopId": "unpad-dipatiukur-5-to-jatinangor",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte UNPAD Dipatiukur (Koridor 5 Arah UNPAD Jatinangor)"
     },
     {
       "fromStopId": "unpad-dipatiukur-5-to-jatinangor",
       "toStopId": "unpad-dipatiukur-4-to-leuwipanjang",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte UNPAD Dipatiukur (Koridor 4 Arah Terminal Leuwipanjang)"
     },
     {
       "fromStopId": "unpad-dipatiukur-4-to-leuwipanjang",
       "toStopId": "unpad-dipatiukur-5-to-dipatiukur",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte UNPAD Dipatiukur (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "unpad-dipatiukur-5-to-dipatiukur",
       "toStopId": "unpad-dipatiukur-4-to-leuwipanjang",
       "type": "opposing",
-      "walkMinutes": 1,
+      "walkMinutes": 2,
       "walkHint": "Seberang jalan menuju halte UNPAD Dipatiukur (Koridor 4 Arah Terminal Leuwipanjang)"
     },
     {
@@ -7531,28 +7584,28 @@
       "fromStopId": "lapangan-gasibu-a-5-to-jatinangor",
       "toStopId": "gedung-sate-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 10,
       "walkHint": "Jalan kaki menuju Gedung Sate (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "gedung-sate-fd1-to-pasar-baru",
       "toStopId": "lapangan-gasibu-a-5-to-jatinangor",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 10,
       "walkHint": "Jalan kaki menuju Lapangan Gasibu A (Koridor 5 Arah UNPAD Jatinangor)"
     },
     {
       "fromStopId": "lapangan-gasibu-a-5-to-jatinangor",
       "toStopId": "seberang-gedung-sate-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Seberang Gedung Sate (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "seberang-gedung-sate-fd1-to-kircon",
       "toStopId": "lapangan-gasibu-a-5-to-jatinangor",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 9,
       "walkHint": "Jalan kaki menuju Lapangan Gasibu A (Koridor 5 Arah UNPAD Jatinangor)"
     },
     {
@@ -7587,28 +7640,28 @@
       "fromStopId": "lapangan-gasibu-b-5-to-dipatiukur",
       "toStopId": "gedung-sate-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Gedung Sate (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "gedung-sate-fd1-to-pasar-baru",
       "toStopId": "lapangan-gasibu-b-5-to-dipatiukur",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 11,
       "walkHint": "Jalan kaki menuju Lapangan Gasibu B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "lapangan-gasibu-b-5-to-dipatiukur",
       "toStopId": "seberang-gedung-sate-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 10,
       "walkHint": "Jalan kaki menuju Seberang Gedung Sate (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "seberang-gedung-sate-fd1-to-kircon",
       "toStopId": "lapangan-gasibu-b-5-to-dipatiukur",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 10,
       "walkHint": "Jalan kaki menuju Lapangan Gasibu B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
@@ -7657,112 +7710,112 @@
       "fromStopId": "hotel-horison-a-5-to-jatinangor",
       "toStopId": "dinas-ketenaga-kerjaan-kota-bandung-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Dinas Ketenaga Kerjaan Kota Bandung (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "dinas-ketenaga-kerjaan-kota-bandung-fd1-to-pasar-baru",
       "toStopId": "hotel-horison-a-5-to-jatinangor",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Hotel Horison A (Koridor 5 Arah UNPAD Jatinangor)"
     },
     {
       "fromStopId": "hotel-horison-a-5-to-jatinangor",
       "toStopId": "seberang-dinas-ketenaga-kerjaan-kota-bandung-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Seberang Dinas Ketenaga Kerjaan Kota Bandung (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "seberang-dinas-ketenaga-kerjaan-kota-bandung-fd1-to-kircon",
       "toStopId": "hotel-horison-a-5-to-jatinangor",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Hotel Horison A (Koridor 5 Arah UNPAD Jatinangor)"
     },
     {
       "fromStopId": "hotel-horison-a-5-to-jatinangor",
       "toStopId": "dinas-ketenaga-kerjaan-kota-bandung-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Dinas Ketenaga Kerjaan Kota Bandung (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "dinas-ketenaga-kerjaan-kota-bandung-fd2-to-elang",
       "toStopId": "hotel-horison-a-5-to-jatinangor",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Hotel Horison A (Koridor 5 Arah UNPAD Jatinangor)"
     },
     {
       "fromStopId": "hotel-horison-a-5-to-jatinangor",
       "toStopId": "seberang-dinas-ketenaga-kerjaan-kota-bandung-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Seberang Dinas Ketenaga Kerjaan Kota Bandung (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "seberang-dinas-ketenaga-kerjaan-kota-bandung-fd2-to-cicadas",
       "toStopId": "hotel-horison-a-5-to-jatinangor",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Hotel Horison A (Koridor 5 Arah UNPAD Jatinangor)"
     },
     {
       "fromStopId": "hotel-horison-b-5-to-dipatiukur",
       "toStopId": "dinas-ketenaga-kerjaan-kota-bandung-fd1-to-pasar-baru",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Dinas Ketenaga Kerjaan Kota Bandung (Koridor FD1 Arah Pasar Baru ABC)"
     },
     {
       "fromStopId": "dinas-ketenaga-kerjaan-kota-bandung-fd1-to-pasar-baru",
       "toStopId": "hotel-horison-b-5-to-dipatiukur",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Hotel Horison B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "hotel-horison-b-5-to-dipatiukur",
       "toStopId": "seberang-dinas-ketenaga-kerjaan-kota-bandung-fd1-to-kircon",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Seberang Dinas Ketenaga Kerjaan Kota Bandung (Koridor FD1 Arah Simpang Soetta Kircon)"
     },
     {
       "fromStopId": "seberang-dinas-ketenaga-kerjaan-kota-bandung-fd1-to-kircon",
       "toStopId": "hotel-horison-b-5-to-dipatiukur",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Hotel Horison B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "hotel-horison-b-5-to-dipatiukur",
       "toStopId": "dinas-ketenaga-kerjaan-kota-bandung-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Dinas Ketenaga Kerjaan Kota Bandung (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "dinas-ketenaga-kerjaan-kota-bandung-fd2-to-elang",
       "toStopId": "hotel-horison-b-5-to-dipatiukur",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Hotel Horison B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
       "fromStopId": "hotel-horison-b-5-to-dipatiukur",
       "toStopId": "seberang-dinas-ketenaga-kerjaan-kota-bandung-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Seberang Dinas Ketenaga Kerjaan Kota Bandung (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "seberang-dinas-ketenaga-kerjaan-kota-bandung-fd2-to-cicadas",
       "toStopId": "hotel-horison-b-5-to-dipatiukur",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 5,
       "walkHint": "Jalan kaki menuju Hotel Horison B (Koridor 5 Arah UNPAD Dipatiukur)"
     },
     {
@@ -7867,70 +7920,70 @@
       "fromStopId": "rajawali-1-2-to-alun-alun",
       "toStopId": "plaza-telkom-rajawali-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Plaza Telkom Rajawali (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "plaza-telkom-rajawali-fd2-to-elang",
       "toStopId": "rajawali-1-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Rajawali 1 (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "rajawali-1-2-to-alun-alun",
       "toStopId": "plaza-telkom-rajawali-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Plaza Telkom Rajawali (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "plaza-telkom-rajawali-fd2-to-cicadas",
       "toStopId": "rajawali-1-2-to-alun-alun",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Rajawali 1 (Koridor 2 Arah Alun-Alun Bandung)"
     },
     {
       "fromStopId": "sudirman-3-2-to-kbp",
       "toStopId": "plaza-telkom-rajawali-fd2-to-elang",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 12,
       "walkHint": "Jalan kaki menuju Plaza Telkom Rajawali (Koridor FD2 Arah Plaza Telkom Rajawali)"
     },
     {
       "fromStopId": "plaza-telkom-rajawali-fd2-to-elang",
       "toStopId": "sudirman-3-2-to-kbp",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 12,
       "walkHint": "Jalan kaki menuju Sudirman 3 (Koridor 2 Arah Kota Baru Parahyangan)"
     },
     {
       "fromStopId": "sudirman-3-2-to-kbp",
       "toStopId": "plaza-telkom-rajawali-fd2-to-cicadas",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 12,
       "walkHint": "Jalan kaki menuju Plaza Telkom Rajawali (Koridor FD2 Arah Simpang Cicadas Kiaracondong)"
     },
     {
       "fromStopId": "plaza-telkom-rajawali-fd2-to-cicadas",
       "toStopId": "sudirman-3-2-to-kbp",
       "type": "nearby",
-      "walkMinutes": 3,
+      "walkMinutes": 12,
       "walkHint": "Jalan kaki menuju Sudirman 3 (Koridor 2 Arah Kota Baru Parahyangan)"
     },
     {
       "fromStopId": "hotel-grand-pasundan-1-to-soreang",
       "toStopId": "sdn-babakan-tarogong-6-to-majalaya",
       "type": "nearby",
-      "walkMinutes": 5,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju SDN Babakan Tarogong (Koridor 6)."
     },
     {
       "fromStopId": "sdn-babakan-tarogong-6-to-majalaya",
       "toStopId": "hotel-grand-pasundan-1-to-soreang",
       "type": "nearby",
-      "walkMinutes": 5,
+      "walkMinutes": 6,
       "walkHint": "Jalan kaki menuju Hotel Grand Pasundan (Koridor 1)."
     },
     {

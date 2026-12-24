@@ -1,5 +1,6 @@
 import type { Corridor, MileInfo, RideSegment, RouteOption, RoutesData, SearchItem, Stop, TransitGraph } from '../types/transit';
-import { findNearestStops } from './geo';
+import { findNearestStops, haversineMeters } from './geo';
+import { estimateTripDuration } from './duration';
 import { findRoutes, hasSameStopOverlap } from './routing';
 
 const bandungClock = new Intl.DateTimeFormat('sv-SE', {
@@ -74,9 +75,19 @@ interface TripCandidate {
 }
 
 function compareTripCandidates(a: TripCandidate, b: TripCandidate): number {
-  return a.options[0].transferCount - b.options[0].transferCount
-    || a.walkMinutes - b.walkMinutes
+  // A transfer carries an extra inconvenience cost, but a long walk can outweigh it.
+  const score = (candidate: TripCandidate) => {
+    const option = candidate.options[0];
+    return option.transferCount * 12 + candidate.walkMinutes * 2;
+  };
+  const duration = (candidate: TripCandidate) => {
+    const option = candidate.options[0];
+    const estimate = estimateTripDuration(option, candidate.walkMinutes - option.walkMinutes).total;
+    return estimate.min + estimate.max;
+  };
+  return score(a) - score(b)
     || a.distance - b.distance
+    || duration(a) - duration(b)
     || a.options[0].totalStops - b.options[0].totalStops;
 }
 
@@ -84,7 +95,7 @@ function getEndpoints(routes: RoutesData, item: SearchItem): Endpoint[] {
   const mileInfo = item.mileInfo;
   if (!mileInfo) return [{ stopIds: item.stopIds }];
 
-  return findNearestStops(routes, mileInfo.lat, mileInfo.lng, 5).map((nearestStop) => ({
+  return findNearestStops(routes, mileInfo.lat, mileInfo.lng, 8).map((nearestStop) => ({
     stopIds: nearestStop.stopIds,
     mileInfo: { ...mileInfo, nearestStop },
   }));
@@ -97,7 +108,11 @@ export function findTrip(
   destination: SearchItem,
   departure: string,
 ) {
-  if (hasSameStopOverlap(origin.stopIds.filter((id) => graph.nodes.has(id)), destination.stopIds)) {
+  const sharedStop = hasSameStopOverlap(origin.stopIds.filter((id) => graph.nodes.has(id)), destination.stopIds);
+  const distinctPins = origin.mileInfo && destination.mileInfo && haversineMeters(
+    origin.mileInfo.lat, origin.mileInfo.lng, destination.mileInfo.lat, destination.mileInfo.lng,
+  ) > 250;
+  if (sharedStop && !distinctPins) {
     return { kind: 'same-stop' } as const;
   }
 

@@ -1,5 +1,5 @@
-import type { RouteOption, Stop } from '../types/transit';
-import { haversineMeters } from './geo';
+import type { RouteOption } from '../types/transit';
+import { getRideDistanceMeters } from './routeDistances';
 
 interface MinuteRange {
   min: number;
@@ -12,13 +12,6 @@ const FAST_METERS_PER_MINUTE = 500; // Asumsi 30 km/jam
 const SLOW_METERS_PER_MINUTE = 250; // Asumsi 15 km/jam
 const MIN_WAIT_PER_BOARDING = 5;
 const MAX_WAIT_PER_BOARDING = 15;
-
-function distanceBetweenStops(from: Stop, to: Stop): number {
-  if (from.lat === null || from.lng === null || to.lat === null || to.lng === null) {
-    return 0;
-  }
-  return haversineMeters(from.lat, from.lng, to.lat, to.lng);
-}
 
 export function estimateTripDuration(
   option: Pick<RouteOption, 'segments' | 'walkMinutes'>,
@@ -34,7 +27,7 @@ export function estimateTripDuration(
     const stops = [segment.fromStop, ...segment.intermediateStops, segment.toStop];
 
     for (let index = 1; index < stops.length; index++) {
-      const distance = distanceBetweenStops(stops[index - 1], stops[index]);
+      const distance = getRideDistanceMeters(segment.direction, stops[index - 1], stops[index]);
       rideMin += Math.max(FAST_MINUTES_PER_STOP, distance / FAST_METERS_PER_MINUTE);
       rideMax += Math.max(SLOW_MINUTES_PER_STOP, distance / SLOW_METERS_PER_MINUTE);
     }

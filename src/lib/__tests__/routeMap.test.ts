@@ -72,6 +72,25 @@ describe('buildRouteMapGeometry', () => {
     }
   });
 
+  it('maps both Borromeus platforms in Dago rather than far east of Bandung', () => {
+    const a = graph.nodes.get('rs-santo-borromeus-a-4-to-dago')!.stop;
+    const b = graph.nodes.get('rs-santo-borromeus-b-4-to-leuwipanjang')!.stop;
+    expect(a.osmNodeId).toBe(1663274764);
+    expect(b.osmNodeId).toBe(25448775);
+    expect(haversineMeters(a.lat!, a.lng!, -6.8946, 107.6132)).toBeLessThan(100);
+    expect(haversineMeters(b.lat!, b.lng!, -6.8946, 107.6132)).toBeLessThan(100);
+    expect(haversineMeters(a.lat!, a.lng!, b.lat!, b.lng!)).toBeGreaterThan(30);
+  });
+
+  it('keeps the Cileunyi-to-Dipatiukur route on the westbound Padaleunyi motorway', () => {
+    const [option] = findRoutes(graph,
+      ['cileunyi-b-5-to-dipatiukur'], ['tatang-sumantri-5-to-dipatiukur'], 1);
+    const geometry = buildRouteMapGeometry(option);
+    expect(geometry.rideLines.every((line) => line.followsRoad)).toBe(true);
+    expect(geometry.rideLines.flatMap((line) => line.points).some((point) =>
+      haversineMeters(...point, -6.968428, 107.679107) < 10)).toBe(true);
+  });
+
   it('draws a pedestrian path for a mapped transfer', () => {
     const from = graph.nodes.get('stasiun-timur-3-to-bec')!.stop;
     const to = graph.nodes.get('sma-pasundan-2-to-alun-alun')!.stop;
