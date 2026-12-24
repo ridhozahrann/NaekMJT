@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Bus, ChevronDown, Globe, Loader2, LocateFixed, Map as MapIcon, MapPin, X } from 'lucide-react';
-import { geocodeAddress } from '../lib/geo';
+import { formatDistance, geocodeAddress } from '../lib/geo';
 import { getLandmarkStopChoices, searchLocations } from '../lib/search';
 import type { GeocodedPlace, SearchItem } from '../types/transit';
 
@@ -118,12 +118,31 @@ export default function LocationInput({
 
   return (
     <div ref={containerRef} className="relative">
-      <label
-        htmlFor={inputId}
-        className="mb-1.5 block text-sm font-bold text-ink"
-      >
-        {label}
-      </label>
+      <div className="mb-1.5 flex items-center justify-between gap-2">
+        <label htmlFor={inputId} className="text-sm font-bold text-ink">
+          {label}
+        </label>
+        {onUseCurrentLocation && (
+          <button
+            type="button"
+            disabled={locationLoading}
+            onClick={() => {
+              setIsOpen(false);
+              onUseCurrentLocation();
+            }}
+            aria-label={`Gunakan lokasi saya sebagai ${label.toLowerCase()}`}
+            aria-busy={locationLoading}
+            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-lilac px-3 text-sm font-bold text-plum hover:bg-blush cursor-pointer disabled:opacity-60"
+          >
+            {locationLoading ? (
+              <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <LocateFixed className="size-4" aria-hidden="true" />
+            )}
+            {locationLoading ? 'Mencari lokasi…' : 'Lokasi saya'}
+          </button>
+        )}
+      </div>
 
       <div className="flex items-center gap-2">
         <div className="relative flex min-w-0 flex-1 items-center">
@@ -173,26 +192,6 @@ export default function LocationInput({
           )}
         </div>
 
-        {onUseCurrentLocation && (
-          <button
-            type="button"
-            disabled={locationLoading}
-            onClick={() => {
-              setIsOpen(false);
-              onUseCurrentLocation();
-            }}
-            title="Gunakan lokasi saya"
-            aria-label="Gunakan lokasi saya"
-            className="grid size-[52px] shrink-0 place-items-center rounded-2xl bg-lilac text-plum hover:bg-blush cursor-pointer disabled:opacity-60"
-          >
-            {locationLoading ? (
-              <Loader2 className="size-5 animate-spin" aria-hidden="true" />
-            ) : (
-              <LocateFixed className="size-5" aria-hidden="true" />
-            )}
-          </button>
-        )}
-
         {onOpenMap && (
           <button
             type="button"
@@ -208,6 +207,18 @@ export default function LocationInput({
           </button>
         )}
       </div>
+
+      {!isOpen && selectedItem?.mileInfo && (
+        <div className="mt-2 rounded-xl bg-mint px-3 py-2 text-sm leading-relaxed text-leaf" role="status">
+          <p>Halte terdekat <strong className="wrap-anywhere">{selectedItem.mileInfo.nearestStop.name}</strong> · ±{formatDistance(selectedItem.mileInfo.nearestStop.distanceMeters)}</p>
+          {selectedItem.mileInfo.accuracyMeters !== undefined && (
+            <p>Akurasi GPS ±{formatDistance(selectedItem.mileInfo.accuracyMeters)}
+              {selectedItem.mileInfo.accuracyMeters > 500 && ' · Periksa posisi di peta'}
+            </p>
+          )}
+          {selectedItem.mileInfo.nearestStop.distanceMeters > 3000 && <p className="font-semibold text-amber-900">Lokasi cukup jauh dari halte MJT.</p>}
+        </div>
+      )}
 
       {!isOpen && nearbyChoices.length > 1 && (
         <details key={selectedItem?.id} className="group mt-2 rounded-2xl border border-line bg-white">

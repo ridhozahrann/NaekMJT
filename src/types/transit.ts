@@ -153,6 +153,7 @@ export interface MileInfo {
   nearestStop: NearestStop;
   lat: number;
   lng: number;
+  accuracyMeters?: number;
 }
 
 export interface SearchItem {

@@ -1,7 +1,7 @@
-import type { RouteOption } from '../types/transit';
+import type { RideSegment, RouteOption } from '../types/transit';
 import { getRideDistanceMeters } from './routeDistances';
 
-interface MinuteRange {
+export interface MinuteRange {
   min: number;
   max: number;
 }
@@ -10,8 +10,19 @@ const FAST_MINUTES_PER_STOP = 2;
 const SLOW_MINUTES_PER_STOP = 4;
 const FAST_METERS_PER_MINUTE = 500; // Asumsi 30 km/jam
 const SLOW_METERS_PER_MINUTE = 250; // Asumsi 15 km/jam
-const MIN_WAIT_PER_BOARDING = 5;
-const MAX_WAIT_PER_BOARDING = 15;
+export const BOARDING_WAIT_MINUTES: MinuteRange = { min: 5, max: 15 };
+
+export function estimateRideMinutes(segment: RideSegment): MinuteRange {
+  const stops = [segment.fromStop, ...segment.intermediateStops, segment.toStop];
+  let min = 0;
+  let max = 0;
+  for (let index = 1; index < stops.length; index++) {
+    const distance = getRideDistanceMeters(segment.direction, stops[index - 1], stops[index]);
+    min += Math.max(FAST_MINUTES_PER_STOP, distance / FAST_METERS_PER_MINUTE);
+    max += Math.max(SLOW_MINUTES_PER_STOP, distance / SLOW_METERS_PER_MINUTE);
+  }
+  return { min, max };
+}
 
 export function estimateTripDuration(
   option: Pick<RouteOption, 'segments' | 'walkMinutes'>,
@@ -24,19 +35,15 @@ export function estimateTripDuration(
   for (const segment of option.segments) {
     if (segment.kind !== 'ride') continue;
     boardings++;
-    const stops = [segment.fromStop, ...segment.intermediateStops, segment.toStop];
-
-    for (let index = 1; index < stops.length; index++) {
-      const distance = getRideDistanceMeters(segment.direction, stops[index - 1], stops[index]);
-      rideMin += Math.max(FAST_MINUTES_PER_STOP, distance / FAST_METERS_PER_MINUTE);
-      rideMax += Math.max(SLOW_MINUTES_PER_STOP, distance / SLOW_METERS_PER_MINUTE);
-    }
+    const minutes = estimateRideMinutes(segment);
+    rideMin += minutes.min;
+    rideMax += minutes.max;
   }
 
   const ride = { min: Math.ceil(rideMin), max: Math.ceil(rideMax) };
   const wait = {
-    min: boardings * MIN_WAIT_PER_BOARDING,
-    max: boardings * MAX_WAIT_PER_BOARDING,
+    min: boardings * BOARDING_WAIT_MINUTES.min,
+    max: boardings * BOARDING_WAIT_MINUTES.max,
   };
   const walkMinutes = option.walkMinutes + accessWalkMinutes;
 

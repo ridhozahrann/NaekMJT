@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { LocateFixed, MapPin, X } from 'lucide-react';
+import { Loader2, LocateFixed, MapPin, X } from 'lucide-react';
 import { BANDUNG_CENTER, findNearestStops, formatDistance } from '../lib/geo';
+import { requestCurrentLocation } from '../lib/location';
 import type { RoutesData } from '../types/transit';
 
 interface MapPickerModalProps {
@@ -10,7 +11,8 @@ interface MapPickerModalProps {
   routesData: RoutesData;
   initialLat?: number;
   initialLng?: number;
-  onConfirm: (lat: number, lng: number) => void;
+  initialAccuracyMeters?: number;
+  onConfirm: (lat: number, lng: number, accuracyMeters?: number) => void;
   onClose: () => void;
 }
 
@@ -19,18 +21,22 @@ export default function MapPickerModal({
   routesData,
   initialLat,
   initialLng,
+  initialAccuracyMeters,
   onConfirm,
   onClose,
 }: MapPickerModalProps) {
   const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const markerRef = useRef<L.Marker | null>(null);
+  const geoRequestRef = useRef<symbol | null>(null);
 
-  const [coords, setCoords] = useState<{ lat: number; lng: number }>({
+  const [coords, setCoords] = useState<{ lat: number; lng: number; accuracyMeters?: number }>({
     lat: initialLat ?? BANDUNG_CENTER[0],
     lng: initialLng ?? BANDUNG_CENTER[1],
+    accuracyMeters: initialAccuracyMeters,
   });
   const [geoError, setGeoError] = useState<string | null>(null);
+  const [geoLoading, setGeoLoading] = useState(false);
 
   const nearestStop = useMemo(
     () => findNearestStops(routesData, coords.lat, coords.lng, 1)[0] ?? null,
@@ -85,45 +91,50 @@ export default function MapPickerModal({
     markerRef.current = marker;
 
     marker.on('dragend', () => {
+      geoRequestRef.current = null;
+      setGeoLoading(false);
       const pos = marker.getLatLng();
       setCoords({ lat: Number(pos.lat.toFixed(6)), lng: Number(pos.lng.toFixed(6)) });
     });
 
     map.on('click', (e: L.LeafletMouseEvent) => {
+      geoRequestRef.current = null;
+      setGeoLoading(false);
       const next = { lat: Number(e.latlng.lat.toFixed(6)), lng: Number(e.latlng.lng.toFixed(6)) };
       marker.setLatLng([next.lat, next.lng]);
       setCoords(next);
     });
 
     return () => {
+      geoRequestRef.current = null;
       map.remove();
       mapRef.current = null;
       markerRef.current = null;
     };
   }, [routesData]);
 
-  function handleUseMyLocation() {
+  async function handleUseMyLocation() {
+    if (geoRequestRef.current) return;
+    const request = Symbol();
+    geoRequestRef.current = request;
+    setGeoLoading(true);
     setGeoError(null);
-    if (!navigator.geolocation) {
-      setGeoError('Browser tidak mendukung geolokasi.');
-      return;
+    try {
+      const next = await requestCurrentLocation();
+      if (geoRequestRef.current !== request) return;
+      setCoords(next);
+      markerRef.current?.setLatLng([next.lat, next.lng]);
+      mapRef.current?.setView([next.lat, next.lng], 16);
+    } catch (error) {
+      if (geoRequestRef.current === request) {
+        setGeoError(error instanceof Error ? error.message : 'GPS gagal membaca lokasi.');
+      }
+    } finally {
+      if (geoRequestRef.current === request) {
+        geoRequestRef.current = null;
+        setGeoLoading(false);
+      }
     }
-
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const next = {
-          lat: Number(pos.coords.latitude.toFixed(6)),
-          lng: Number(pos.coords.longitude.toFixed(6)),
-        };
-        setCoords(next);
-        markerRef.current?.setLatLng([next.lat, next.lng]);
-        mapRef.current?.setView([next.lat, next.lng], 15);
-      },
-      () => {
-        setGeoError('Izin lokasi ditolak atau gagal mendapatkan posisi GPS.');
-      },
-      { enableHighAccuracy: true, timeout: 8000 },
-    );
   }
 
   return (
@@ -158,16 +169,23 @@ export default function MapPickerModal({
           <button
             type="button"
             onClick={handleUseMyLocation}
-            className="absolute top-3 right-3 z-[400] inline-flex min-h-11 items-center gap-2 rounded-2xl border border-line bg-white px-3 text-sm font-bold text-plum hover:bg-blush cursor-pointer"
+            disabled={geoLoading}
+            aria-busy={geoLoading}
+            className="absolute top-3 right-3 z-[400] inline-flex min-h-11 items-center gap-2 rounded-2xl border border-line bg-white px-3 text-sm font-bold text-plum hover:bg-blush cursor-pointer disabled:opacity-60"
           >
-            <LocateFixed className="size-4" aria-hidden="true" />
-            Lokasi Saya
+            {geoLoading ? <Loader2 className="size-4 animate-spin" aria-hidden="true" /> : <LocateFixed className="size-4" aria-hidden="true" />}
+            {geoLoading ? 'Mencari lokasi…' : 'Lokasi Saya'}
           </button>
         </div>
 
         {/* Info Halte Terdekat & Aksi */}
         <div className="space-y-3 border-t border-line p-4">
           {geoError && <p role="status" className="text-sm text-red-800">{geoError}</p>}
+          {coords.accuracyMeters !== undefined && (
+            <p className="text-sm font-semibold text-leaf" role="status">
+              Akurasi GPS ±{formatDistance(coords.accuracyMeters)}
+            </p>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-sm text-muted tabular-nums">
             <span className="inline-flex items-center gap-1">
@@ -227,8 +245,8 @@ export default function MapPickerModal({
             </button>
             <button
               type="button"
-              disabled={!nearestStop}
-              onClick={() => onConfirm(coords.lat, coords.lng)}
+              disabled={!nearestStop || geoLoading}
+              onClick={() => onConfirm(coords.lat, coords.lng, coords.accuracyMeters)}
               className="min-h-11 flex-[2] rounded-2xl bg-plum px-3 py-1.5 text-sm font-bold text-white hover:bg-plum-dark disabled:opacity-50 cursor-pointer"
             >
               Gunakan Lokasi Ini

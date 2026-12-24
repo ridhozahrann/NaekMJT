@@ -9,9 +9,11 @@ import {
   ExternalLink,
   Footprints,
   Map as MapIcon,
+  Wallet,
 } from 'lucide-react';
 import { buildGoogleMapsWalkUrl } from '../lib/geo';
 import { estimateTripDuration, formatDurationRange } from '../lib/duration';
+import { estimateTripFare, formatFare, formatFareRange, INTEGRATION_MINUTES } from '../lib/fare';
 import { getServiceWindow, isRideOperating } from '../lib/trip';
 import type { Corridor, RideSegment, RouteOption } from '../types/transit';
 
@@ -53,6 +55,7 @@ export default function RouteCard({
 
   if (!firstRide) return null;
   const duration = estimateTripDuration(option, accessWalkMinutes);
+  const fare = estimateTripFare(option);
 
   return (
     <article
@@ -103,6 +106,47 @@ export default function RouteCard({
             </p>
             <p className="text-lg leading-snug font-extrabold tabular-nums">{formatDurationRange(duration.total)}</p>
           </div>
+        </div>
+
+        <div className="rounded-xl bg-mint px-3 py-3 text-leaf">
+          <p className="flex items-center gap-1.5 text-sm font-bold">
+            <Wallet className="size-[18px] shrink-0" aria-hidden="true" />
+            Estimasi tarif per orang
+          </p>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <div className="min-w-0 rounded-xl bg-white/85 p-2.5">
+              <p className="text-sm font-semibold">Umum</p>
+              <p className="text-base font-extrabold leading-snug tabular-nums wrap-anywhere sm:text-lg">{formatFareRange(fare.general)}</p>
+            </div>
+            <div className="min-w-0 rounded-xl bg-white/85 p-2.5">
+              <p className="text-sm font-semibold">Khusus terdaftar</p>
+              <p className="text-base font-extrabold leading-snug tabular-nums wrap-anywhere sm:text-lg">{formatFareRange(fare.special)}</p>
+            </div>
+          </div>
+          <p className="mt-2 text-sm leading-relaxed">
+            {fare.boardings > 1
+              ? `${fare.boardings} kali naik · Integrasi ${INTEGRATION_MINUTES} menit. Tanpa integrasi: ${formatFare(fare.generalWithoutIntegration)} (umum).`
+              : '1 kali naik · Tarif khusus dengan kartu teraktivasi.'}
+          </p>
+          <details className="group mt-1 text-sm">
+            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 font-semibold [&::-webkit-details-marker]:hidden">
+              Ketentuan tarif
+              <ChevronDown className="size-4 group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <div className="space-y-1.5 pb-1 leading-relaxed">
+              <p>Perpindahan bus dan feeder dalam waktu kurang dari {INTEGRATION_MINUTES} menit sejak pembayaran pertama gratis jika memakai media pembayaran yang mendukung integrasi. Jika melewati batas waktu, tarif berikutnya berlaku saat naik.</p>
+              <p>Tarif khusus untuk pelajar/mahasiswa, lansia, dan penyandang disabilitas dengan kartu uang elektronik yang sudah terdaftar dan diaktifkan.</p>
+              <p>Rentang biaya mengikuti perkiraan waktu transit dan berlaku untuk perjalanan MJT ini. Gunakan media pembayaran yang sama untuk memperoleh tarif integrasi.</p>
+              <div className="flex flex-wrap gap-x-3">
+                <a className="inline-flex min-h-11 items-center gap-1 font-semibold underline" href="https://jabarprov.go.id/berita/naik-bus-metro-jabar-trans-lebih-asyik-dan-nyaman-ini-dia-caranya-17189" target="_blank" rel="noopener noreferrer">
+                  Tarif resmi <ExternalLink className="size-3.5" aria-hidden="true" />
+                </a>
+                <a className="inline-flex min-h-11 items-center gap-1 font-semibold underline" href="https://dishub.jabarprov.go.id/postingan/feeder-metro-jabar-trans-resmi-beroperasi-wujud-transformasi-angkot-menuju-transportasi-publik-modern-dan-terintegrasi-68fedb38abe0a12dd9917c71" target="_blank" rel="noopener noreferrer">
+                  Integrasi Dishub <ExternalLink className="size-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          </details>
         </div>
 
         <div className="flex flex-wrap items-end justify-between gap-2 border-t border-line pt-2.5 text-sm text-muted">
@@ -165,7 +209,7 @@ export default function RouteCard({
             </div>
           </dl>
           <p className="leading-relaxed">
-            Asumsi 2–4 menit antarhalte atau lebih lama berdasarkan jarak garis lurus
+            Asumsi 2–4 menit antarhalte atau lebih lama berdasarkan panjang jalur bus
             (15–30 km/jam), serta 5–15 menit menunggu setiap kali naik bus.
             Durasi aktual bergantung pada lalu lintas dan jadwal bus.
           </p>

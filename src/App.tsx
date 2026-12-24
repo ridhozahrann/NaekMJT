@@ -30,11 +30,11 @@ import {
 } from './lib/favorites';
 import {
   buildGoogleMapsWalkUrl,
-  findNearestStops,
   formatDistance,
   geocodeAddress,
 } from './lib/geo';
 import { buildGraph } from './lib/routing';
+import { createAddressSearchItem, requestCurrentLocation } from './lib/location';
 import {
   getRecentSearches,
   resolveQuery,
@@ -48,6 +48,7 @@ import type {
   Corridor,
   FavoriteRoute,
   GeocodedPlace,
+  MileInfo,
   RecentSearch,
   RouteOption,
   RoutesData,
@@ -78,33 +79,6 @@ function formatDeparture(departure: string) {
 }
 
 type ActiveTab = 'search' | 'corridors';
-
-function buildAddressSearchItem(
-  role: 'origin' | 'destination',
-  label: string,
-  lat: number,
-  lng: number,
-): SearchItem | null {
-  const nearest = findNearestStops(routesData, lat, lng, 1)[0];
-  if (!nearest) return null;
-
-  return {
-    id: `addr-${role}-${lat}-${lng}`,
-    kind: 'address',
-    title: label,
-    subtitle: `Halte terdekat: ${nearest.name} (${formatDistance(nearest.distanceMeters)})`,
-    keywords: [label],
-    stopIds: nearest.stopIds,
-    corridors: nearest.corridors,
-    mileInfo: {
-      role,
-      addressLabel: label,
-      nearestStop: nearest,
-      lat,
-      lng,
-    },
-  };
-}
 
 export default function App() {
   const graph = useMemo(() => buildGraph(routesData), []);
@@ -138,7 +112,8 @@ export default function App() {
 
   const [mapPickerRole, setMapPickerRole] = useState<'origin' | 'destination' | null>(null);
   const [mapRouteOption, setMapRouteOption] = useState<RouteOption | null>(null);
-  const [gpsLoading, setGpsLoading] = useState(false);
+  const [gpsLoading, setGpsLoading] = useState<MileInfo['role'] | null>(null);
+  const gpsRequestRef = useRef<{ role: MileInfo['role'] } | null>(null);
   const [copiedShare, setCopiedShare] = useState(false);
   const [recentSearches, setRecentSearches] = useState<RecentSearch[]>(() => getRecentSearches());
   const [favorites, setFavorites] = useState<FavoriteRoute[]>(() => getFavoriteRoutes());
@@ -159,10 +134,10 @@ export default function App() {
     if (!parsed) return;
 
     const from = parsed.fromCoord
-      ? buildAddressSearchItem('origin', parsed.from, parsed.fromCoord.lat, parsed.fromCoord.lng)
+      ? createAddressSearchItem(routesData, 'origin', parsed.from, parsed.fromCoord.lat, parsed.fromCoord.lng)
       : (parsed.fromStops && resolveStopSelection(parsed.from, parsed.fromStops)) || resolveQuery(parsed.from);
     const to = parsed.toCoord
-      ? buildAddressSearchItem('destination', parsed.to, parsed.toCoord.lat, parsed.toCoord.lng)
+      ? createAddressSearchItem(routesData, 'destination', parsed.to, parsed.toCoord.lat, parsed.toCoord.lng)
       : (parsed.toStops && resolveStopSelection(parsed.to, parsed.toStops)) || resolveQuery(parsed.to);
 
     if (parsed.at) {
@@ -198,6 +173,7 @@ export default function App() {
     departureOverride?: string,
     syncUrl = true,
   ) {
+    cancelGpsRequest();
     setFallbackTarget(null);
 
     if (!rawOriginText.trim() || !rawDestText.trim()) {
@@ -276,6 +252,7 @@ export default function App() {
   }
 
   function handleSwap() {
+    cancelGpsRequest();
     const nextOriginText = destinationText;
     const nextOriginItem = destinationItem
       ? {
@@ -346,6 +323,7 @@ export default function App() {
     stop: Stop,
     corridor: Corridor,
   ) {
+    cancelGpsRequest(role);
     const item: SearchItem = {
       id: `explorer-${stop.id}`,
       kind: 'stop',
@@ -374,7 +352,8 @@ export default function App() {
   }
 
   function handleSelectGeocoded(role: 'origin' | 'destination', place: GeocodedPlace) {
-    const item = buildAddressSearchItem(role, place.shortName, place.lat, place.lng);
+    cancelGpsRequest(role);
+    const item = createAddressSearchItem(routesData, role, place.shortName, place.lat, place.lng);
     if (!item) return;
 
     if (role === 'origin') {
@@ -388,36 +367,45 @@ export default function App() {
     setStatusMessage(null);
   }
 
-  function handleUseCurrentLocation() {
-    if (gpsLoading) return;
-    if (!navigator.geolocation) {
-      setStatusMessage('Browser tidak mendukung geolokasi.');
-      return;
-    }
+  function cancelGpsRequest(role?: MileInfo['role']) {
+    if (!gpsRequestRef.current || (role && gpsRequestRef.current.role !== role)) return;
+    gpsRequestRef.current = null;
+    setGpsLoading(null);
+  }
 
-    setGpsLoading(true);
+  async function handleUseCurrentLocation(role: MileInfo['role']) {
+    if (gpsRequestRef.current?.role === role) return;
+    const request = { role };
+    gpsRequestRef.current = request;
+    setGpsLoading(role);
     setStatusMessage(null);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const lat = Number(pos.coords.latitude.toFixed(6));
-        const lng = Number(pos.coords.longitude.toFixed(6));
-        const item = buildAddressSearchItem('origin', 'Lokasi Saya', lat, lng);
-        if (item) {
-          setOriginItem(item);
-          setOriginText(item.title);
-          setFallbackTarget(null);
-          setStatusMessage(null);
-        } else {
-          setStatusMessage('Halte terdekat belum ditemukan dari lokasi saat ini.');
-        }
-        setGpsLoading(false);
-      },
-      () => {
-        setStatusMessage('Tidak bisa membaca lokasi GPS. Pastikan izin lokasi aktif atau pilih lewat peta.');
-        setGpsLoading(false);
-      },
-      { enableHighAccuracy: true, timeout: 10000 },
-    );
+
+    try {
+      const position = await requestCurrentLocation();
+      if (gpsRequestRef.current !== request) return;
+      const item = createAddressSearchItem(routesData, role, 'Lokasi Saya', position.lat, position.lng, position.accuracyMeters);
+      if (!item) {
+        setStatusMessage('Halte terdekat belum ditemukan dari lokasi saat ini.');
+        return;
+      }
+      if (role === 'origin') {
+        setOriginItem(item);
+        setOriginText(item.title);
+      } else {
+        setDestinationItem(item);
+        setDestinationText(item.title);
+      }
+      setResults(null);
+      setSearchedPair(null);
+      setActiveMiles({ origin: null, destination: null });
+      setFallbackTarget(null);
+    } catch (error) {
+      if (gpsRequestRef.current === request) {
+        setStatusMessage(error instanceof Error ? error.message : 'GPS gagal membaca lokasi. Coba pilih titik di peta.');
+      }
+    } finally {
+      if (gpsRequestRef.current === request) cancelGpsRequest();
+    }
   }
 
   async function handleShareTrip() {
@@ -450,10 +438,10 @@ export default function App() {
     }
   }
 
-  function handleConfirmMap(lat: number, lng: number) {
+  function handleConfirmMap(lat: number, lng: number, accuracyMeters?: number) {
     if (!mapPickerRole) return;
-    const label = `Pin Peta (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
-    const item = buildAddressSearchItem(mapPickerRole, label, lat, lng);
+    const label = accuracyMeters !== undefined ? 'Lokasi Saya' : `Pin Peta (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+    const item = createAddressSearchItem(routesData, mapPickerRole, label, lat, lng, accuracyMeters);
     if (item) {
       if (mapPickerRole === 'origin') {
         setOriginItem(item);
@@ -462,6 +450,9 @@ export default function App() {
         setDestinationItem(item);
         setDestinationText(item.title);
       }
+      setResults(null);
+      setSearchedPair(null);
+      setActiveMiles({ origin: null, destination: null });
       setFallbackTarget(null);
       setStatusMessage(null);
     }
@@ -480,7 +471,7 @@ export default function App() {
         return;
       }
       const best = places[0];
-      const item = buildAddressSearchItem(fallbackTarget.role, best.shortName, best.lat, best.lng);
+      const item = createAddressSearchItem(routesData, fallbackTarget.role, best.shortName, best.lat, best.lng);
       if (!item) return;
 
       const nextOrigin = fallbackTarget.role === 'origin' ? item : originItem;
@@ -561,21 +552,27 @@ export default function App() {
                   value={originText}
                   selectedItem={originItem}
                   onTextChange={(val) => {
+                    cancelGpsRequest('origin');
                     setOriginText(val);
                     setOriginItem(null);
                   }}
                   onSelect={(item) => {
+                    cancelGpsRequest('origin');
                     setOriginItem(item);
                     setOriginText(item.title);
                   }}
                   onClear={() => {
+                    cancelGpsRequest('origin');
                     setOriginText('');
                     setOriginItem(null);
                   }}
-                  onOpenMap={() => setMapPickerRole('origin')}
+                  onOpenMap={() => {
+                    cancelGpsRequest();
+                    setMapPickerRole('origin');
+                  }}
                   onSelectGeocoded={(place) => handleSelectGeocoded('origin', place)}
-                  onUseCurrentLocation={handleUseCurrentLocation}
-                  locationLoading={gpsLoading}
+                  onUseCurrentLocation={() => handleUseCurrentLocation('origin')}
+                  locationLoading={gpsLoading === 'origin'}
                 />
 
                 <div className="flex items-center justify-end gap-3">
@@ -596,19 +593,27 @@ export default function App() {
                   value={destinationText}
                   selectedItem={destinationItem}
                   onTextChange={(val) => {
+                    cancelGpsRequest('destination');
                     setDestinationText(val);
                     setDestinationItem(null);
                   }}
                   onSelect={(item) => {
+                    cancelGpsRequest('destination');
                     setDestinationItem(item);
                     setDestinationText(item.title);
                   }}
                   onClear={() => {
+                    cancelGpsRequest('destination');
                     setDestinationText('');
                     setDestinationItem(null);
                   }}
-                  onOpenMap={() => setMapPickerRole('destination')}
+                  onOpenMap={() => {
+                    cancelGpsRequest();
+                    setMapPickerRole('destination');
+                  }}
                   onSelectGeocoded={(place) => handleSelectGeocoded('destination', place)}
+                  onUseCurrentLocation={() => handleUseCurrentLocation('destination')}
+                  locationLoading={gpsLoading === 'destination'}
                 />
 
                 <details className="group rounded-2xl border border-line bg-paper text-sm">
@@ -637,7 +642,8 @@ export default function App() {
 
                 <button
                   type="submit"
-                  className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-plum px-4 text-base font-bold text-white hover:bg-plum-dark"
+                  disabled={gpsLoading !== null}
+                  className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-plum px-4 text-base font-bold text-white hover:bg-plum-dark disabled:opacity-60"
                 >
                   <Search className="size-[18px]" aria-hidden="true" />
                   Cari Rute
@@ -919,6 +925,7 @@ export default function App() {
             routesData={routesData}
             initialLat={mapItem?.mileInfo?.lat ?? mapAnchor?.lat ?? undefined}
             initialLng={mapItem?.mileInfo?.lng ?? mapAnchor?.lng ?? undefined}
+            initialAccuracyMeters={mapItem?.mileInfo?.accuracyMeters}
             onConfirm={handleConfirmMap}
             onClose={() => setMapPickerRole(null)}
           />
